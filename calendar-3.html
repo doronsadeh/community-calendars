@@ -42,6 +42,11 @@
   .cal iframe { display: block; width: 100%; height: min(78vh, 760px); border: 0; background: #fff; }
   aside { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
   aside h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
+  .topsearch { margin-top: 16px; max-width: 640px; position: relative; }
+  .topsearch input { width: 100%; font: inherit; padding: 12px 16px; padding-inline-end: 96px; border: 0; border-radius: 12px; background: var(--panel); color: var(--fg); box-shadow: 0 2px 10px rgb(0 0 0 / .15); }
+  .topsearch input:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  .topsearch .count { position: absolute; inset-inline-end: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--muted); pointer-events: none; }
+  mark { background: color-mix(in srgb, var(--mango) 45%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
   .search { width: 100%; font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
   .chip { font: inherit; font-size: 13px; border: 1px solid var(--line); background: transparent; color: var(--fg); padding: 3px 10px; border-radius: 999px; cursor: pointer; }
@@ -77,6 +82,10 @@
   <h1 dir="auto">South Goa Events (International)</h1>
   <div class="links"><a class="btn" href="https://calendar.google.com/calendar/u/0?cid=MWYwZGFlZDNjM2ZiMjBjMGI0ODNiN2E0NDAzMmE4ZjI3MDZjZGI0MTg1M2I2YTE0NjViMWRmZTdiYWFlZDgzMkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
     <a href="https://calendar.google.com/calendar/ical/1f0daed3c3fb20c0b483b7a44032a8f2706cdb41853b6a1465b1dfe7baaed832%40group.calendar.google.com/public/basic.ics">Link for other calendar apps (iCal)</a><a href="index.html">All calendars</a></div>
+  <form class="topsearch" role="search" onsubmit="return false">
+    <input type="search" placeholder="Search questions and answers, e.g. sourdough bread or "blood test"" aria-label="Search questions" autocomplete="off" enterkeyhint="search">
+    <span class="count" aria-live="polite"></span>
+  </form>
 </div></header>
 <div class="wrap">
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">Calendar</button><button role="tab" aria-selected="false" data-tab="questions">Common questions (0)</button></div>
@@ -84,7 +93,6 @@
     <div class="cal"><iframe title="South Goa Events (International)" data-src="https://calendar.google.com/calendar/embed?src=1f0daed3c3fb20c0b483b7a44032a8f2706cdb41853b6a1465b1dfe7baaed832%40group.calendar.google.com&ctz=Asia%2FCalcutta&showTitle=0&showPrint=0&showTz=0&hl=en" loading="lazy"></iframe></div>
     <aside aria-label="Most common questions">
       <h2>Most common questions</h2>
-      
       
       <div class="list">
     <p class="empty">No question has been asked more than once yet.</p>
@@ -95,6 +103,119 @@
   </main>
 </div>
 <script>
+  const RESULTS = ["0 results","1 result","2 results"]
+
+  const FINAL = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }
+  const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[̀-֑ͯ-ׇ]/g, '').replace(/[ךםןףץ]/g, (c) => FINAL[c])
+  const words = (s) => norm(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 3
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i)
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]
+      for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+      prev = cur
+    }
+    return prev[b.length]
+  }
+  const allowed = (n) => (n < 4 ? 0 : n < 7 ? 1 : 2)
+  // How well one typed word matches one word of the text (0 = not at all)
+  function wordScore(t, w) {
+    if (w.includes(t)) return 3
+    const bare = w.length > 3 && /^[והבלמשכ]/.test(w) ? w.slice(1) : w
+    if (bare.startsWith(t)) return 3
+    const k = allowed(t.length)
+    if (!k) return 0
+    if (lev(t, w) <= k || lev(t, bare) <= k) return 2
+    if (w.length > t.length && (lev(t, w.slice(0, t.length)) <= k || lev(t, bare.slice(0, t.length)) <= k)) return 1
+    return 0
+  }
+  // Terms: "quoted phrases" and single words
+  function terms(q) {
+    const out = []
+    q.replace(/"([^"]+)"|(\S+)/g, (_, phrase, word) => {
+      const ws = words(phrase ?? word)
+      if (ws.length) out.push({ phrase: !!phrase && ws.length > 1, words: ws })
+    })
+    return out
+  }
+  // Score of a term in a text, and the text's words it matched (to highlight)
+  function termScore(term, ws) {
+    if (term.phrase) {
+      for (let i = 0; i + term.words.length <= ws.length; i++) {
+        if (term.words.every((t, j) => wordScore(t, ws[i + j]) >= 2)) return { score: 4, hits: ws.slice(i, i + term.words.length) }
+      }
+      return { score: 0, hits: [] }
+    }
+    let best = 0
+    const hits = []
+    for (const w of ws) {
+      const s = wordScore(term.words[0], w)
+      if (s) hits.push(w)
+      best = Math.max(best, s)
+    }
+    return { score: best, hits }
+  }
+
+  const input = document.querySelector('.topsearch input')
+  const count = document.querySelector('.topsearch .count')
+  const list = document.querySelector('.list')
+  const cards = [...document.querySelectorAll('details')].map((d, i) => ({
+    d, i, html: d.innerHTML,
+    q: words(d.querySelector('summary').textContent), a: words(d.querySelector('.answer').textContent),
+  }))
+  let cat = ''
+
+  function highlight(el, hits) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+    const nodes = []
+    while (walker.nextNode()) nodes.push(walker.currentNode)
+    for (const node of nodes) {
+      const parts = node.textContent.split(/([\p{L}\p{N}]+)/u)
+      if (!parts.some((p) => hits.has(norm(p)))) continue
+      const frag = document.createDocumentFragment()
+      for (const p of parts) {
+        if (hits.has(norm(p))) { const m = document.createElement('mark'); m.textContent = p; frag.append(m) }
+        else frag.append(p)
+      }
+      node.replaceWith(frag)
+    }
+  }
+
+  function filter() {
+    const ts = terms(input.value)
+    let shown = 0
+    const ranked = []
+    for (const c of cards) {
+      c.d.innerHTML = c.html
+      let score = 0, matched = 0
+      const hits = new Set()
+      for (const t of ts) {
+        const inQ = termScore(t, c.q), inA = termScore(t, c.a)
+        const s = inQ.score * 2 + inA.score
+        if (s) matched++
+        score += s
+        for (const h of [...inQ.hits, ...inA.hits]) hits.add(h)
+      }
+      const ok = (!cat || c.d.dataset.cat === cat) && (!ts.length || matched > 0)
+      c.d.hidden = !ok
+      if (!ok) continue
+      shown++
+      ranked.push({ c, key: ts.length ? [matched === ts.length ? 1 : 0, score] : [0, -c.i] })
+      if (ts.length) { highlight(c.d, hits); c.d.open = [...c.a].some((w) => hits.has(w)) }
+      else c.d.open = false
+    }
+    ranked.sort((x, y) => y.key[0] - x.key[0] || y.key[1] - x.key[1])
+    for (const { c } of ranked) list.insertBefore(c.d, list.querySelector('.nomatch'))
+    document.querySelector('.nomatch').hidden = shown > 0 || !cards.length
+    count.textContent = ts.length ? RESULTS[Math.min(shown, 2)].replace('2', shown) : ''
+  }
+  input.addEventListener('input', () => {
+    // On phones, typing a search shows the questions
+    if (input.value.trim() && matchMedia('(max-width: 900px)').matches) document.querySelector('.tabs [data-tab=questions]').click()
+    filter()
+  })
+
   // Agenda on phones, month view on wider screens
   const frame = document.querySelector('iframe')
   frame.src = frame.dataset.src + (matchMedia('(max-width: 900px)').matches ? '&mode=AGENDA' : '&mode=MONTH')
@@ -103,19 +224,6 @@
     main.dataset.tab = b.dataset.tab
     for (const o of document.querySelectorAll('.tabs button')) o.setAttribute('aria-selected', o === b)
   }
-  const search = document.querySelector('.search')
-  let cat = ''
-  function filter() {
-    const q = (search?.value || '').trim().toLowerCase()
-    let shown = 0
-    for (const d of document.querySelectorAll('details')) {
-      const ok = (!cat || d.dataset.cat === cat) && (!q || d.textContent.toLowerCase().includes(q))
-      d.hidden = !ok
-      if (ok) shown++
-    }
-    document.querySelector('.nomatch').hidden = shown > 0
-  }
-  search?.addEventListener('input', filter)
   for (const c of document.querySelectorAll('.chip')) c.onclick = () => {
     cat = c.dataset.cat
     for (const o of document.querySelectorAll('.chip')) o.setAttribute('aria-pressed', o === c)
