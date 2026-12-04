@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Goa Community Events (Israel)</title>
+<link rel="manifest" href="goa-community-events-israel.webmanifest">
+<meta name="theme-color" content="#0e5c5a">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Goa Community Events (Israel)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f6f7f4; --panel: #ffffff; --fg: #14302f; --muted: #5b6f6d; --line: #dde4e1;
+    --sea: #0e5c5a; --sea-fg: #f3fbf9; --mango: #f2a516; --mango-fg: #2a1a00;
+    --display: 'Secular One', 'Rubik', system-ui, sans-serif;
+    --body: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c1716; --panel: #13211f; --fg: #e6efed; --muted: #93a8a5; --line: #23403c;
+      --sea: #0b3f3d; --sea-fg: #e6f6f3; --mango: #f5b23a; --mango-fg: #241600; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1716; --panel: #13211f; --fg: #e6efed; --muted: #93a8a5; --line: #23403c;
+    --sea: #0b3f3d; --sea-fg: #e6f6f3; --mango: #f5b23a; --mango-fg: #241600; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+  header { background: var(--sea); color: var(--sea-fg); padding-block: 26px 30px; position: relative; overflow: hidden; }
+  header::after { content: ""; position: absolute; inset: auto 0 0; height: 14px;
+    background: radial-gradient(14px 8px at 14px 14px, var(--bg) 98%, transparent) 0 0 / 28px 14px repeat-x; }
+  .eyebrow { font-size: 13px; letter-spacing: .06em; opacity: .8; margin: 0 0 4px; }
+  h1 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 0 0 14px; text-wrap: balance; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
+  .btn { display: inline-block; background: var(--mango); color: var(--mango-fg); font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px; }
+  .links a:not(.btn) { color: var(--sea-fg); opacity: .9; }
+  .install { font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: var(--sea-fg); border: 1.5px solid currentColor; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .install:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  .install-hint { margin: 10px 0 0; font-size: 14px; background: rgb(255 255 255 / .12); border-radius: 10px; padding: 8px 12px; max-width: 640px; }
+  .btn:focus-visible, .links a:focus-visible, .tabs button:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; padding-block: 22px 40px; align-items: start; }
+  .cal { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .cal iframe { display: block; width: 100%; height: min(78vh, 760px); border: 0; background: #fff; }
+  aside { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
+  aside h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
+  .topsearch { margin-top: 16px; max-width: 640px; position: relative; }
+  .topsearch input { width: 100%; font: inherit; padding: 12px 16px; padding-inline-end: 96px; border: 0; border-radius: 12px; background: var(--panel); color: var(--fg); box-shadow: 0 2px 10px rgb(0 0 0 / .15); }
+  .topsearch input:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  .topsearch .count { position: absolute; inset-inline-end: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--muted); pointer-events: none; }
+  mark { background: color-mix(in srgb, var(--mango) 45%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+  .search { width: 100%; font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+  .chip { font: inherit; font-size: 13px; border: 1px solid var(--line); background: transparent; color: var(--fg); padding: 3px 10px; border-radius: 999px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--sea); border-color: var(--sea); color: var(--sea-fg); }
+  .scroll { overflow-y: auto; margin-top: 8px; padding-inline-end: 4px; }
+  .scroll section + section { margin-top: 18px; }
+  .scroll h2 { margin-bottom: 4px; }
+  details { border-top: 1px solid var(--line); padding: 10px 0; }
+  details:first-child { border-top: 0; }
+  summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; gap: 8px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+"; color: var(--sea); font-weight: 600; width: 1ch; flex: none; }
+  details[open] summary::before { content: "–"; }
+  .answer { margin: 6px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .empty { color: var(--muted); padding: 12px 0; }
+  .note { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+  .tabs { display: none; }
+  .index { padding-block: 26px 40px; display: grid; gap: 12px; max-width: 560px; }
+  .index a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-decoration: none; font-weight: 500; }
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; padding-top: 14px; }
+    .tabs { display: flex; gap: 6px; padding-top: 16px; }
+    .tabs button { flex: 1; font: inherit; font-weight: 500; padding: 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
+    main[data-tab="calendar"] aside, main[data-tab="questions"] .cal { display: none; }
+    aside { position: static; max-height: none; }
+    .cal iframe { height: 70vh; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="eyebrow">לוח האירועים של הקהילה</p>
+  <h1 dir="auto">Goa Community Events (Israel)</h1>
+  <div class="links"><a class="btn" href="https://calendar.google.com/calendar/u/0?cid=M2IyOGQ2OTE4YTRmZGRmMzIwYzgwNzZkNzllNzMyNWI4MDkzMGU2OGNkN2M4ZWFkMWM5YmYzYzU2Y2MyOGY3ZUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer">הוספה ליומן גוגל</a>
+    <a href="https://calendar.google.com/calendar/ical/3b28d6918a4fddf320c8076d79e7325b80930e68cd7c8ead1c9bf3c56cc28f7e%40group.calendar.google.com/public/basic.ics">קישור ליומנים אחרים (iCal)</a><a href="index.html">כל היומנים</a><button class="install" type="button" hidden>התקנה כאפליקציה</button></div>
+  <p class="install-hint" hidden>באייפון: לחצו על כפתור השיתוף ואז על "הוספה למסך הבית".</p>
+  <form class="topsearch" role="search" onsubmit="return false">
+    <input type="search" placeholder="חיפוש בשאלות ובתשובות, למשל: לחם מחמצת או &quot;בדיקות דם&quot;" aria-label="חיפוש בשאלות" autocomplete="off" enterkeyhint="search">
+    <span class="count" aria-live="polite"></span>
+  </form>
+</div></header>
+<div class="wrap">
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">יומן</button><button role="tab" aria-selected="false" data-tab="questions">שאלות (19)</button></div>
+  <main data-tab="calendar">
+    <div class="cal"><iframe title="Goa Community Events (Israel)" data-src="https://calendar.google.com/calendar/embed?src=3b28d6918a4fddf320c8076d79e7325b80930e68cd7c8ead1c9bf3c56cc28f7e%40group.calendar.google.com&ctz=Asia%2FCalcutta&showTitle=0&showPrint=0&showTz=0&hl=iw" loading="lazy"></iframe></div>
+    <aside aria-label="השאלות הנפוצות">
+      <div class="chips"><button class="chip" aria-pressed="true" data-cat="">הכול</button><button class="chip" aria-pressed="false" data-cat="אוכל">אוכל</button><button class="chip" aria-pressed="false" data-cat="שירותים">שירותים</button><button class="chip" aria-pressed="false" data-cat="אירועים">אירועים</button><button class="chip" aria-pressed="false" data-cat="פעילויות">פעילויות</button><button class="chip" aria-pressed="false" data-cat="ילדים">ילדים</button><button class="chip" aria-pressed="false" data-cat="מקומות">מקומות</button></div>
+      <div class="scroll">
+      <section><h2>השאלות הנפוצות</h2><div class="list">
+    <details data-cat="אוכל">
+      <summary><span dir="auto">האם אפשר להשיג בדרום גואה ירקות אורגניים ולחם מחמצת או לחם איכותי?</span></summary>
+      <p class="answer" dir="auto">לגבי לחם מחמצת: אחת המוכרות מוכרת לחמי מחמצת ומזמינה להצטרף לקבוצת הוואטסאפ שלה (הקישור נמצא בקבוצה). חברה בקהילה ממליצה עליה ואומרת שהלחם שלה הטוב ביותר. בבייקרי בטמבוודה (Tambowada) לפעמים אפשר לבוא ולקחת לחם בלי הזמנה מראש. בבית חב&quot;ד יש חלות לשבת במאפייה שלהם. ב-La Fetta הרבה פעמים יש לחם; לדברי המגיבה זה לא הכי איכותי אבל יותר מהממוצע. לא נמסר מידע לגבי ירקות אורגניים.</p>
+      <div class="meta">נשאלה 2 פעמים · אוכל</div>
+    </details>
+    <details data-cat="שירותים">
+      <summary><span dir="auto">האם אפשר להיכנס לאתרים ישראליים (כמו בנק הפועלים או פייבוקס) מחוץ לישראל (למשל מגואה)?</span></summary>
+      <p class="answer" dir="auto">כן, אפשר להיכנס עם VPN. חבר בקבוצה כתב שיש גישה לאתר בנק הפועלים מגואה, ובסרי לנקה לא הייתה גישה. VPN מסתיר את המיקום ומציג שאתם בישראל, וכך אפשר להיכנס לאתרים החסומים לגלישה מחו&quot;ל, כולל פייבוקס. פייבוקס לא נפתח בהודו בלי VPN, וצריך לפתוח VPN על מדינה אחרת. חברה בקבוצה הוסיפה שאצלה זה עובד על חבילת סלולר מהארץ של גולן טלקום, ועל הסים ההודי המקומי מקבלים הודעת שגיאה. מומלץ לא להשתמש בחינמיים כי הם לרוב רוגלות ומזיקים. חבר בקבוצה משתמש ב-NordVPN ומרוצה.</p>
+      <div class="meta">נשאלה 2 פעמים · שירותים</div>
+    </details>
+      </div></section>
+      <section><h2>כל השאלות</h2><div class="list">
+    <details data-cat="שירותים">
+      <summary><span dir="auto">מי נהג מונית מומלץ בדרום גואה?</span></summary>
+      <p class="answer" dir="auto">אחד החברים המליץ על נהג מונית ועל מונית נוספת, ואפשר לבקש את פרטי הקשר שלהם בקבוצה.</p>
+      <div class="meta">נשאלה פעם אחת · שירותים</div>
+    </details>
+    <details data-cat="שירותים">
+      <summary><span dir="auto">איפה אפשר לקנות נרות לחנוכייה בדרום גואה?</span></summary>
+      <p class="answer" dir="auto">בבית חב&quot;ד, וגם בסופר הממשלתי, שם נמצאו נרות כמו של חנוכייה.</p>
+      <div class="meta">נשאלה פעם אחת · שירותים</div>
+    </details>
+    <details data-cat="שירותים">
+      <summary><span dir="auto">האם יש רופא ילדים שאפשר להתייעץ איתו מרחוק?</span></summary>
+      <p class="answer" dir="auto">חברה בקבוצה כתבה שהיא מתייעצת עם רופא ילדים מהארץ, ורמזה שהיא יכולה לעזור בכך. לא פורטו שם או פרטי קשר, ולכן כדאי לפנות אליה ישירות בקבוצה.</p>
+      <div class="meta">נשאלה פעם אחת · שירותים</div>
+    </details>
+    <details data-cat="שירותים">
+      <summary><span dir="auto">האם מעבדה לבדיקות דם בגואה פתוחה בחגים?</span></summary>
+      <p class="answer" dir="auto">מכיוון שמדובר במקום פרטי, סביר שהמעבדה תהיה פתוחה גם בחג (למשל בחנוכה). כדי לוודא, אפשר לבדוק בגוגל.</p>
+      <div class="meta">נשאלה פעם אחת · שירותים</div>
+    </details>
+    <details data-cat="אירועים">
+      <summary><span dir="auto">מתי ואיפה מתקיימת סדנת היומן הויזואלי?</span></summary>
+      <p class="answer" dir="auto">הסדנה (&quot;יומן מסע קטן&quot;) תתקיים ביום רביעי, 9 בדצמבר, בין 10:00 ל-13:00 בבית של מנחת הסדנה בפאלולים. זו הסדנה האחרונה לשנה הזו, לנשים בקבוצה אינטימית של עד 10 משתתפות. להרשמה כותבים למנחה בפרטי.</p>
+      <div class="meta">נשאלה פעם אחת · אירועים</div>
+    </details>
+    <details data-cat="שירותים">
+      <summary><span dir="auto">איפה אפשר להשיג כפפות ניקיון בדרום גואה?</span></summary>
+      <p class="answer" dir="auto">אפשר לקנות בסופר הממשלתי, בקומה השנייה. יש גם כפפות בסופר שבטיילת של פאטנם. בנוסף, חברה בקבוצה הציעה לתת כפפות שיש לה.</p>
+      <div class="meta">נשאלה פעם אחת · שירותים</div>
+    </details>
+    <details data-cat="אירועים">
+      <summary><span dir="auto">באיזו שעה והיכן מתקיים הערב המטומטם בפאלולים?</span></summary>
+      <p class="answer" dir="auto">הערב המטומטם מתקיים ביום חמישי בבית בינ&quot;ה בפאלולים, מ-20:30 עד 22:30. מומלץ לבוא בבטן מלאה ולהתלבש בבגד יוצא דופן. יש הרבה מה לשתות.</p>
+      <div class="meta">נשאלה פעם אחת · אירועים</div>
+    </details>
+    <details data-cat="אירועים">
+      <summary><span dir="auto">באיזו שעה מתחיל הערב של טימור בגואה?</span></summary>
+      <p class="answer" dir="auto">הערב מתחיל ב-20:30, כך אמרה אחת החברות בקבוצה, וחברה נוספת אישרה את זה.</p>
+      <div class="meta">נשאלה פעם אחת · אירועים</div>
+    </details>
+    <details data-cat="שירותים">
+      <summary><span dir="auto">האם צריך לקבוע תור מראש לבדיקות דם במעבדה בצ&#39;אודי או שאפשר פשוט להגיע?</span></summary>
+      <p class="answer" dir="auto">לא צריך תור, אפשר פשוט להגיע.</p>
+      <div class="meta">נשאלה פעם אחת · שירותים</div>
+    </details>
+    <details data-cat="פעילויות">
+      <summary><span dir="auto">מי יכול להמליץ על שייט דולפינים בגואה?</span></summary>
+      <p class="answer" dir="auto">חברה בקבוצה עשתה שייט בנהר טלפונה ואמרה שהיה מטורף, ושהמשפחה שמפעילה אותו מדהימה. אפשר להוסיף האכלה של עיט. בעל הסירה ממש משקיע כדי שתראו דולפינים. השייט מתחיל בנהר טלפונה ומסתיים בים, ואחריו הוא יכול להוריד אתכם בפאלולים או בפאטנם. הנסיעה אליהם יפהפיה, ומבקשים לעבור דרך הגשר הכחול.</p>
+      <div class="meta">נשאלה פעם אחת · פעילויות</div>
+    </details>
+    <details data-cat="שירותים">
+      <summary><span dir="auto">מי יכול להמליץ על תופר או תופרת לתיקוני בגדים (כמו מכפלת) בדרום גואה?</span></summary>
+      <p class="answer" dir="auto">אחת החברות בקבוצה המליצה על מקום מול הקארמה, שם עשו לה תפרים מצוין.</p>
+      <div class="meta">נשאלה פעם אחת · שירותים</div>
+    </details>
+    <details data-cat="אירועים">
+      <summary><span dir="auto">איפה אפשר למצוא את הקישור ליומן האירועים של הקבוצות בגואה?</span></summary>
+      <p class="answer" dir="auto">הקישורים: להוספה ליומן גוגל שלכם tinyurl.com/goa-events, ולצפייה בלבד tinyurl.com/goa-events-view. יש יומן נפרד לכל קבוצת קבוצות, ויומן לקהילה הבינלאומית נפתח ויעלה כשיאשרו חברות.</p>
+      <div class="meta">נשאלה פעם אחת · אירועים</div>
+    </details>
+    <details data-cat="ילדים">
+      <summary><span dir="auto">האם מישהו מכיר מסגרת (גן) לגיל שנתיים וחצי?</span></summary>
+      <p class="answer" dir="auto">חבר או חברה בקבוצה המליצו על איש קשר ושלחו מספר טלפון שלו. כדאי לפנות לקבוצה כדי לקבל את פרטי הקשר.</p>
+      <div class="meta">נשאלה פעם אחת · ילדים</div>
+    </details>
+    <details data-cat="מקומות">
+      <summary><span dir="auto">איפה נמצא המאונט ואיפה מתקיים הג&#39;אם סשן?</span></summary>
+      <p class="answer" dir="auto">לחפש בגוגל מפס &quot;the mount&quot;.</p>
+      <div class="meta">נשאלה פעם אחת · מקומות</div>
+    </details>
+    <details data-cat="אוכל">
+      <summary><span dir="auto">איפה כדאי לאכול בפאטנם ופאלולים מלבד המסעדות הקבועות?</span></summary>
+      <p class="answer" dir="auto">הומלץ על Mango Tree באגאטור, עם הפיש אנד צ&#39;יפס שתואר כטעים ביותר בהודו. חברה בקבוצה שלחה קישור לאינסטגרם של דוכן קולפי. חברה אחרת הפנתה לקבוצת &quot;הפודיז&quot; להמלצות על מסעדות ודאבות, שבה מוצמדת מפת גוגל עם מקומות מומלצים.</p>
+      <div class="meta">נשאלה פעם אחת · אוכל</div>
+    </details>
+    <details data-cat="אוכל">
+      <summary><span dir="auto">איזו מסעדה הודית מומלצת בפאלולים?</span></summary>
+      <p class="answer" dir="auto">חברת קבוצה אחת המליצה על Dropadi, שלדבריה היא הכי מומלצת, ושלחה קישור למפות גוגל. חברה אחרת המליצה על &quot;Mini Shamaim&quot;: אוכל הודי טעים ולא חריף מדי.</p>
+      <div class="meta">נשאלה פעם אחת · אוכל</div>
+    </details>
+    <details data-cat="מקומות">
+      <summary><span dir="auto">האם המפל/המקום שהוזכר מתאים לרחצה ולהליכה עם פעוט על הגב?</span></summary>
+      <p class="answer" dir="auto">כן, אפשר להיכנס למים. ההליכה קצרה, בערך דקה מהחניה. יש דגים קטנים שנצמדים לרגליים אבל הם לא מזיקים.</p>
+      <div class="meta">נשאלה פעם אחת · מקומות</div>
+    </details>
+      </div></section>
+      <p class="empty nomatch" hidden>אין שאלות שמתאימות לחיפוש.</p>
+      </div>
+      <p class="note">נאסף אוטומטית משאלות ותשובות בקבוצות הוואטסאפ, בלי שמות ומספרי טלפון. כדאי לוודא את הפרטים לפני שמסתמכים עליהם. עודכן 4 בדצמבר 2026.</p>
+    </aside>
+  </main>
+</div>
+<script>
+  const RESULTS = ["0 תוצאות","תוצאה אחת","2 תוצאות"]
+
+  const FINAL = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }
+  const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[̀-֑ͯ-ׇ]/g, '').replace(/[ךםןףץ]/g, (c) => FINAL[c])
+  const words = (s) => norm(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 3
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i)
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]
+      for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+      prev = cur
+    }
+    return prev[b.length]
+  }
+  const allowed = (n) => (n < 4 ? 0 : n < 7 ? 1 : 2)
+  // How well one typed word matches one word of the text (0 = not at all)
+  function wordScore(t, w) {
+    if (w.includes(t)) return 3
+    const bare = w.length > 3 && /^[והבלמשכ]/.test(w) ? w.slice(1) : w
+    if (bare.startsWith(t)) return 3
+    const k = allowed(t.length)
+    if (!k) return 0
+    if (lev(t, w) <= k || lev(t, bare) <= k) return 2
+    if (w.length > t.length && (lev(t, w.slice(0, t.length)) <= k || lev(t, bare.slice(0, t.length)) <= k)) return 1
+    return 0
+  }
+  // Terms: "quoted phrases" and single words
+  function terms(q) {
+    const out = []
+    q.replace(/"([^"]+)"|(\S+)/g, (_, phrase, word) => {
+      const ws = words(phrase ?? word)
+      if (ws.length) out.push({ phrase: !!phrase && ws.length > 1, words: ws })
+    })
+    return out
+  }
+  // Score of a term in a text, and the text's words it matched (to highlight)
+  function termScore(term, ws) {
+    if (term.phrase) {
+      for (let i = 0; i + term.words.length <= ws.length; i++) {
+        if (term.words.every((t, j) => wordScore(t, ws[i + j]) >= 2)) return { score: 4, hits: ws.slice(i, i + term.words.length) }
+      }
+      return { score: 0, hits: [] }
+    }
+    let best = 0
+    const hits = []
+    for (const w of ws) {
+      const s = wordScore(term.words[0], w)
+      if (s) hits.push(w)
+      best = Math.max(best, s)
+    }
+    return { score: best, hits }
+  }
+
+  const input = document.querySelector('.topsearch input')
+  const count = document.querySelector('.topsearch .count')
+  const cards = [...document.querySelectorAll('details')].map((d, i) => ({
+    d, i, html: d.innerHTML, list: d.parentElement,
+    q: words(d.querySelector('summary').textContent), a: words(d.querySelector('.answer').textContent),
+  }))
+  let cat = ''
+
+  function highlight(el, hits) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+    const nodes = []
+    while (walker.nextNode()) nodes.push(walker.currentNode)
+    for (const node of nodes) {
+      const parts = node.textContent.split(/([\p{L}\p{N}]+)/u)
+      if (!parts.some((p) => hits.has(norm(p)))) continue
+      const frag = document.createDocumentFragment()
+      for (const p of parts) {
+        if (hits.has(norm(p))) { const m = document.createElement('mark'); m.textContent = p; frag.append(m) }
+        else frag.append(p)
+      }
+      node.replaceWith(frag)
+    }
+  }
+
+  function filter() {
+    const ts = terms(input.value)
+    let shown = 0
+    const ranked = []
+    for (const c of cards) {
+      c.d.innerHTML = c.html
+      let score = 0, matched = 0
+      const hits = new Set()
+      for (const t of ts) {
+        const inQ = termScore(t, c.q), inA = termScore(t, c.a)
+        const s = inQ.score * 2 + inA.score
+        if (s) matched++
+        score += s
+        for (const h of [...inQ.hits, ...inA.hits]) hits.add(h)
+      }
+      const ok = (!cat || c.d.dataset.cat === cat) && (!ts.length || matched > 0)
+      c.d.hidden = !ok
+      if (!ok) continue
+      shown++
+      ranked.push({ c, key: ts.length ? [matched === ts.length ? 1 : 0, score] : [0, -c.i] })
+      if (ts.length) { highlight(c.d, hits); c.d.open = [...c.a].some((w) => hits.has(w)) }
+      else c.d.open = false
+    }
+    ranked.sort((x, y) => y.key[0] - x.key[0] || y.key[1] - x.key[1])
+    for (const { c } of ranked) c.list.append(c.d)
+    // While searching, a section without results is hidden
+    for (const sec of document.querySelectorAll('.scroll section')) sec.hidden = !!ts.length && !sec.querySelector('details:not([hidden])')
+    document.querySelector('.nomatch').hidden = shown > 0 || !cards.length
+    count.textContent = ts.length ? RESULTS[Math.min(shown, 2)].replace('2', shown) : ''
+  }
+  input.addEventListener('input', () => {
+    // On phones, typing a search shows the questions
+    if (input.value.trim() && matchMedia('(max-width: 900px)').matches) document.querySelector('.tabs [data-tab=questions]').click()
+    filter()
+  })
+
+  // Agenda on phones, month view on wider screens
+  const frame = document.querySelector('iframe')
+  frame.src = frame.dataset.src + (matchMedia('(max-width: 900px)').matches ? '&mode=AGENDA' : '&mode=MONTH')
+  const main = document.querySelector('main')
+  for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
+    main.dataset.tab = b.dataset.tab
+    for (const o of document.querySelectorAll('.tabs button')) o.setAttribute('aria-selected', o === b)
+  }
+  for (const c of document.querySelectorAll('.chip')) c.onclick = () => {
+    cat = c.dataset.cat
+    for (const o of document.querySelectorAll('.chip')) o.setAttribute('aria-pressed', o === c)
+    filter()
+  }
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js')
+  const installBtn = document.querySelector('.install')
+  const hint = document.querySelector('.install-hint')
+  let prompt = null
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt = e; installBtn.hidden = false })
+  addEventListener('appinstalled', () => { installBtn.hidden = true })
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) installBtn.hidden = false
+  installBtn.onclick = async () => {
+    if (prompt) { prompt.prompt(); await prompt.userChoice; prompt = null; installBtn.hidden = true }
+    else hint.hidden = !hint.hidden
+  }
+
+</script>
+</body>
+</html>

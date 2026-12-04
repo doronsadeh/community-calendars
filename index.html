@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Community calendars</title>
+<link rel="manifest" href="index.webmanifest">
+<meta name="theme-color" content="#0e5c5a">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Community calendars">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;600&display=swap">
@@ -36,6 +43,9 @@
   .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
   .btn { display: inline-block; background: var(--mango); color: var(--mango-fg); font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px; }
   .links a:not(.btn) { color: var(--sea-fg); opacity: .9; }
+  .install { font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: var(--sea-fg); border: 1.5px solid currentColor; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .install:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  .install-hint { margin: 10px 0 0; font-size: 14px; background: rgb(255 255 255 / .12); border-radius: 10px; padding: 8px 12px; max-width: 640px; }
   .btn:focus-visible, .links a:focus-visible, .tabs button:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; padding-block: 22px 40px; align-items: start; }
   .cal { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
@@ -51,7 +61,9 @@
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
   .chip { font: inherit; font-size: 13px; border: 1px solid var(--line); background: transparent; color: var(--fg); padding: 3px 10px; border-radius: 999px; cursor: pointer; }
   .chip[aria-pressed="true"] { background: var(--sea); border-color: var(--sea); color: var(--sea-fg); }
-  .list { overflow-y: auto; margin-top: 8px; padding-inline-end: 4px; }
+  .scroll { overflow-y: auto; margin-top: 8px; padding-inline-end: 4px; }
+  .scroll section + section { margin-top: 18px; }
+  .scroll h2 { margin-bottom: 4px; }
   details { border-top: 1px solid var(--line); padding: 10px 0; }
   details:first-child { border-top: 0; }
   summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; gap: 8px; }
@@ -77,11 +89,27 @@
 </style>
 </head>
 <body>
-<header><div class="wrap"><p class="eyebrow">Community events · אירועי הקהילה</p><h1>Community calendars</h1></div></header>
+<header><div class="wrap"><p class="eyebrow">Community events · אירועי הקהילה</p><h1>Community calendars</h1>
+  <div class="links"><button class="install" type="button" hidden>Install as an app</button></div>
+  <p class="install-hint" hidden>On iPhone: tap the Share button, then "Add to Home Screen".</p></div></header>
 <div class="wrap"><nav class="index">
-  <a href="calendar-1.html" dir="auto">Goa Community Events (Israel)</a>
-  <a href="calendar-2.html" dir="auto">ארועי שייליש והפאבלה</a>
-  <a href="calendar-3.html" dir="auto">South Goa Events (International)</a>
+  <a href="goa-community-events-israel.html" dir="auto">Goa Community Events (Israel)</a>
+  <a href="%D7%90%D7%A8%D7%95%D7%A2%D7%99-%D7%A9%D7%99%D7%99%D7%9C%D7%99%D7%A9-%D7%95%D7%94%D7%A4%D7%90%D7%91%D7%9C%D7%94.html" dir="auto">ארועי שייליש והפאבלה</a>
+  <a href="south-goa-events-international.html" dir="auto">South Goa Events (International)</a>
 </nav></div>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js')
+  const installBtn = document.querySelector('.install')
+  const hint = document.querySelector('.install-hint')
+  let prompt = null
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt = e; installBtn.hidden = false })
+  addEventListener('appinstalled', () => { installBtn.hidden = true })
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) installBtn.hidden = false
+  installBtn.onclick = async () => {
+    if (prompt) { prompt.prompt(); await prompt.userChoice; prompt = null; installBtn.hidden = true }
+    else hint.hidden = !hint.hidden
+  }
+</script>
 </body>
 </html>
