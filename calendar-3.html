@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>South Goa Events (International)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f6f7f4; --panel: #ffffff; --fg: #14302f; --muted: #5b6f6d; --line: #dde4e1;
+    --sea: #0e5c5a; --sea-fg: #f3fbf9; --mango: #f2a516; --mango-fg: #2a1a00;
+    --display: 'Secular One', 'Rubik', system-ui, sans-serif;
+    --body: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c1716; --panel: #13211f; --fg: #e6efed; --muted: #93a8a5; --line: #23403c;
+      --sea: #0b3f3d; --sea-fg: #e6f6f3; --mango: #f5b23a; --mango-fg: #241600; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1716; --panel: #13211f; --fg: #e6efed; --muted: #93a8a5; --line: #23403c;
+    --sea: #0b3f3d; --sea-fg: #e6f6f3; --mango: #f5b23a; --mango-fg: #241600; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+  header { background: var(--sea); color: var(--sea-fg); padding-block: 26px 30px; position: relative; overflow: hidden; }
+  header::after { content: ""; position: absolute; inset: auto 0 0; height: 14px;
+    background: radial-gradient(14px 8px at 14px 14px, var(--bg) 98%, transparent) 0 0 / 28px 14px repeat-x; }
+  .eyebrow { font-size: 13px; letter-spacing: .06em; opacity: .8; margin: 0 0 4px; }
+  h1 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 0 0 14px; text-wrap: balance; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
+  .btn { display: inline-block; background: var(--mango); color: var(--mango-fg); font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px; }
+  .links a:not(.btn) { color: var(--sea-fg); opacity: .9; }
+  .btn:focus-visible, .links a:focus-visible, .tabs button:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; padding-block: 22px 40px; align-items: start; }
+  .cal { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .cal iframe { display: block; width: 100%; height: min(78vh, 760px); border: 0; background: #fff; }
+  aside { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
+  aside h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
+  .search { width: 100%; font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+  .chip { font: inherit; font-size: 13px; border: 1px solid var(--line); background: transparent; color: var(--fg); padding: 3px 10px; border-radius: 999px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--sea); border-color: var(--sea); color: var(--sea-fg); }
+  .list { overflow-y: auto; margin-top: 8px; padding-inline-end: 4px; }
+  details { border-top: 1px solid var(--line); padding: 10px 0; }
+  details:first-child { border-top: 0; }
+  summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; gap: 8px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+"; color: var(--sea); font-weight: 600; width: 1ch; flex: none; }
+  details[open] summary::before { content: "–"; }
+  .answer { margin: 6px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .empty { color: var(--muted); padding: 12px 0; }
+  .note { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+  .tabs { display: none; }
+  .index { padding-block: 26px 40px; display: grid; gap: 12px; max-width: 560px; }
+  .index a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-decoration: none; font-weight: 500; }
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; padding-top: 14px; }
+    .tabs { display: flex; gap: 6px; padding-top: 16px; }
+    .tabs button { flex: 1; font: inherit; font-weight: 500; padding: 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
+    main[data-tab="calendar"] aside, main[data-tab="questions"] .cal { display: none; }
+    aside { position: static; max-height: none; }
+    .cal iframe { height: 70vh; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="eyebrow">Community events calendar</p>
+  <h1 dir="auto">South Goa Events (International)</h1>
+  <div class="links"><a class="btn" href="https://calendar.google.com/calendar/u/0?cid=MWYwZGFlZDNjM2ZiMjBjMGI0ODNiN2E0NDAzMmE4ZjI3MDZjZGI0MTg1M2I2YTE0NjViMWRmZTdiYWFlZDgzMkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+    <a href="https://calendar.google.com/calendar/ical/1f0daed3c3fb20c0b483b7a44032a8f2706cdb41853b6a1465b1dfe7baaed832%40group.calendar.google.com/public/basic.ics">Link for other calendar apps (iCal)</a><a href="index.html">All calendars</a></div>
+</div></header>
+<div class="wrap">
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">Calendar</button><button role="tab" aria-selected="false" data-tab="questions">Common questions (0)</button></div>
+  <main data-tab="calendar">
+    <div class="cal"><iframe title="South Goa Events (International)" data-src="https://calendar.google.com/calendar/embed?src=1f0daed3c3fb20c0b483b7a44032a8f2706cdb41853b6a1465b1dfe7baaed832%40group.calendar.google.com&ctz=Asia%2FCalcutta&showTitle=0&showPrint=0&showTz=0&hl=en" loading="lazy"></iframe></div>
+    <aside aria-label="Most common questions">
+      <h2>Most common questions</h2>
+      
+      
+      <div class="list">
+    <p class="empty">No question has been asked more than once yet.</p>
+      <p class="empty nomatch" hidden>No questions match your search.</p>
+      </div>
+      <p class="note">Collected automatically from questions and answers in the WhatsApp groups, without names or phone numbers. Check the details before relying on them.</p>
+    </aside>
+  </main>
+</div>
+<script>
+  // Agenda on phones, month view on wider screens
+  const frame = document.querySelector('iframe')
+  frame.src = frame.dataset.src + (matchMedia('(max-width: 900px)').matches ? '&mode=AGENDA' : '&mode=MONTH')
+  const main = document.querySelector('main')
+  for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
+    main.dataset.tab = b.dataset.tab
+    for (const o of document.querySelectorAll('.tabs button')) o.setAttribute('aria-selected', o === b)
+  }
+  const search = document.querySelector('.search')
+  let cat = ''
+  function filter() {
+    const q = (search?.value || '').trim().toLowerCase()
+    let shown = 0
+    for (const d of document.querySelectorAll('details')) {
+      const ok = (!cat || d.dataset.cat === cat) && (!q || d.textContent.toLowerCase().includes(q))
+      d.hidden = !ok
+      if (ok) shown++
+    }
+    document.querySelector('.nomatch').hidden = shown > 0
+  }
+  search?.addEventListener('input', filter)
+  for (const c of document.querySelectorAll('.chip')) c.onclick = () => {
+    cat = c.dataset.cat
+    for (const o of document.querySelectorAll('.chip')) o.setAttribute('aria-pressed', o === c)
+    filter()
+  }
+</script>
+</body>
+</html>
