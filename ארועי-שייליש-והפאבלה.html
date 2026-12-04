@@ -184,7 +184,7 @@
   const input = document.querySelector('.topsearch input')
   const count = document.querySelector('.topsearch .count')
   const cards = [...document.querySelectorAll('details')].map((d, i) => ({
-    d, i, html: d.innerHTML, list: d.parentElement,
+    d, i, html: d.innerHTML, list: d.parentElement, asked: Number(d.dataset.asked),
     q: words(d.querySelector('summary').textContent), a: words(d.querySelector('.answer').textContent),
   }))
   let cat = ''
@@ -224,11 +224,11 @@
       c.d.hidden = !ok
       if (!ok) continue
       shown++
-      ranked.push({ c, key: ts.length ? [matched === ts.length ? 1 : 0, score] : [0, -c.i] })
+      ranked.push({ c, key: ts.length ? [c.asked, matched === ts.length ? 1 : 0, score] : [c.asked, 0, -c.i] })
       if (ts.length) { highlight(c.d, hits); c.d.open = [...c.a].some((w) => hits.has(w)) }
       else c.d.open = false
     }
-    ranked.sort((x, y) => y.key[0] - x.key[0] || y.key[1] - x.key[1])
+    ranked.sort((x, y) => y.key[0] - x.key[0] || y.key[1] - x.key[1] || y.key[2] - x.key[2])
     for (const { c } of ranked) c.list.append(c.d)
     // While searching, a section without results is hidden
     for (const sec of document.querySelectorAll('.scroll section')) sec.hidden = !!ts.length && !sec.querySelector('details:not([hidden])')
