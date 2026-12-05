@@ -49,7 +49,7 @@
   /* Visitor count: bottom left of the header; under the search box on narrow screens */
   header .wrap { position: relative; }
   .visits { display: flex; gap: 28px; line-height: 1; width: max-content; margin: 16px auto 0 0; direction: ltr; }
-  .visits > div { display: flex; flex-direction: column; align-items: center; }
+  .visits > div:not([hidden]) { display: flex; flex-direction: column; align-items: center; }
   .visits b { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 7vw, 60px); color: var(--mango); }
   .visits span { font-size: 14px; opacity: .85; margin-top: 6px; }
   @media (min-width: 840px) { .visits { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 0; margin: 0; } }
@@ -115,7 +115,7 @@
     <input type="search" placeholder="חיפוש בשאלות ובתשובות, למשל: לחם מחמצת או &quot;בדיקות דם&quot;" aria-label="חיפוש בשאלות" autocomplete="off" enterkeyhint="search">
     <span class="count" aria-live="polite"></span>
   </form>
-  <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds"><b></b><span></span></div></div>
+  <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div></div>
 </div></header>
 <div class="wrap">
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">יומן</button><button role="tab" aria-selected="false" data-tab="questions">שאלות (31)</button></div>
@@ -304,7 +304,10 @@
       if (visits == null) return
       const el = document.querySelector('.visits')
       show(el.querySelector('.stat-visits'), visits + 38, "ביקור", "ביקורים")
-      show(el.querySelector('.stat-adds'), (add || 0) + (ical || 0), "הוספה ליומן", "הוספות ליומן")
+      const adds = (add || 0) + (ical || 0)
+      // Shown once someone has clicked
+      if (adds) show(el.querySelector('.stat-adds'), adds, "הוספה ליומן", "הוספות ליומן")
+      el.querySelector('.stat-adds').hidden = !adds
       el.hidden = false
     })
     .catch(() => {})
