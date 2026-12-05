@@ -294,9 +294,10 @@
     .then((r) => r.ok ? r.json() : null)
     .then((d) => {
       if (!d?.count) return
+      const n = Number(String(d.count).replace(/[^0-9]/g, '')) + 38
       const el = document.querySelector('.visits')
-      el.querySelector('b').textContent = d.count
-      el.querySelector('span').textContent = d.count === '1' ? "מבקר" : "מבקרים"
+      el.querySelector('b').textContent = n.toLocaleString('en')
+      el.querySelector('span').textContent = n === 1 ? "מבקר" : "מבקרים"
       el.hidden = false
     })
     .catch(() => {})
