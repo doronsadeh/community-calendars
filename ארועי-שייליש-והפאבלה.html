@@ -46,6 +46,7 @@
   header::after { content: ""; position: absolute; inset: auto 0 0; height: 14px;
     background: radial-gradient(14px 8px at 14px 14px, var(--bg) 98%, transparent) 0 0 / 28px 14px repeat-x; }
   .eyebrow { font-size: 13px; letter-spacing: .06em; opacity: .8; margin: 0 0 4px; }
+  .visits { opacity: .8; letter-spacing: 0; }
   h1 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 0 0 14px; text-wrap: balance; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
   .btn { display: inline-block; background: var(--mango); color: var(--mango-fg); font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px; }
@@ -99,7 +100,7 @@
 </head>
 <body>
 <header><div class="wrap">
-  <p class="eyebrow">לוח האירועים של הקהילה</p>
+  <p class="eyebrow">לוח האירועים של הקהילה<span class="visits" hidden></span></p>
   <h1 dir="auto">ארועי שייליש והפאבלה</h1>
   <div class="links"><a class="btn" href="https://calendar.google.com/calendar/u/0?cid=Y2UwMzNiZGVhN2M2MTA3MjI3ZThmNWI3OWY3YTNmNGNhNjZlOTY4ODliMTA5NDlhMGZiZWQzM2FiNjQxMWQ2OEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer" data-goatcounter-click="add/ארועי-שייליש-והפאבלה.html" data-goatcounter-title="Add to Google Calendar">הוספה ליומן גוגל</a>
     <a href="https://calendar.google.com/calendar/ical/ce033bdea7c6107227e8f5b79f7a3f4ca66e96889b10949a0fbed33ab6411d68%40group.calendar.google.com/public/basic.ics" data-goatcounter-click="ical/ארועי-שייליש-והפאבלה.html" data-goatcounter-title="iCal link">קישור ליומנים אחרים (iCal)</a><button class="install" type="button" hidden>התקנה כאפליקציה</button></div>
@@ -133,6 +134,17 @@
   </main>
 </div>
 <script>
+
+  fetch("https://doronsadeh.goatcounter.com/counter/" + encodeURIComponent(location.pathname) + '.json')
+    .then((r) => r.ok ? r.json() : null)
+    .then((d) => {
+      if (!d?.count) return
+      const el = document.querySelector('.visits')
+      el.textContent = ' · ' + d.count + ' ' + "מבקרים"
+      el.hidden = false
+    })
+    .catch(() => {})
+
   const RESULTS = ["0 תוצאות","תוצאה אחת","2 תוצאות"]
 
   const FINAL = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }
