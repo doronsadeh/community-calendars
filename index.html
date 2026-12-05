@@ -40,7 +40,12 @@
   header::after { content: ""; position: absolute; inset: auto 0 0; height: 14px;
     background: radial-gradient(14px 8px at 14px 14px, var(--bg) 98%, transparent) 0 0 / 28px 14px repeat-x; }
   .eyebrow { font-size: 13px; letter-spacing: .06em; opacity: .8; margin: 0 0 4px; }
-  .visits { opacity: .8; letter-spacing: 0; }
+  /* Visitor count: bottom left of the header; under the search box on narrow screens */
+  header .wrap { position: relative; }
+  .visits { display: flex; flex-direction: column; align-items: center; line-height: 1; width: max-content; margin: 16px auto 0 0; }
+  .visits b { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 7vw, 60px); color: var(--mango); }
+  .visits span { font-size: 14px; opacity: .85; margin-top: 6px; }
+  @media (min-width: 840px) { .visits { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 0; margin: 0; } }
   h1 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 0 0 14px; text-wrap: balance; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
   .btn { display: inline-block; background: var(--mango); color: var(--mango-fg); font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px; }
