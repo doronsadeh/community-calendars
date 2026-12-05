@@ -89,6 +89,7 @@
     .cal iframe { height: 70vh; }
   }
 </style>
+<script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header><div class="wrap"><p class="eyebrow">Community events · אירועי הקהילה</p><h1>Community calendars</h1>
@@ -105,7 +106,10 @@
   const hint = document.querySelector('.install-hint')
   let prompt = null
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt = e; installBtn.hidden = false })
-  addEventListener('appinstalled', () => { installBtn.hidden = true })
+  addEventListener('appinstalled', () => {
+    installBtn.hidden = true
+    window.goatcounter?.count?.({ path: 'install/' + decodeURIComponent(location.pathname.split('/').pop()), title: 'Installed as an app', event: true })
+  })
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone
   if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) installBtn.hidden = false
   installBtn.onclick = async () => {
