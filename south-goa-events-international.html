@@ -119,7 +119,7 @@
     <p class="empty">No question has been asked much more often than others yet.</p>
       </div></section>
       <section><h2>All questions <span class="n">(0)</span></h2><div class="list">
-    <p class="empty">No other questions yet.</p>
+    <p class="empty">No questions yet.</p>
       </div></section>
       <p class="empty nomatch" hidden>No questions match your search.</p>
       </div>
@@ -189,6 +189,8 @@
     q: words(d.querySelector('summary').textContent), a: words(d.querySelector('.answer').textContent),
   }))
   let cat = ''
+  // Common questions are also under "All questions", the last section, so results are counted there
+  const lastSection = [...document.querySelectorAll('.scroll section')].pop()
 
   function highlight(el, hits) {
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
@@ -224,7 +226,7 @@
       const ok = (!cat || c.d.dataset.cat === cat) && (!ts.length || matched > 0)
       c.d.hidden = !ok
       if (!ok) continue
-      shown++
+      if (c.d.closest('section') === lastSection) shown++
       ranked.push({ c, key: ts.length ? [c.asked, matched === ts.length ? 1 : 0, score] : [c.asked, 0, -c.i] })
       if (ts.length) { highlight(c.d, hits); c.d.open = [...c.a].some((w) => hits.has(w)) }
       else c.d.open = false
