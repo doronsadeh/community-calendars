@@ -136,7 +136,7 @@
     .then((d) => {
       if (!d?.count) return
       const el = document.querySelector('.visits')
-      el.textContent = ' · ' + d.count + ' ' + "visitors"
+      el.textContent = ' · ' + (d.count === '1' ? "1 visitor" : "# visitors".replace('#', d.count))
       el.hidden = false
     })
     .catch(() => {})
