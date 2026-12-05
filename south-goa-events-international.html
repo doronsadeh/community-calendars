@@ -71,6 +71,7 @@
   .scroll { overflow-y: auto; margin-top: 8px; padding-inline-end: 4px; }
   .scroll section + section { margin-top: 18px; }
   .scroll h2 { margin-bottom: 4px; }
+  aside h2 .n { color: var(--muted); font-size: .75em; }
   details { border-top: 1px solid var(--line); padding: 10px 0; }
   details:first-child { border-top: 0; }
   summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; gap: 8px; }
@@ -117,7 +118,7 @@
       <section><h2>Most common questions</h2><div class="list">
     <p class="empty">No question has been asked more than once yet.</p>
       </div></section>
-      <section><h2>All questions</h2><div class="list">
+      <section><h2>All questions <span class="n">(0)</span></h2><div class="list">
     <p class="empty">No other questions yet.</p>
       </div></section>
       <p class="empty nomatch" hidden>No questions match your search.</p>
