@@ -297,7 +297,7 @@
       const n = Number(String(d.count).replace(/[^0-9]/g, '')) + 38
       const el = document.querySelector('.visits')
       el.querySelector('b').textContent = n.toLocaleString('en')
-      el.querySelector('span').textContent = n === 1 ? "מבקר" : "מבקרים"
+      el.querySelector('span').textContent = n === 1 ? "ביקור" : "ביקורים"
       el.hidden = false
     })
     .catch(() => {})

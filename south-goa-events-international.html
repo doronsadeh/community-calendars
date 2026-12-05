@@ -144,7 +144,7 @@
       const n = Number(String(d.count).replace(/[^0-9]/g, '')) + 0
       const el = document.querySelector('.visits')
       el.querySelector('b').textContent = n.toLocaleString('en')
-      el.querySelector('span').textContent = n === 1 ? "visitor" : "visitors"
+      el.querySelector('span').textContent = n === 1 ? "visit" : "visits"
       el.hidden = false
     })
     .catch(() => {})
