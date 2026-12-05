@@ -479,7 +479,7 @@
         frame.src = url
       }
     } catch {}
-  }, 30000)
+  }, 10 * 60 * 1000)
 
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js')
