@@ -66,6 +66,22 @@
   main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; padding-block: 22px 40px; align-items: start; }
   .cal { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   .cal iframe { display: block; width: 100%; height: min(78vh, 760px); border: 0; background: #fff; }
+  /* Event type filters: none chosen shows the Google calendar; choosing types shows a list of just those */
+  .types { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .types .label { font-size: 13px; color: var(--muted); margin-inline-end: 4px; }
+  .tchip { font: inherit; font-size: 13px; border: 1px solid var(--line); background: transparent; color: var(--fg); padding: 3px 10px; border-radius: 999px; cursor: pointer; }
+  .tchip[aria-pressed="true"] { background: var(--mango); border-color: var(--mango); color: var(--mango-fg); }
+  .tchip small { opacity: .7; }
+  .types .clear { font: inherit; font-size: 13px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
+  .tchip:focus-visible, .types .clear:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  .cal iframe[hidden], .evlist[hidden] { display: none; }
+  .evlist { height: min(78vh, 760px); overflow: auto; padding: 4px 14px 14px; }
+  .evlist h3 { font-size: 14px; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
+  .evlist a { display: block; text-decoration: none; padding: 8px 10px; margin-bottom: 6px; border-radius: 10px; background: var(--bg); border-inline-start: 4px solid var(--c, var(--line)); }
+  .evlist a:hover { outline: 1px solid var(--line); }
+  .evlist .when { font-size: 12px; color: var(--muted); }
+  .evlist .what { font-weight: 500; }
+  .evlist .where, .evlist .kinds { font-size: 13px; color: var(--muted); }
   aside { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
   aside h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
   .topsearch { margin-top: 16px; max-width: 640px; position: relative; }
@@ -101,12 +117,12 @@
     .tabs button[aria-selected="true"] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
     main[data-tab="calendar"] aside, main[data-tab="questions"] .cal { display: none; }
     aside { position: static; max-height: none; }
-    .cal iframe { height: 70vh; }
+    .cal iframe, .evlist { height: 70vh; }
   }
 </style>
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <meta name="qa-version" content="a51310c33943">
-<meta name="events-version" content="d3756e591197">
+<meta name="events-version" content="4867e7d1f8dc">
 </head>
 <body>
 <header><div class="wrap">
@@ -124,7 +140,11 @@
 <div class="wrap">
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">יומן</button><button role="tab" aria-selected="false" data-tab="questions">שאלות (1)</button></div>
   <main data-tab="calendar">
-    <div class="cal"><iframe title="ארועי שייליש והפאבלה" data-src="https://calendar.google.com/calendar/embed?src=ce033bdea7c6107227e8f5b79f7a3f4ca66e96889b10949a0fbed33ab6411d68%40group.calendar.google.com&ctz=Asia%2FCalcutta&showTitle=0&showPrint=0&showTz=0&hl=iw" loading="lazy"></iframe></div>
+    <div class="cal">
+      <div class="types" role="group" aria-label="סוגי אירועים"><span class="label">סוגי אירועים:</span><button class="tchip" type="button" aria-pressed="false" data-tag="movement">ריקוד ותנועה</button><button class="tchip" type="button" aria-pressed="false" data-tag="music">מוזיקה ומסיבות</button><button class="clear" type="button" hidden>הצגת הכול</button></div>
+      <iframe title="ארועי שייליש והפאבלה" data-src="https://calendar.google.com/calendar/embed?src=ce033bdea7c6107227e8f5b79f7a3f4ca66e96889b10949a0fbed33ab6411d68%40group.calendar.google.com&ctz=Asia%2FCalcutta&showTitle=0&showPrint=0&showTz=0&hl=iw" loading="lazy"></iframe>
+      <div class="evlist" hidden></div>
+    </div>
     <aside aria-label="השאלות הנפוצות">
       
       <div class="scroll">
@@ -145,6 +165,7 @@
   </main>
 </div>
 <footer dir="ltr"><div class="wrap">© 2026 <a href="https://doronsadeh.me/" target="_blank" rel="noopener">Doron Sadeh Consulting</a></div></footer>
+<script type="application/json" id="events-data">[{"date":"2026-12-05","time":"19:30","end":null,"endTime":null,"title":"Dark Crescent · Pure Trance State","place":"The Mount, Palolem, South Goa","tags":["music","movement"],"link":"https://www.google.com/calendar/event?eid=a2FtMGxvMTdyMXRjdmZ2MjFvZzFnbmNwbmMgY2UwMzNiZGVhN2M2MTA3MjI3ZThmNWI3OWY3YTNmNGNhNjZlOTY4ODliMTA5NDlhMGZiZWQzM2FiNjQxMWQ2OEBn","color":"#7986cb"}]</script>
 <script>
 
   // A path GoatCounter hasn't seen yet answers 404 with a count of 0
@@ -297,6 +318,44 @@
     filter()
   }
 
+  let EVENTS = JSON.parse(document.getElementById('events-data').textContent)
+  const list = document.querySelector('.evlist')
+  const chosen = new Set()
+  const TAGS = {"yoga":"יוגה","movement":"ריקוד ותנועה","music":"מוזיקה ומסיבות","wellness":"מדיטציה וריפוי","workshop":"סדנאות ושיעורים","community":"קהילה וחגים","kids":"ילדים ומשפחה","food":"אוכל ושווקים","talks":"הרצאות והקרנות","outdoors":"ספורט וטבע","other":"אחר"}
+  const dayFmt = new Intl.DateTimeFormat("he-IL", { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+  const todayHere = () => new Intl.DateTimeFormat('en-CA', { timeZone: "Asia/Calcutta" }).format(new Date())
+  const escHtml = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+  function renderList() {
+    const on = chosen.size > 0
+    frame.hidden = on
+    list.hidden = !on
+    document.querySelector('.types .clear').hidden = !on
+    for (const b of document.querySelectorAll('.tchip')) b.setAttribute('aria-pressed', chosen.has(b.dataset.tag))
+    try { localStorage.setItem('types', JSON.stringify([...chosen])) } catch {}
+    if (!on) return
+    const now = todayHere()
+    const shown = EVENTS.filter((e) => e.date >= now && e.tags.some((k) => chosen.has(k)))
+    let html = '', day = ''
+    for (const e of shown) {
+      if (e.date !== day) { day = e.date; html += '<h3>' + dayFmt.format(new Date(e.date + 'T00:00:00Z')) + '</h3>' }
+      // Kept left to right so a Hebrew page doesn't show 07:00–19:00 as 19:00–07:00
+      const when = (e.time ? '⁦' + e.time + (e.endTime ? '–' + e.endTime : '') + '⁩' : "כל היום") + (e.end ? ' · ' + "עד" + ' ' + dayFmt.format(new Date(e.end + 'T00:00:00Z')) : '')
+      html += '<a href="' + escHtml(e.link || '#') + '" target="_blank" rel="noopener" style="--c:' + (e.color || '') + '">'
+        + '<div class="when">' + escHtml(when) + '</div><div class="what" dir="auto">' + escHtml(e.title) + '</div>'
+        + (e.place ? '<div class="where" dir="auto">' + escHtml(e.place) + '</div>' : '')
+        + '<div class="kinds">' + e.tags.map((k) => escHtml(TAGS[k])).join(' · ') + '</div></a>'
+    }
+    list.innerHTML = html || '<p class="empty">' + "אין אירועים קרובים מהסוגים שנבחרו." + '</p>'
+  }
+  for (const b of document.querySelectorAll('.tchip')) b.onclick = () => {
+    chosen.has(b.dataset.tag) ? chosen.delete(b.dataset.tag) : chosen.add(b.dataset.tag)
+    renderList()
+  }
+  document.querySelector('.types .clear')?.addEventListener('click', () => { chosen.clear(); renderList() })
+  try { for (const k of JSON.parse(localStorage.getItem('types') || '[]')) if (document.querySelector('.tchip[data-tag="' + k + '"]')) chosen.add(k) } catch {}
+  if (document.querySelector('.types')) renderList()
+
+
   const versionOf = (html, name) => (html.match(new RegExp('<meta name="' + name + '" content="([^"]*)"')) || [])[1]
   const current = { qa: versionOf(document.head.innerHTML, 'qa-version'), events: versionOf(document.head.innerHTML, 'events-version') }
   try {
@@ -324,6 +383,8 @@
       }
       if (next.events !== current.events) {
         current.events = next.events
+        const data = new DOMParser().parseFromString(html, 'text/html').getElementById('events-data')
+        if (data) { EVENTS = JSON.parse(data.textContent); renderList() }
         // Setting the same address doesn't reload a frame
         const url = new URL(frame.src)
         url.searchParams.set('r', Date.now())

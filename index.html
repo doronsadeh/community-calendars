@@ -60,6 +60,22 @@
   main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; padding-block: 22px 40px; align-items: start; }
   .cal { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   .cal iframe { display: block; width: 100%; height: min(78vh, 760px); border: 0; background: #fff; }
+  /* Event type filters: none chosen shows the Google calendar; choosing types shows a list of just those */
+  .types { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .types .label { font-size: 13px; color: var(--muted); margin-inline-end: 4px; }
+  .tchip { font: inherit; font-size: 13px; border: 1px solid var(--line); background: transparent; color: var(--fg); padding: 3px 10px; border-radius: 999px; cursor: pointer; }
+  .tchip[aria-pressed="true"] { background: var(--mango); border-color: var(--mango); color: var(--mango-fg); }
+  .tchip small { opacity: .7; }
+  .types .clear { font: inherit; font-size: 13px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
+  .tchip:focus-visible, .types .clear:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  .cal iframe[hidden], .evlist[hidden] { display: none; }
+  .evlist { height: min(78vh, 760px); overflow: auto; padding: 4px 14px 14px; }
+  .evlist h3 { font-size: 14px; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
+  .evlist a { display: block; text-decoration: none; padding: 8px 10px; margin-bottom: 6px; border-radius: 10px; background: var(--bg); border-inline-start: 4px solid var(--c, var(--line)); }
+  .evlist a:hover { outline: 1px solid var(--line); }
+  .evlist .when { font-size: 12px; color: var(--muted); }
+  .evlist .what { font-weight: 500; }
+  .evlist .where, .evlist .kinds { font-size: 13px; color: var(--muted); }
   aside { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
   aside h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
   .topsearch { margin-top: 16px; max-width: 640px; position: relative; }
@@ -95,7 +111,7 @@
     .tabs button[aria-selected="true"] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
     main[data-tab="calendar"] aside, main[data-tab="questions"] .cal { display: none; }
     aside { position: static; max-height: none; }
-    .cal iframe { height: 70vh; }
+    .cal iframe, .evlist { height: 70vh; }
   }
 </style>
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
