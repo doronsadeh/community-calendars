@@ -46,6 +46,8 @@
   header::after { content: ""; position: absolute; inset: auto 0 0; height: 14px;
     background: radial-gradient(14px 8px at 14px 14px, var(--bg) 98%, transparent) 0 0 / 28px 14px repeat-x; }
   .eyebrow { font-size: 13px; letter-spacing: .06em; opacity: .8; margin: 0 0 4px; }
+  footer { padding-block: 18px 28px; font-size: 13px; color: var(--muted); text-align: center; }
+  footer a { color: inherit; }
   /* Visitor count: bottom left of the header; under the search box on narrow screens */
   header .wrap { position: relative; }
   .visits { display: flex; gap: 28px; line-height: 1; width: max-content; margin: 16px auto 0 0; direction: ltr; }
@@ -103,6 +105,8 @@
   }
 </style>
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<meta name="qa-version" content="a51310c33943">
+<meta name="events-version" content="d3756e591197">
 </head>
 <body>
 <header><div class="wrap">
@@ -140,6 +144,7 @@
     </aside>
   </main>
 </div>
+<footer dir="ltr"><div class="wrap">© 2026 <a href="https://doronsadeh.me/" target="_blank" rel="noopener">Doron Sadeh Consulting</a></div></footer>
 <script>
 
   // A path GoatCounter hasn't seen yet answers 404 with a count of 0
@@ -150,7 +155,7 @@
     el.querySelector('span').textContent = n === 1 ? one : many
   }
   // Calendar additions: clicks on "Add to Google Calendar" and on the iCal link
-  Promise.all([counter(location.pathname), counter("add/ארועי-שייליש-והפאבלה.html"), counter("ical/ארועי-שייליש-והפאבלה.html")])
+  const loadCounts = () => Promise.all([counter(location.pathname), counter("add/ארועי-שייליש-והפאבלה.html"), counter("ical/ארועי-שייליש-והפאבלה.html")])
     .then(([visits, add, ical]) => {
       if (visits == null) return
       const el = document.querySelector('.visits')
@@ -162,6 +167,7 @@
       el.hidden = false
     })
     .catch(() => {})
+  loadCounts()
 
   const RESULTS = ["0 תוצאות","תוצאה אחת","2 תוצאות"]
 
@@ -290,6 +296,42 @@
     for (const o of document.querySelectorAll('.chip')) o.setAttribute('aria-pressed', o === c)
     filter()
   }
+
+  const versionOf = (html, name) => (html.match(new RegExp('<meta name="' + name + '" content="([^"]*)"')) || [])[1]
+  const current = { qa: versionOf(document.head.innerHTML, 'qa-version'), events: versionOf(document.head.innerHTML, 'events-version') }
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('refresh') || 'null')
+    sessionStorage.removeItem('refresh')
+    if (saved) {
+      document.querySelector('.tabs [data-tab="' + saved.tab + '"]')?.click()
+      // Again once fonts and images are in, as they change the layout
+      const restore = () => { scrollTo(0, saved.y); document.querySelector('.scroll').scrollTop = saved.pane }
+      requestAnimationFrame(restore)
+      addEventListener('load', restore, { once: true })
+    }
+  } catch {}
+  setInterval(async () => {
+    if (document.hidden) return
+    loadCounts()
+    try {
+      const html = await (await fetch(location.pathname, { cache: 'no-store' })).text()
+      const next = { qa: versionOf(html, 'qa-version'), events: versionOf(html, 'events-version') }
+      if (!next.qa || !next.events) return
+      if (next.qa !== current.qa) {
+        if (input.value.trim() || document.querySelector('details[open]')) return
+        try { sessionStorage.setItem('refresh', JSON.stringify({ tab: main.dataset.tab, y: scrollY, pane: document.querySelector('.scroll').scrollTop })) } catch {}
+        return location.reload()
+      }
+      if (next.events !== current.events) {
+        current.events = next.events
+        // Setting the same address doesn't reload a frame
+        const url = new URL(frame.src)
+        url.searchParams.set('r', Date.now())
+        frame.src = url
+      }
+    } catch {}
+  }, 30000)
+
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js')
   const installBtn = document.querySelector('.install')
