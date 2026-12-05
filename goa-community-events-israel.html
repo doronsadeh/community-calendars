@@ -63,13 +63,14 @@
   .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
   .btn { display: inline-block; background: var(--mango); color: var(--mango-fg); font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px; }
   .links a:not(.btn) { color: var(--sea-fg); opacity: .9; }
-  /* "All calendars": opens a row of links to the other public calendars under the header links */
+  /* "All calendars": opens a row of links to every public calendar (this one highlighted) under the header links */
   .switch { font: inherit; font-size: 14px; background: transparent; color: var(--sea-fg); border: 0; padding: 6px 4px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .switch:focus-visible, .calendars a:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .calendars { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .calendars[hidden] { display: none; }
   .calendars a { color: var(--sea-fg); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 999px; background: rgb(255 255 255 / .12); }
   .calendars a:hover { background: rgb(255 255 255 / .2); }
+  .calendars a[aria-current] { background: var(--mango); color: var(--mango-fg); }
   .install { font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: var(--sea-fg); border: 1.5px solid currentColor; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
   .install:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .install-hint { margin: 10px 0 0; font-size: 14px; background: rgb(255 255 255 / .12); border-radius: 10px; padding: 8px 12px; max-width: 640px; }
@@ -142,7 +143,7 @@
   <div class="links"><a class="btn" href="https://calendar.google.com/calendar/u/0?cid=M2IyOGQ2OTE4YTRmZGRmMzIwYzgwNzZkNzllNzMyNWI4MDkzMGU2OGNkN2M4ZWFkMWM5YmYzYzU2Y2MyOGY3ZUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer" data-goatcounter-click="add/goa-community-events-israel.html" data-goatcounter-title="Add to Google Calendar">הוספה ליומן גוגל</a>
     <a href="https://calendar.google.com/calendar/ical/3b28d6918a4fddf320c8076d79e7325b80930e68cd7c8ead1c9bf3c56cc28f7e%40group.calendar.google.com/public/basic.ics" data-goatcounter-click="ical/goa-community-events-israel.html" data-goatcounter-title="iCal link">קישור ליומנים אחרים (iCal)</a><button class="install" type="button" hidden>התקנה כאפליקציה</button>
     <button class="switch" type="button" aria-expanded="false" aria-controls="calendars">כל היומנים ▾</button></div>
-  <nav class="calendars" id="calendars" aria-label="כל היומנים" hidden><a href="south-goa-events-international.html" dir="auto">South Goa Events (International)</a></nav>
+  <nav class="calendars" id="calendars" aria-label="כל היומנים" hidden><a href="goa-community-events-israel.html" dir="auto" aria-current="page">Goa Community Events (Israel)</a><a href="south-goa-events-international.html" dir="auto">South Goa Events (International)</a></nav>
   <p class="install-hint" hidden>באייפון: לחצו על כפתור השיתוף ואז על "הוספה למסך הבית".</p>
   <form class="topsearch" role="search" onsubmit="return false">
     <input type="search" placeholder="חיפוש בשאלות ובתשובות, למשל: לחם מחמצת או &quot;בדיקות דם&quot;" aria-label="חיפוש בשאלות" autocomplete="off" enterkeyhint="search">
