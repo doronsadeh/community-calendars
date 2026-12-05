@@ -48,7 +48,8 @@
   .eyebrow { font-size: 13px; letter-spacing: .06em; opacity: .8; margin: 0 0 4px; }
   /* Visitor count: bottom left of the header; under the search box on narrow screens */
   header .wrap { position: relative; }
-  .visits { display: flex; flex-direction: column; align-items: center; line-height: 1; width: max-content; margin: 16px auto 0 0; }
+  .visits { display: flex; gap: 28px; line-height: 1; width: max-content; margin: 16px auto 0 0; direction: ltr; }
+  .visits > div { display: flex; flex-direction: column; align-items: center; }
   .visits b { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 7vw, 60px); color: var(--mango); }
   .visits span { font-size: 14px; opacity: .85; margin-top: 6px; }
   @media (min-width: 840px) { .visits { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 0; margin: 0; } }
@@ -114,7 +115,7 @@
     <input type="search" placeholder="Search questions and answers, e.g. sourdough bread or &quot;blood test&quot;" aria-label="Search questions" autocomplete="off" enterkeyhint="search">
     <span class="count" aria-live="polite"></span>
   </form>
-  <div class="visits" hidden><b></b><span></span></div>
+  <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds"><b></b><span></span></div></div>
 </div></header>
 <div class="wrap">
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">Calendar</button><button role="tab" aria-selected="false" data-tab="questions">Questions (0)</button></div>
@@ -137,14 +138,20 @@
 </div>
 <script>
 
-  fetch("https://doronsadeh.goatcounter.com/counter/" + encodeURIComponent(location.pathname) + '.json')
-    .then((r) => r.ok ? r.json() : null)
-    .then((d) => {
-      if (!d?.count) return
-      const n = Number(String(d.count).replace(/[^0-9]/g, '')) + 0
+  // A path GoatCounter hasn't seen yet answers 404 with a count of 0
+  const counter = (path) => fetch("https://doronsadeh.goatcounter.com/counter/" + encodeURIComponent(path) + '.json')
+    .then((r) => r.status === 403 ? null : r.json()).then((d) => d && Number(String(d.count).replace(/[^0-9]/g, '')))
+  const show = (el, n, one, many) => {
+    el.querySelector('b').textContent = n.toLocaleString('en')
+    el.querySelector('span').textContent = n === 1 ? one : many
+  }
+  // Calendar additions: clicks on "Add to Google Calendar" and on the iCal link
+  Promise.all([counter(location.pathname), counter("add/south-goa-events-international.html"), counter("ical/south-goa-events-international.html")])
+    .then(([visits, add, ical]) => {
+      if (visits == null) return
       const el = document.querySelector('.visits')
-      el.querySelector('b').textContent = n.toLocaleString('en')
-      el.querySelector('span').textContent = n === 1 ? "visit" : "visits"
+      show(el.querySelector('.stat-visits'), visits + 0, "visit", "visits")
+      show(el.querySelector('.stat-adds'), (add || 0) + (ical || 0), "calendar add", "calendar adds")
       el.hidden = false
     })
     .catch(() => {})

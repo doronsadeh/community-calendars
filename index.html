@@ -42,7 +42,8 @@
   .eyebrow { font-size: 13px; letter-spacing: .06em; opacity: .8; margin: 0 0 4px; }
   /* Visitor count: bottom left of the header; under the search box on narrow screens */
   header .wrap { position: relative; }
-  .visits { display: flex; flex-direction: column; align-items: center; line-height: 1; width: max-content; margin: 16px auto 0 0; }
+  .visits { display: flex; gap: 28px; line-height: 1; width: max-content; margin: 16px auto 0 0; direction: ltr; }
+  .visits > div { display: flex; flex-direction: column; align-items: center; }
   .visits b { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 7vw, 60px); color: var(--mango); }
   .visits span { font-size: 14px; opacity: .85; margin-top: 6px; }
   @media (min-width: 840px) { .visits { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 0; margin: 0; } }
