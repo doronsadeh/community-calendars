@@ -115,6 +115,7 @@
   summary::-webkit-details-marker { display: none; }
   summary::before { content: "+"; color: var(--sea); font-weight: 600; width: 1ch; flex: none; }
   details[open] summary::before { content: "–"; }
+  details.shared { background: color-mix(in srgb, var(--sea) 10%, transparent); box-shadow: inset 3px 0 0 var(--sea); padding-inline: 10px; border-radius: 6px; }
   .answer { margin: 6px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
   .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
   .empty { color: var(--muted); padding: 12px 0; }
@@ -163,7 +164,7 @@
       <div class="chips"><button class="chip" aria-pressed="true" data-cat="">הכול</button><button class="chip" aria-pressed="false" data-cat="Community">Community</button><button class="chip" aria-pressed="false" data-cat="אירועים">אירועים</button><button class="chip" aria-pressed="false" data-cat="שירותים">שירותים</button><button class="chip" aria-pressed="false" data-cat="אוכל">אוכל</button><button class="chip" aria-pressed="false" data-cat="מקומות">מקומות</button><button class="chip" aria-pressed="false" data-cat="תחבורה">תחבורה</button><button class="chip" aria-pressed="false" data-cat="פעילויות">פעילויות</button><button class="chip" aria-pressed="false" data-cat="ילדים">ילדים</button></div>
       <div class="scroll">
       <section><h2>השאלות הנפוצות</h2><div class="list">
-    <details data-cat="Community" data-asked="8">
+    <details id="q-53" data-cat="Community" data-asked="8">
       <summary><span dir="auto">מה מנהגי האבלות וההלוויה במשפחה הודית, והאם מקובל שהקהילה תגיע?</span></summary>
       <p class="answer" dir="auto">אביגיל גרץ מסרה מה שקיסאן הסביר לה: לא אומרים לאשתו של הנפטר בלילה כדי שלא יהיה לה קשה מדי, אלא רק בבוקר. אחר הצהריים תהיה השריפה, ועד אז הנפטר נשאר בבית ושם באים להיפרד ממנו. המשפחה לא גדולה מאוד. ביקשו להיות ממש רגישים בנושא.
 
@@ -174,294 +175,294 @@
 אפשר להגיע לנחם גם בהמשך השבוע ולא רק ביום ההלוויה: יש מנהג דומה לשבעה והמשפחה יושבת 11 ימים. עדכון לגבי הלוויית נהג הריקשה: ההלוויה כבר התקיימה. לפי קרן, רצוי מאוד להגיע בימים הקרובים לבית המשפחה לניחום אבלים בשעות 10:00-13:00 ו-16:00-20:00. אהודי סיפר שאחד הגברים אמר לו שמחר אפשר לבוא, אחר כך יש כמה ימים שלא כל אחד יכול לבוא, ואחרי 4-5 ימים שוב אפשר. הוא לא בקיא במנהגים, ולכן כדאי לברר. לגבי מיקום בית המשפחה לניחום: דורון שדה השיב &quot;כאן&quot;, כנראה עם שיתוף מיקום (פרטי המיקום עצמם לא מופיעים בהודעה).</p>
       <div class="meta">נשאלה 8 פעמים · Community</div>
     </details>
-    <details data-cat="Community" data-asked="3">
+    <details id="q-55" data-cat="Community" data-asked="3">
       <summary><span dir="auto">איפה ועם מי מתאמים תרומות דם עבור הילדים הפצועים, ואיפה אפשר להירשם לעזרה?</span></summary>
       <p class="answer" dir="auto">בבית החולים ויקטור במרגאו. אילה בשור ציינה שמחכים לאישור סופי מבית החולים לגבי סוגי הדם והתזמון לפני שיוצאים. עדכון מהחמ&quot;ל (דני צור): כרגע אין צורך בעוד תרומות דם ואין צורך לנסוע מחר במיוחד בשביל זה. מבקשים להמשיך להירשם באפליקציה (<a href="https://hamal-goa-help.netlify.app)" target="_blank" rel="noopener noreferrer">https://hamal-goa-help.netlify.app)</a> כתורמים פוטנציאליים, כדי שאם יהיה צורך יוכלו לפנות אליכם מהר. יש גם גרסה באנגלית ובעברית של האתר: <a href="https://hamal-goa-help.netlify.app/?lang=en" target="_blank" rel="noopener noreferrer">https://hamal-goa-help.netlify.app/?lang=en</a> . ההודעה באנגלית מבקשת תורמי דם (דחוף A+, וגם A-, O+, O-), מתנדבים לנהיגה, תמיכה בבית החולים (באישור מראש בלבד), עזרה לאחים ולבית ותמיכה רגשית. אין להגיע לבית החולים ללא תיאום ואישור מראש.</p>
       <div class="meta">נשאלה 3 פעמים · Community</div>
     </details>
-    <details data-cat="אירועים" data-asked="2">
+    <details id="q-38" data-cat="אירועים" data-asked="2">
       <summary><span dir="auto">איפה מתקיימות פעילויות החנוכה (הפנינג חנוכה לילדי הקהילה, יצירות, הפעלות והצגת ילדים) בדרום גואה?</span></summary>
       <p class="answer" dir="auto">אצל חב&quot;ד בראג&#39;בג. לפי תשובה נוספת, פעילויות החנוכה מתקיימות בבית חב&quot;ד בפאלולים (Palolem), לא בקופנגן.</p>
       <div class="meta">נשאלה 2 פעמים · אירועים</div>
     </details>
-    <details data-cat="אירועים" data-asked="2">
+    <details id="q-6" data-cat="אירועים" data-asked="2">
       <summary><span dir="auto">איפה אפשר למצוא את הקישור ליומן האירועים של הקבוצות בגואה?</span></summary>
       <p class="answer" dir="auto">הקישורים: להוספה ליומן גוגל שלכם tinyurl.com/goa-events, ולצפייה בלבד tinyurl.com/goa-events-view. יש יומן נפרד לכל קבוצת קבוצות. יומן לקהילה הבינלאומית נפתח ויעלה כשיאשרו חברות. עדכון: כעת יש שני יומני גוגל שאפשר להוסיף, אחד של הקבוצות הבינלאומיות ואחד של הישראלים. מקליקים על הקישור והיומן נוסף ליומן שלך. היומן הבינלאומי: <a href="https://calendar.google.com/calendar/u/0?cid=MWYwZGFlZDNjM2ZiMjBjMGI0ODNiN2E0NDAzMmE4ZjI3MDZjZGI0MTg1M2I2YTE0NjViMWRmZTdiYWFlZDgzMkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer">https://calendar.google.com/calendar/u/0?cid=MWYwZGFlZDNjM2ZiMjBjMGI0ODNiN2E0NDAzMmE4ZjI3MDZjZGI0MTg1M2I2YTE0NjViMWRmZTdiYWFlZDgzMkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t</a> היומן הישראלי: <a href="https://calendar.google.com/calendar/u/0?cid=M2IyOGQ2OTE4YTRmZGRmMzIwYzgwNzZkNzllNzMyNWI4MDkzMGU2OGNkN2M4ZWFkMWM5YmYzYzU2Y2MyOGY3ZUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer">https://calendar.google.com/calendar/u/0?cid=M2IyOGQ2OTE4YTRmZGRmMzIwYzgwNzZkNzllNzMyNWI4MDkzMGU2OGNkN2M4ZWFkMWM5YmYzYzU2Y2MyOGY3ZUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t</a></p>
       <div class="meta">נשאלה 2 פעמים · אירועים</div>
     </details>
-    <details data-cat="שירותים" data-asked="2">
+    <details id="q-18" data-cat="שירותים" data-asked="2">
       <summary><span dir="auto">איפה אפשר לקנות נרות לחנוכייה בדרום גואה?</span></summary>
       <p class="answer" dir="auto">בבית חב&quot;ד, וגם בסופר הממשלתי, שם נמצאו נרות כמו של חנוכייה. בסופר הממשלתי הנרות נמצאים בקומה העליונה, ממש מול מחלקת הבגדים, ויש מלא גדלים. לפי תשובה נוספת, למעלה באזור הנרות ליד הכלי זכוכית יש נרות לבנים דקים כמו של חנוכה, באריזת נייר.</p>
       <div class="meta">נשאלה 2 פעמים · שירותים</div>
     </details>
-    <details data-cat="אוכל" data-asked="2">
+    <details id="q-7" data-cat="אוכל" data-asked="2">
       <summary><span dir="auto">האם אפשר להשיג בדרום גואה ירקות אורגניים ולחם מחמצת או לחם איכותי?</span></summary>
       <p class="answer" dir="auto">לגבי לחם מחמצת: שיר שמואל טרגר מוכרת לחמי מחמצת ומזמינה להצטרף לקבוצת הוואטסאפ שלה (הקישור נמצא בקבוצה, אפשר לבקש שם). מור שביט ממליצה עליה ואומרת שהלחם שלה הטוב ביותר. בבייקרי בטמבוודה (Tambowada) לפעמים אפשר לבוא ולקחת לחם בלי הזמנה מראש. בבית חב&quot;ד יש חלות לשבת במאפייה שלהם (לפי נטע מחב&quot;ד גואה). ב-La Fetta הרבה פעמים יש לחם; לדברי המגיבה זה לא הכי איכותי אבל יותר מהממוצע. לא נמסר מידע לגבי ירקות אורגניים.</p>
       <div class="meta">נשאלה 2 פעמים · אוכל</div>
     </details>
-    <details data-cat="שירותים" data-asked="2">
+    <details id="q-11" data-cat="שירותים" data-asked="2">
       <summary><span dir="auto">האם אפשר להיכנס לאתרים ישראליים (כמו בנק הפועלים או פייבוקס) מחוץ לישראל (למשל מגואה)?</span></summary>
       <p class="answer" dir="auto">כן, אפשר להיכנס עם VPN. Giyo כתב שיש גישה לאתר בנק הפועלים מגואה. בסרי לנקה לא הייתה גישה. VPN מסתיר את המיקום ומציג שאתם בישראל, וכך אפשר להיכנס לאתרים החסומים לגלישה מחו&quot;ל, כולל פייבוקס. פייבוקס לא נפתח בהודו בלי VPN, וצריך לפתוח VPN על מדינה אחרת. מישהי כתבה שהשתמשה ב-VPN והצליחה לקבל ולהשתמש בפייבוקס מהודו. לינוי הוסיפה שאצלה זה עובד על חבילת סלולר מהארץ של גולן טלקום, ועל הסים ההודי המקומי מקבלים הודעת שגיאה. מומלץ לא להשתמש בחינמיים כי הם לרוב רוגלות ומזיקים. יניב משתמש ב-NordVPN ומרוצה, ושיתף קישור הפניה שנותן 3 חודשי מתנה: <a href="https://refer-nordvpn.com/yGNxKCHvlyv" target="_blank" rel="noopener noreferrer">https://refer-nordvpn.com/yGNxKCHvlyv</a></p>
       <div class="meta">נשאלה 2 פעמים · שירותים</div>
     </details>
       </div></section>
       <section><h2>כל השאלות <span class="n">(59)</span></h2><div class="list">
-    <details data-cat="מקומות" data-asked="1">
+    <details id="q-61" data-cat="מקומות" data-asked="1">
       <summary><span dir="auto">Where is the youth center located, and who is the open drop-in session for?</span></summary>
       <p class="answer" dir="auto">Tamar Cohen Yogev shared the location on Google Maps: <a href="https://maps.app.goo.gl/yEwGV5hNECJPtJ96A?g_st=iw." target="_blank" rel="noopener noreferrer">https://maps.app.goo.gl/yEwGV5hNECJPtJ96A?g_st=iw.</a> Meirav said the session is for ages 11 and up. Younger kids had an activity at Beit Bina, which should be over soon.</p>
       <div class="meta">נשאלה פעם אחת · מקומות</div>
     </details>
-    <details data-cat="Community" data-asked="1">
+    <details id="q-60" data-cat="Community" data-asked="1">
       <summary><span dir="auto">מהם הקריטריונים לתרומת דם, ומה הכוונה במגבלת ה-45?</span></summary>
       <p class="answer" dir="auto">המגבלה של 45 היא משקל ולא גיל: מי ששוקל פחות מ-45 ק&quot;ג לא יכול לתרום.</p>
       <div class="meta">נשאלה פעם אחת · Community</div>
     </details>
-    <details data-cat="אירועים" data-asked="1">
+    <details id="q-59" data-cat="אירועים" data-asked="1">
       <summary><span dir="auto">האם אפשר לקבל גרסה באנגלית של הודעת ההזמנה לאירוע קהילתי כדי להפיץ אותה בקהילה הבין־לאומית?</span></summary>
       <p class="answer" dir="auto">נטע מרילי פרסמה תרגום באנגלית: מדורה קהילתית הערב ב-18:00 עם הדלקת נרות חנוכה, פעילות לילדים וכיבוד. המיקום המדויק יישלח בקבוצה.</p>
       <div class="meta">נשאלה פעם אחת · אירועים</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-56" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">איפה אפשר לבדוק מה סוג הדם שלי?</span></summary>
       <p class="answer" dir="auto">אם יש לך אפליקציה של קופת החולים, סוג הדם אמור להופיע שם בנתונים שלך.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="תחבורה" data-asked="1">
+    <details id="q-57" data-cat="תחבורה" data-asked="1">
       <summary><span dir="auto">מאיפה כדאי לאסוף את התורמים להסעה לבית החולים?</span></summary>
       <p class="answer" dir="auto">מור שביט הציעה שהכי טוב לאסוף מצאודי (Chaudi) מתחנת הריקשות.</p>
       <div class="meta">נשאלה פעם אחת · תחבורה</div>
     </details>
-    <details data-cat="Community" data-asked="1">
+    <details id="q-54" data-cat="Community" data-asked="1">
       <summary><span dir="auto">האם אפשר לתרום דם מסוג שונה מהסוג שמבקשים עבור הילדים הפצועים?</span></summary>
       <p class="answer" dir="auto">נטע מרילי כתבה שמקבלים A-, A+, O+ ו-O-. רותם וראד הוסיפה שכשאפשר מעדיפים לתת בדיוק את סוג הדם הנדרש, וכל השאר יכולים לתת מענה אבל פחות אופטימלי, וכך גם בארץ.</p>
       <div class="meta">נשאלה פעם אחת · Community</div>
     </details>
-    <details data-cat="אירועים" data-asked="1">
+    <details id="q-52" data-cat="אירועים" data-asked="1">
       <summary><span dir="auto">What time does an activity or event at the youth center start?</span></summary>
       <p class="answer" dir="auto">Eliran confirmed that today&#39;s activity at the youth center with him and Itay starts at 18:30, and said he will be there.</p>
       <div class="meta">נשאלה פעם אחת · אירועים</div>
     </details>
-    <details data-cat="מקומות" data-asked="1">
+    <details id="q-51" data-cat="מקומות" data-asked="1">
       <summary><span dir="auto">האם יש בית חב&quot;ד בקוצ&#39;ין או באזורים אחרים בהודו, ולאן כדאי להמשיך משם?</span></summary>
       <p class="answer" dir="auto">אין בית חב&quot;ד בקוצ&#39;ין. מומלץ להמשיך אחרי קוצ&#39;ין לורקלה, לבית הלב. בנוסף, במונאר יש בית חב&quot;ד.</p>
       <div class="meta">נשאלה פעם אחת · מקומות</div>
     </details>
-    <details data-cat="פעילויות" data-asked="1">
+    <details id="q-50" data-cat="פעילויות" data-asked="1">
       <summary><span dir="auto">האם בלינדה עדיין עובדת בסאונת הנשים (The Sanctuary) ומי מנחה שם עכשיו?</span></summary>
       <p class="answer" dir="auto">לא. בלינדה כבר לא עובדת בסאונה ולא חזרה. ליאוני היא זו שעובדת שם עכשיו ומנחה את סאונת הנשים.</p>
       <div class="meta">נשאלה פעם אחת · פעילויות</div>
     </details>
-    <details data-cat="מקומות" data-asked="1">
+    <details id="q-49" data-cat="מקומות" data-asked="1">
       <summary><span dir="auto">יש המלצות למלון או חדרים באזור פאטנם (Patnem) למשפחה מבוגרת שמגיעה לביקור?</span></summary>
       <p class="answer" dir="auto">מיכל המליצה על אושיאניק (Oceanic), מקום בוטיקי ונחמד, מתאים אם מסוגלים לטפס קצת מדרגות. עדי המליצה על Vayo Villa. בנוסף הומלצו: זסט, סבוי, גט אווי, The Wave (לא כולם בפאטנם), נאדה וילה וקאסה ג&#39;אלי. יובל נבו הצטרף להמלצה ואמר שההורים שלו שוהים שם עכשיו וממש מרוצים (לא ברור לאיזה מקום התכוון).</p>
       <div class="meta">נשאלה פעם אחת · מקומות</div>
     </details>
-    <details data-cat="פעילויות" data-asked="1">
+    <details id="q-48" data-cat="פעילויות" data-asked="1">
       <summary><span dir="auto">מי יכול להמליץ על מטפל או מטפלת בסאונד הילינג (sound healing) בדרום גואה?</span></summary>
       <p class="answer" dir="auto">טליה לוי לא הייתה אצלו בעצמה אך שמעה הרבה המלצות טובות. תמר כהן יוגב אמרה שהיו אצלו אתמול והיה מעולה (שיתפה גם תמונה). לא צוין שם של מטפל בהודעות, ולכן כדאי לפנות אליהן ישירות לפרטים.</p>
       <div class="meta">נשאלה פעם אחת · פעילויות</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-47" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">האם יש מכבסה בפאטנם?</span></summary>
       <p class="answer" dir="auto">כן, יש מכבסה ב&#39;הום&#39; באזור של הקאו קורנר בפאטנם.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-46" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">מי יכול להמליץ על רופא/ת שיניים בדרום גואה (למשל לסתימה)?</span></summary>
       <p class="answer" dir="auto">שני בר נס עשתה סתימה בקרוואר, בהמלצה של מירב. הסתימה לקחה כ-7 דקות, הרופא היה חמוד מאוד, והמרפאה מאורגנת ונקייה: <a href="https://maps.app.goo.gl/7oD2R3FSNitxeDvg9." target="_blank" rel="noopener noreferrer">https://maps.app.goo.gl/7oD2R3FSNitxeDvg9.</a> לדבריה אפשר לעשות סתימה גם בצאודי. בצאודי יש גם רופא שיניים של בחור בריטי שמגיע כל שנה לטיפולים (לא מניסיון אישי שלה). הוא נמצא מול הפאי, בצד השני, ובדיוק מול בדיקות הדם: הבדיקות בצד ימין והוא בצד שמאל, בקומה 2, עם שלט של ציור שן וסרט אדום.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="אוכל" data-asked="1">
+    <details id="q-45" data-cat="אוכל" data-asked="1">
       <summary><span dir="auto">איפה אפשר להשיג סופגניות בדרום גואה?</span></summary>
       <p class="answer" dir="auto">דורון הציע לנסות את סופגניטו, חברת בת של זומאטו. אבילגיל ציינה שאצלם לא מוכרים את הסוג הכי פשוט (בלי מילוי).</p>
       <div class="meta">נשאלה פעם אחת · אוכל</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-44" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">איפה אפשר לקנות דגלים טיבטיים בגואה?</span></summary>
       <p class="answer" dir="auto">יש חנות טיבטית ברחוב הראשי של פאלולים, בצד שממול לבית בינה, בערך 300 מטר לפני בית בינה.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-43" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">איפה אפשר להשיג מצוף נודל (מצוף בריכה) בדרום גואה?</span></summary>
       <p class="answer" dir="auto">אם לא מוצאים בחנויות באזור, אפשר להזמין מדקטלון.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="מקומות" data-asked="1">
+    <details id="q-42" data-cat="מקומות" data-asked="1">
       <summary><span dir="auto">מה זו חנות הבילבונג בפאלולים ואיפה היא נמצאת?</span></summary>
       <p class="answer" dir="auto">זו חנות בפאלולים שמחזיקה מוצרים של בילבונג. לפי תשובה נוספת, לרוב אלה חיקויים עם תגיות סתם, ולרוב לא בסגנון של בילבונג. החנות ממש קרובה לירידה לחוף.</p>
       <div class="meta">נשאלה פעם אחת · מקומות</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-41" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">האם חנות הבילבונג פתוחה בימי ראשון?</span></summary>
       <p class="answer" dir="auto">כן, היא פתוחה בימי ראשון. אין יום שבו מפספסים עבודה כי אנחנו בעונה.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="מקומות" data-asked="1">
+    <details id="q-40" data-cat="מקומות" data-asked="1">
       <summary><span dir="auto">איפה נמצא בית חב&quot;ד בפאלולים?</span></summary>
       <p class="answer" dir="auto">אפשר לחפש במפות (גם בעברית) &quot;בית חב&quot;ד פאלולים&quot; והמיקום יופיע.</p>
       <div class="meta">נשאלה פעם אחת · מקומות</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-39" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">מי יכולה להמליץ על מעצבת או מטפלת תלתלים בגואה?</span></summary>
       <p class="answer" dir="auto">ortal shalom ממליצה בחום, מניסיון אישי, על אומנית התלתלים שתויגה בהודעה (אין שם מפורש בצ&#39;אט, רק תיוג). כדאי לפנות אליה ישירות לשאלות, למשל לגבי לימוד ילדה מתולתלת לטפל בתלתלים וטיפול עומק ראשוני.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="אוכל" data-asked="1">
+    <details id="q-37" data-cat="אוכל" data-asked="1">
       <summary><span dir="auto">איפה אפשר להשיג עוגת יומולדת בגואה?</span></summary>
       <p class="answer" dir="auto">ממליצים על נטע (נטע מרילי, חב&quot;ד גואה). כמה אנשים אמרו שהם קונים אצלה עוגות יומולדת כל שנה.</p>
       <div class="meta">נשאלה פעם אחת · אוכל</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-36" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">מי יכולה להמליץ על קוסמטיקאית לגבות וטיפולי פנים בגואה?</span></summary>
       <p class="answer" dir="auto">אלכס ממליצה בחום על נועה לגבות. נועה קוטלר כתבה בעצמה שהיא עושה גבות, שפם, טיפולי פנים ושעווה. היא חוזרת לעבודה ביום שני ה-14.12, ורצוי לקבוע מראש.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="מקומות" data-asked="1">
+    <details id="q-35" data-cat="מקומות" data-asked="1">
       <summary><span dir="auto">האם יש צל במפל בופור בשעות הבוקר עד הצהריים או שהמקום חשוף לשמש?</span></summary>
       <p class="answer" dir="auto">יש צל בצד, אבל המים עצמם בשמש, וזה גם בסדר. יונתן זק ושלו היו שם מ-11 עד 3, והיה יותר כיף בחלק השני של היום.</p>
       <div class="meta">נשאלה פעם אחת · מקומות</div>
     </details>
-    <details data-cat="מקומות" data-asked="1">
+    <details id="q-34" data-cat="מקומות" data-asked="1">
       <summary><span dir="auto">האם יש מים במפל בופור ובמפלים בדרום גואה?</span></summary>
       <p class="answer" dir="auto">כן. בר נחום כתב שיש מים במפל בופור ושלח קישור למיקום בגוגל מפות. יונתן זק היה שם יום קודם ואמר שהיה מצוין, והוסיף טיפ: החצי השני של היום מוצל יותר.</p>
       <div class="meta">נשאלה פעם אחת · מקומות</div>
     </details>
-    <details data-cat="אירועים" data-asked="1">
+    <details id="q-33" data-cat="אירועים" data-asked="1">
       <summary><span dir="auto">When does the movie screening at the Youth Center end?</span></summary>
       <p class="answer" dir="auto">The Campeones screening ended around 22:03, according to Shay (about 20 minutes before the question was answered).</p>
       <div class="meta">נשאלה פעם אחת · אירועים</div>
     </details>
-    <details data-cat="מקומות" data-asked="1">
+    <details id="q-32" data-cat="מקומות" data-asked="1">
       <summary><span dir="auto">יש המלצות לטיול בקרלה (Kerala)?</span></summary>
       <p class="answer" dir="auto">נועה שיתפה קישורים לקבוצות וואטסאפ של ורקלה (הקישור נמצא בקבוצה) ושל קוצ&#39;י (הקישור נמצא בקבוצה). בקבוצה של ורקלה יש קישור למסמך עם כל ההמלצות.</p>
       <div class="meta">נשאלה פעם אחת · מקומות</div>
     </details>
-    <details data-cat="מקומות" data-asked="1">
+    <details id="q-30" data-cat="מקומות" data-asked="1">
       <summary><span dir="auto">האם נחש הגפן הירוק שנראה בגואה מסוכן?</span></summary>
       <p class="answer" dir="auto">לפי מה שגלעד הבין, הנחש יפיפה ולא מסוכן.</p>
       <div class="meta">נשאלה פעם אחת · מקומות</div>
     </details>
-    <details data-cat="אוכל" data-asked="1">
+    <details id="q-29" data-cat="אוכל" data-asked="1">
       <summary><span dir="auto">איפה קונים ביצים בדרום גואה והאם בטוח לאכול אותן?</span></summary>
       <p class="answer" dir="auto">בכל מכולת יש ביצים רגילות, ולדעתו של יובל נבו בטוח לאכול אותן והן מגיעות ממקום מסודר. בניצת ובעוד מקומות יש ביצים באיכות גבוהה יותר, אבל הן יקרות יותר. גם אביגיל קנתה לאחרונה בניצת. אינה ממליצה להזמין ביצי חופש מספק, פרטי הקשר שלו נמצאים בקבוצה. אצלו אפשר להזמין גם חלב טרי, במחיר זול ועם משלוח עד הבית.</p>
       <div class="meta">נשאלה פעם אחת · אוכל</div>
     </details>
-    <details data-cat="תחבורה" data-asked="1">
+    <details id="q-28" data-cat="תחבורה" data-asked="1">
       <summary><span dir="auto">איך אפשר לדעת מתי יוצאים האוטובוסים (ממוזגים ולא ממוזגים) למרגאו?</span></summary>
       <p class="answer" dir="auto">עינב גוז המליצה להתקשר לתחנה המרכזית בצ&#39;אודי, שם עונים לטלפון (את המספר אפשר לבקש בקבוצה). נטע שיתפה לוח זמנים של האוטובוסים מתחנת האוטובוסים של צ&#39;אודי, והוסיפה שגם האוטובוסים הלא ממוזגים בסדר גמור.</p>
       <div class="meta">נשאלה פעם אחת · תחבורה</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-27" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">מהן שעות הפעילות של הסופר הממשלתי בשבת וביום ראשון?</span></summary>
       <p class="answer" dir="auto">לי ורדי ענה שהסופר סגור ביום ראשון.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="פעילויות" data-asked="1">
+    <details id="q-26" data-cat="פעילויות" data-asked="1">
       <summary><span dir="auto">האם יש ספורט ימי (למשל גלישה) בחופים בדרום גואה, כמו מובור?</span></summary>
       <p class="answer" dir="auto">יניב כתב שבחוף אגונדה יש לפעמים גלישה.</p>
       <div class="meta">נשאלה פעם אחת · פעילויות</div>
     </details>
-    <details data-cat="מקומות" data-asked="1">
+    <details id="q-25" data-cat="מקומות" data-asked="1">
       <summary><span dir="auto">איפה נמצא הטיול לנחל עם חבל הטרזן בדרום גואה?</span></summary>
       <p class="answer" dir="auto">שותף קישור למיקום בגוגל מפות: <a href="https://maps.app.goo.gl/ngakyfg6N2BvMceS9?g_st=aw." target="_blank" rel="noopener noreferrer">https://maps.app.goo.gl/ngakyfg6N2BvMceS9?g_st=aw.</a> אהוד מציין שהמיקום בקישור מוביל לנקודה בצד השני של הנהר, ולכן סימן באדום (בתמונה) את הקטע הנכון: צריך לחנות בצד השני ולרדת משם ברגל.</p>
       <div class="meta">נשאלה פעם אחת · מקומות</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-24" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">האם יש מקום למשוך מזומן בפאלולים?</span></summary>
       <p class="answer" dir="auto">אין כספומט בפאלולים. יש רק צינג (שירות משיכת מזומן/שינוי כסף).</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="אירועים" data-asked="1">
+    <details id="q-23" data-cat="אירועים" data-asked="1">
       <summary><span dir="auto">האם מישהו משחרר מקום (בינ&quot;ה) להיום לקבוצה של כמה אנשים?</span></summary>
       <p class="answer" dir="auto">טליה משחררת בינ&quot;ה לשניים (לא לארבעה).</p>
       <div class="meta">נשאלה פעם אחת · אירועים</div>
     </details>
-    <details data-cat="אוכל" data-asked="1">
+    <details id="q-22" data-cat="אוכל" data-asked="1">
       <summary><span dir="auto">איפה אפשר לאכול המבורגר בקר או סטייק בדרום גואה?</span></summary>
       <p class="answer" dir="auto">הוצעו כמה מקומות: Cow Corner (לפי מה ששמעו, לא נבדק), Kanvas בפאלולים, ו-Nest שם יש סטייק טוב (גם בלי שומן, ואפשר לבקש משהו אחר). ג&#39;ונתן כתב שיש שם רק חזיר ועוף, אבל לא ברור לאיזה מקום התכוון. על Nest בדרום פאלולים: הסטייק טוב אבל רזה ונטול שומן, ואפשר לנסות לבקש משהו אחר. להגעה נכנסים בדרך שיוצאת מאזור ה-9pm והמנדלה עד האזור שמקביל לים, ובפנייה שם יש מסאג&#39; וחניה ומשם נכנסים ישר ל-Nest. גם בקאלה בהייה (Kala Bhaiya) יש או היה סטייק (גליה הצמחונית שמעה המלצות, וכדאי לבדוק שהוא עדיין בתפריט). אביב אישר שיש שם, אבל לטעמו הוא פחות מעניין מזה של Nest. לפי OM, Kanvas ונאדה ברהמה הם אותו מקום עם אותם בעלים ואותו תפריט, כך ש-Kanvas אינו מקום נוסף באמת.</p>
       <div class="meta">נשאלה פעם אחת · אוכל</div>
     </details>
-    <details data-cat="אוכל" data-asked="1">
+    <details id="q-21" data-cat="אוכל" data-asked="1">
       <summary><span dir="auto">איפה אפשר לקבל אוכל איורוודי נקי וטעים בדרום גואה?</span></summary>
       <p class="answer" dir="auto">shani ממליצה על Akti Couture ועל Canteen Indian (קנטין הודי), שם לדבריה מבשלים נקי, תלוי במה שמזמינים.</p>
       <div class="meta">נשאלה פעם אחת · אוכל</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-20" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">מה צריך לעשות לגבי C form כשמסבלטים בית בגואה?</span></summary>
       <p class="answer" dir="auto">סבלט הוא דבר מורכב וחובה לעשות אותו בהסכמה עם בעל הנכס. בעל הבית הוא זה שצריך להנפיק את ה-C form עבור הדיירים החדשים. צריך לתת לבעל הבית תשלום או להגיע איתו להסדר, כמו שסיוון אמרה, כי זה עוד תשלום בשבילו. מומלץ לא להתמקח איתו, כי הוא לא חייב לאשר סאבלט בכלל.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-19" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">מי נהג מונית מומלץ בדרום גואה?</span></summary>
       <p class="answer" dir="auto">ארז המליץ על נהג, פרטי הקשר נמצאים בקבוצה, ועל מונית בשם, פרטי הקשר נמצאים בקבוצה.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-17" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">האם יש רופא ילדים שאפשר להתייעץ איתו מרחוק?</span></summary>
       <p class="answer" dir="auto">נטע מחב&quot;ד גואה כתבה שהיא מתייעצת עם רופא ילדים מהארץ, ורמזה שהיא יכולה לעזור בכך. לא פורטו שם או פרטי קשר, ולכן כדאי לשאול בקבוצה.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-16" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">האם מעבדה לבדיקות דם בגואה פתוחה בחגים?</span></summary>
       <p class="answer" dir="auto">מכיוון שמדובר במקום פרטי, סביר שהמעבדה תהיה פתוחה גם בחג (למשל בחנוכה). כדי לוודא, אפשר לבדוק בגוגל.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="אירועים" data-asked="1">
+    <details id="q-15" data-cat="אירועים" data-asked="1">
       <summary><span dir="auto">מתי ואיפה מתקיימת סדנת היומן הויזואלי של יעל עשת?</span></summary>
       <p class="answer" dir="auto">הסדנה (&quot;יומן מסע קטן&quot;) תתקיים ביום רביעי, 9 בדצמבר, בין 10:00 ל-13:00 בבית של יעל בפאלולים. זו הסדנה האחרונה לשנה הזו, לנשים בקבוצה אינטימית של עד 10 משתתפות. להרשמה כותבים ליעל בקבוצה.</p>
       <div class="meta">נשאלה פעם אחת · אירועים</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-14" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">איפה אפשר להשיג כפפות ניקיון בדרום גואה?</span></summary>
       <p class="answer" dir="auto">אפשר לקנות בסופר הממשלתי, בקומה השנייה. יש גם כפפות בסופר שבטיילת של פאטנם. בנוסף, שלומית שמו הציעה לתת כפפות (&quot;יש לי, בואי&quot;).</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="אירועים" data-asked="1">
+    <details id="q-13" data-cat="אירועים" data-asked="1">
       <summary><span dir="auto">באיזו שעה והיכן מתקיים הערב המטומטם בפאלולים?</span></summary>
       <p class="answer" dir="auto">הערב המטומטם מתקיים ביום חמישי בבית בינ&quot;ה בפאלולים, מ-20:30 עד 22:30. מארגן: Liberta Playhouse. מומלץ לבוא בבטן מלאה ולהתלבש בבגד יוצא דופן. יש הרבה מה לשתות.</p>
       <div class="meta">נשאלה פעם אחת · אירועים</div>
     </details>
-    <details data-cat="אירועים" data-asked="1">
+    <details id="q-12" data-cat="אירועים" data-asked="1">
       <summary><span dir="auto">באיזו שעה מתחיל הערב של טימור בגואה?</span></summary>
       <p class="answer" dir="auto">הערב מתחיל ב-20:30, כך אמרה אלכס הקיפודה, ו-Sadeh Consulting אישרה את זה.</p>
       <div class="meta">נשאלה פעם אחת · אירועים</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-10" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">האם צריך לקבוע תור מראש לבדיקות דם במעבדה בצ&#39;אודי או שאפשר פשוט להגיע?</span></summary>
       <p class="answer" dir="auto">לא צריך תור, אפשר פשוט להגיע.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="פעילויות" data-asked="1">
+    <details id="q-9" data-cat="פעילויות" data-asked="1">
       <summary><span dir="auto">מי יכול להמליץ על שייט דולפינים בגואה?</span></summary>
       <p class="answer" dir="auto">שני ברנס עשתה שייט בנהר טלפונה עם דייט ואמרה שהיה מטורף, ושהמשפחה שמפעילה אותו מדהימה. אפשר להוסיף האכלה של עיט. בעל הסירה ממש משקיע כדי שתראו דולפינים. השייט מתחיל בנהר טלפונה ומסתיים בים, ואחריו הוא יכול להוריד אתכם בפאלולים או בפאטנם. הנסיעה אליהם יפהפיה, ומבקשים לעבור דרך הגשר הכחול.</p>
       <div class="meta">נשאלה פעם אחת · פעילויות</div>
     </details>
-    <details data-cat="שירותים" data-asked="1">
+    <details id="q-8" data-cat="שירותים" data-asked="1">
       <summary><span dir="auto">מי יכול להמליץ על תופר או תופרת לתיקוני בגדים (כמו מכפלת) בדרום גואה?</span></summary>
       <p class="answer" dir="auto">טליה המליצה על מקום מול הקארמה, שם עשו לה תפרים מצוין.</p>
       <div class="meta">נשאלה פעם אחת · שירותים</div>
     </details>
-    <details data-cat="ילדים" data-asked="1">
+    <details id="q-5" data-cat="ילדים" data-asked="1">
       <summary><span dir="auto">האם מישהו מכיר מסגרת (גן) לגיל שנתיים וחצי?</span></summary>
       <p class="answer" dir="auto">נשלח מספר טלפון של Shajini (פרטי הקשר נמצאים בקבוצה).</p>
       <div class="meta">נשאלה פעם אחת · ילדים</div>
     </details>
-    <details data-cat="מקומות" data-asked="1">
+    <details id="q-4" data-cat="מקומות" data-asked="1">
       <summary><span dir="auto">איפה נמצא המאונט ואיפה מתקיים הג&#39;אם סשן?</span></summary>
       <p class="answer" dir="auto">לחפש בגוגל מפס &quot;the mount&quot;.</p>
       <div class="meta">נשאלה פעם אחת · מקומות</div>
     </details>
-    <details data-cat="אוכל" data-asked="1">
+    <details id="q-3" data-cat="אוכל" data-asked="1">
       <summary><span dir="auto">איפה כדאי לאכול בפאטנם ופאלולים מלבד המסעדות הקבועות?</span></summary>
       <p class="answer" dir="auto">הומלץ על Mango Tree באגאטור, עם הפיש אנד צ&#39;יפס שתואר כטעים ביותר בהודו. סיוון שלחה קישור לאינסטגרם של kulfi_shivani. מירב הפנתה לקבוצת &quot;הפודיז&quot; להמלצות על מסעדות ודאבות, שבה מוצמדת מפת גוגל עם מקומות מומלצים. את הקישור לקבוצה אפשר לבקש בקבוצה.</p>
       <div class="meta">נשאלה פעם אחת · אוכל</div>
     </details>
-    <details data-cat="אוכל" data-asked="1">
+    <details id="q-2" data-cat="אוכל" data-asked="1">
       <summary><span dir="auto">איזו מסעדה הודית מומלצת בפאלולים?</span></summary>
       <p class="answer" dir="auto">נועה המליצה על Dropadi, שלדבריה היא הכי מומלצת, ושלחה קישור למפות גוגל. עומי המליצה על &quot;Mini Shamaim&quot;: אוכל הודי טעים ולא חריף מדי.</p>
       <div class="meta">נשאלה פעם אחת · אוכל</div>
     </details>
-    <details data-cat="מקומות" data-asked="1">
+    <details id="q-1" data-cat="מקומות" data-asked="1">
       <summary><span dir="auto">האם המפל/המקום שהוזכר מתאים לרחצה ולהליכה עם פעוט על הגב?</span></summary>
       <p class="answer" dir="auto">כן, אפשר להיכנס למים. ההליכה קצרה, בערך דקה מהחניה. יש דגים קטנים שנצמדים לרגליים אבל הם לא מזיקים.</p>
       <div class="meta">נשאלה פעם אחת · מקומות</div>
@@ -632,6 +633,19 @@
     nav.hidden = !nav.hidden
     sw.setAttribute('aria-expanded', !nav.hidden)
   }
+  // A shared question link (page.html#q-12): opens that question, highlighted, and scrolls to it
+  function openShared() {
+    const d = /^#q-[0-9]+$/.test(location.hash) && document.getElementById(location.hash.slice(1))
+    if (!d) return
+    for (const o of document.querySelectorAll('details.shared')) o.classList.remove('shared')
+    d.hidden = false
+    d.open = true
+    d.classList.add('shared')
+    if (matchMedia('(max-width: 900px)').matches) document.querySelector('.tabs [data-tab=questions]')?.click()
+    d.scrollIntoView({ block: 'center' })
+  }
+  addEventListener('hashchange', openShared)
+  openShared()
 
   let EVENTS = JSON.parse(document.getElementById('events-data').textContent)
   const list = document.querySelector('.evlist')
