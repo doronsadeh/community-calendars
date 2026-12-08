@@ -117,7 +117,9 @@
   details[open] summary::before { content: "–"; }
   details.shared { background: color-mix(in srgb, var(--sea) 10%, transparent); box-shadow: inset 3px 0 0 var(--sea); padding-inline: 10px; border-radius: 6px; }
   .answer { margin: 6px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
-  .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .share { font: inherit; color: var(--sea); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; cursor: pointer; margin-inline-start: auto; }
+  .share:hover { border-color: var(--sea); }
   .empty { color: var(--muted); padding: 12px 0; }
   .note { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
   .tabs { display: none; }
@@ -170,12 +172,12 @@
     <details id="q-62" data-cat="Services" data-asked="1">
       <summary><span dir="auto">Can anyone share the phone number of a snake catcher in South Goa?</span></summary>
       <p class="answer" dir="auto">Simon Neoness gave the contact: Pritam, contact details are in the group.</p>
-      <div class="meta">Asked once · Services</div>
+      <div class="meta">Asked once · Services<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
     </details>
     <details id="q-58" data-cat="Community" data-asked="1">
       <summary><span dir="auto">Can regular members pin a message in the group?</span></summary>
       <p class="answer" dir="auto">No. Only a group admin can pin messages. Mor Shavit tried and couldn&#39;t pin one, and Lana and Anouk explained that pinning is limited to admins.</p>
-      <div class="meta">Asked once · Community</div>
+      <div class="meta">Asked once · Community<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
     </details>
       </div></section>
       <p class="empty nomatch" hidden>No questions match your search.</p>
@@ -356,6 +358,24 @@
   }
   addEventListener('hashchange', openShared)
   openShared()
+  // Copy link on a question: on phones the share sheet (WhatsApp and so on), elsewhere the clipboard. The list is
+  // redrawn by the search, so this listens on the whole page.
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-share]')
+    if (!b) return
+    const d = b.closest('details')
+    const url = location.origin + location.pathname + '#' + d.id
+    history.replaceState(null, '', '#' + d.id)
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) return await navigator.share({ title: d.querySelector('summary').textContent.trim(), url })
+      await navigator.clipboard.writeText(url)
+      const label = b.textContent
+      b.textContent = '✓ ' + "Link copied"
+      setTimeout(() => (b.textContent = label), 1500)
+    } catch (err) {
+      if (err.name !== 'AbortError') prompt("Copy link", url)
+    }
+  })
 
   let EVENTS = JSON.parse(document.getElementById('events-data').textContent)
   const list = document.querySelector('.evlist')
