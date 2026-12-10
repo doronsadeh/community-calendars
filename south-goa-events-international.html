@@ -199,7 +199,7 @@
   <nav class="calendars" id="calendars" aria-label="All calendars" hidden><a href="goa-community-events-israel.html" dir="auto">Goa Community Events (Israel)</a><a href="south-goa-events-international.html" dir="auto" aria-current="page">South Goa Events (International)</a></nav>
   <p class="install-hint" hidden>On iPhone: tap the Share button, then "Add to Home Screen".</p>
   <form class="topsearch" role="search" onsubmit="return false">
-    <input type="search" placeholder="Search questions and answers, e.g. sourdough bread or &quot;blood test&quot;" aria-label="Search questions" autocomplete="off" enterkeyhint="search">
+    <input type="search" placeholder="Search events, e.g. yoga or &quot;live music&quot;" aria-label="Search events, e.g. yoga or &quot;live music&quot;" autocomplete="off" enterkeyhint="search">
     <span class="count" aria-live="polite"></span>
   </form>
   <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div></div>
@@ -504,6 +504,10 @@ window.HousingMap = (() => {
 
   const input = document.querySelector('.topsearch input')
   const count = document.querySelector('.topsearch .count')
+  // The search bar searches the open tab: each tab's section registers a function that shows what matches the terms
+  // and returns how many do (Questions uses filter() below)
+  const SEARCH = {}
+  const hit = (ts, text) => { const ws = words(text); return ts.every((t) => termScore(t, ws).score > 0) }
   const cards = [...document.querySelectorAll('details')].map((d, i) => ({
     d, i, html: d.innerHTML, list: d.parentElement, asked: Number(d.dataset.asked),
     q: words(d.querySelector('summary').textContent), a: words(d.querySelector('.answer').textContent),
@@ -555,20 +559,28 @@ window.HousingMap = (() => {
     for (const sec of document.querySelectorAll('.scroll section')) sec.hidden = !!ts.length && !sec.querySelector('details:not([hidden])')
     document.querySelector('.nomatch').hidden = shown > 0 || !cards.length
     count.textContent = ts.length ? RESULTS[Math.min(shown, 2)].replace('2', shown) : ''
+    return shown
   }
-  input.addEventListener('input', () => {
-    // On phones, typing a search shows the questions
-    if (input.value.trim()) document.querySelector('.tabs [data-tab=questions]').click()
-    filter()
-  })
+  function runSearch() {
+    const tab = document.querySelector('main').dataset.tab
+    if (tab === 'questions') return filter()
+    const ts = terms(input.value)
+    const n = SEARCH[tab] ? SEARCH[tab](ts) : 0
+    count.textContent = ts.length ? RESULTS[Math.min(n, 2)].replace('2', n) : ''
+  }
+  input.addEventListener('input', runSearch)
 
   // Agenda on phones, month view on wider screens
   const frame = document.querySelector('iframe')
   frame.src = frame.dataset.src + (matchMedia('(max-width: 900px)').matches ? '&mode=AGENDA' : '&mode=MONTH')
   const main = document.querySelector('main')
+  const HINTS = {"calendar":"Search events, e.g. yoga or \"live music\"","questions":"Search questions and answers, e.g. sourdough bread or \"blood test\"","housing":"Search housing, e.g. Patnem or 2 bedrooms","market":"Search the market, e.g. helmet or stroller"}
   for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
     main.dataset.tab = b.dataset.tab
     for (const o of document.querySelectorAll('.tabs button')) o.setAttribute('aria-selected', o === b)
+    // The search bar now searches this tab, with what's typed in it
+    input.placeholder = input.ariaLabel = HINTS[b.dataset.tab]
+    runSearch()
   }
   for (const c of document.querySelectorAll('aside .chip')) c.onclick = () => {
     cat = c.dataset.cat
@@ -620,16 +632,20 @@ window.HousingMap = (() => {
   const dayFmt = new Intl.DateTimeFormat("en-GB", { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
   const todayHere = () => new Intl.DateTimeFormat('en-CA', { timeZone: "Asia/Calcutta" }).format(new Date())
   const escHtml = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+  // The list replaces the calendar while event types are chosen or something is searched
   function renderList() {
-    const on = chosen.size > 0
+    const ts = terms(input.value)
+    const on = chosen.size > 0 || ts.length > 0
     frame.hidden = on
     list.hidden = !on
-    document.querySelector('.types .clear').hidden = !on
+    const clear = document.querySelector('.types .clear')
+    if (clear) clear.hidden = !chosen.size
     for (const b of document.querySelectorAll('.tchip')) b.setAttribute('aria-pressed', chosen.has(b.dataset.tag))
     try { localStorage.setItem('types', JSON.stringify([...chosen])) } catch {}
-    if (!on) return
+    if (!on) return 0
     const now = todayHere()
-    const shown = EVENTS.filter((e) => e.date >= now && e.tags.some((k) => chosen.has(k)))
+    const shown = EVENTS.filter((e) => e.date >= now && (!chosen.size || e.tags.some((k) => chosen.has(k)))
+      && (!ts.length || hit(ts, [e.title, e.place, ...e.tags.map((k) => TAGS[k])].join(' '))))
     let html = '', day = ''
     for (const e of shown) {
       if (e.date !== day) { day = e.date; html += '<h3>' + dayFmt.format(new Date(e.date + 'T00:00:00Z')) + '</h3>' }
@@ -640,13 +656,15 @@ window.HousingMap = (() => {
         + (e.place ? '<div class="where" dir="auto">' + escHtml(e.place) + '</div>' : '')
         + '<div class="kinds">' + e.tags.map((k) => escHtml(TAGS[k])).join(' · ') + '</div></a>'
     }
-    list.innerHTML = html || '<p class="empty">' + "No upcoming events of the chosen types." + '</p>'
+    list.innerHTML = html || '<p class="empty">' + (ts.length ? "No upcoming events match your search." : "No upcoming events of the chosen types.") + '</p>'
+    return shown.length
   }
+  SEARCH.calendar = () => renderList()
   for (const b of document.querySelectorAll('.tchip')) b.onclick = () => {
     chosen.has(b.dataset.tag) ? chosen.delete(b.dataset.tag) : chosen.add(b.dataset.tag)
-    renderList()
+    runSearch()
   }
-  document.querySelector('.types .clear')?.addEventListener('click', () => { chosen.clear(); renderList() })
+  document.querySelector('.types .clear')?.addEventListener('click', () => { chosen.clear(); runSearch() })
   try { for (const k of JSON.parse(localStorage.getItem('types') || '[]')) if (document.querySelector('.tchip[data-tag="' + k + '"]')) chosen.add(k) } catch {}
   if (document.querySelector('.types')) renderList()
 
@@ -674,11 +692,22 @@ window.HousingMap = (() => {
       + '<div class="hwhen">' + "Posted" + ' ' + hPosted.format(new Date(h.posted * 1000)) + '</div>'
   }
   if (hsec) {
-    for (const kind of ['offer', 'ask']) {
-      // Every listing of this kind, those on the map first
-      const all = HOUSING.filter((h) => h.kind === kind).sort((a, b) => (b.lat != null) - (a.lat != null))
-      hsec.querySelector('[data-list=' + kind + ']').innerHTML = all.map((h) => '<div class="hcard" style="--k:' + COLORS[kind] + '">' + hCard(h, true) + '</div>').join('')
-        || '<p class="sub">' + "None." + '</p>'
+    let hVisible = HOUSING // the listings that match the search
+    const drawLists = () => {
+      for (const kind of ['offer', 'ask']) {
+        // Every listing of this kind, those on the map first
+        const all = hVisible.filter((h) => h.kind === kind).sort((a, b) => (b.lat != null) - (a.lat != null))
+        hsec.querySelector('[data-list=' + kind + ']').innerHTML = all.map((h) => '<div class="hcard" style="--k:' + COLORS[kind] + '">' + hCard(h, true) + '</div>').join('')
+          || '<p class="sub">' + "None." + '</p>'
+      }
+    }
+    const markers = () => hVisible.filter((h) => h.lat != null).map((h) => ({ id: h.id, lat: h.lat, lng: h.lng, color: COLORS[h.kind], title: h.title, html: '<div class="hpop" dir="auto">' + hCard(h) + '</div>' }))
+    drawLists()
+    SEARCH.housing = (ts) => {
+      hVisible = ts.length ? HOUSING.filter((h) => hit(ts, [h.title, h.description, h.location, h.price, KINDS[h.kind + ' ' + h.term]].join(' '))) : HOUSING
+      drawLists()
+      if (map) { map.close(); map.set(markers()) }
+      return hVisible.length
     }
     let map = null // the map (Google Maps or OpenStreetMap, see public/housing-map.js), made when it first comes into view
     let wanted = null // a listing to show once the map is ready
@@ -695,7 +724,7 @@ window.HousingMap = (() => {
       map = false
       try {
         const made = await HousingMap.create(mapEl, { key: MAPS_KEY, lang: document.documentElement.lang === 'he' ? 'iw' : 'en', center: placed[0] })
-        made.set(placed.map((h) => ({ id: h.id, lat: h.lat, lng: h.lng, color: COLORS[h.kind], title: h.title, html: '<div class="hpop" dir="auto">' + hCard(h) + '</div>' })))
+        made.set(markers())
         made.fit(placed, 13)
         map = made
         if (wanted != null) { showOnMap(wanted); wanted = null }
@@ -723,19 +752,24 @@ window.HousingMap = (() => {
       + (i.description ? '<div class="hd" dir="auto">' + mEsc(i.description) + '</div>' : '')
       + (i.phone ? '<a class="hwa" href="https://wa.me/' + encodeURIComponent(i.phone) + '?text=' + encodeURIComponent(M_WA_TEXT + i.title) + '" target="_blank" rel="noopener" data-goatcounter-click="whatsapp/' + mEsc(M_PAGE) + '" data-goatcounter-title="Market WhatsApp">💬 ' + mEsc(M_WA[i.kind]) + '</a>' : '')
       + '<div class="hwhen">' + "Posted" + ' ' + mPosted.format(new Date(i.posted * 1000)) + '</div></div>'
-    let cat = ''
+    let cat = '', mTerms = []
     const draw = () => {
+      let n = 0
       for (const kind of ['sell', 'buy']) {
-        msec.querySelector('[data-mlist=' + kind + ']').innerHTML = MARKET.filter((i) => i.kind === kind && (!cat || i.category === cat)).map(mCard).join('')
-          || '<p class="sub">' + "None." + '</p>'
+        const items = MARKET.filter((i) => i.kind === kind && (!cat || i.category === cat)
+          && (!mTerms.length || hit(mTerms, [i.title, i.description, i.location, i.price, M_CATS[i.category]].join(' '))))
+        n += items.length
+        msec.querySelector('[data-mlist=' + kind + ']').innerHTML = items.map(mCard).join('') || '<p class="sub">' + "None." + '</p>'
       }
+      return n
     }
+    SEARCH.market = (ts) => { mTerms = ts; return draw() }
     msec.addEventListener('click', (e) => {
       const b = e.target.closest('[data-mcat]')
       if (!b) return
       cat = b.dataset.mcat
       for (const o of msec.querySelectorAll('[data-mcat]')) o.setAttribute('aria-pressed', o === b)
-      draw()
+      runSearch()
     })
     draw()
   }
