@@ -144,6 +144,10 @@
   .hwa:hover { background: #1fb457; }
   .leaflet-container a.hwa { color: #fff; }
   .hwa:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  .hshow { font: inherit; font-size: 12px; color: var(--sea); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; margin-top: 4px; cursor: pointer; }
+  .hshow:hover { border-color: var(--sea); }
+  .hshow:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  .hoff { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .hwhen { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .hpop { font: 14px/1.45 var(--body); color: #14302f; max-width: 280px; --bg: #f6f7f4; --fg: #14302f; --muted: #5b6f6d; }
   .leaflet-popup-content { margin: 10px 12px; }
@@ -230,8 +234,8 @@
       <div class="hbody">
         <div class="hmap" role="region" aria-label="Sublets and rentals"></div>
         <div class="hside">
-          <section><h3><i class="hdot" style="--k:#0e8a5f"></i>Offered, not on the map</h3><p class="sub">No place given, or outside the area.</p><div data-list="offer"></div></section>
-          <section><h3><i class="hdot" style="--k:#d9480f"></i>Looking for, not on the map</h3><p class="sub">No place given, or outside the area.</p><div data-list="ask"></div></section>
+          <section><h3><i class="hdot" style="--k:#0e8a5f"></i>Offered</h3><p class="sub">Every listing, those on the map included.</p><div data-list="offer"></div></section>
+          <section><h3><i class="hdot" style="--k:#d9480f"></i>Looking for</h3><p class="sub">Every listing, those on the map included.</p><div data-list="ask"></div></section>
         </div>
       </div>
       <p class="note">Collected automatically from messages in the WhatsApp groups, without names or exact addresses. The WhatsApp button opens a chat with whoever posted it. Shows listings from the last two weeks whose dates haven't passed. Places on the map are approximate.</p>
@@ -476,24 +480,37 @@
   const hDay = new Intl.DateTimeFormat(document.documentElement.lang === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
   const hDate = (d) => hDay.format(new Date(d + 'T00:00:00Z'))
   const hPosted = new Intl.DateTimeFormat(document.documentElement.lang === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'short' })
-  function hCard(h) {
+  // inList: a card in the lists, which says whether it's on the map (with a button to show it there)
+  function hCard(h, inList) {
     // Dates kept left to right so a Hebrew page doesn't flip the range
     const dates = h.from && h.to ? '⁦' + hDate(h.from) + ' – ' + hDate(h.to) + '⁩' : h.from ? "from" + ' ' + hDate(h.from) : h.to ? "until" + ' ' + hDate(h.to) : ''
     const facts = [h.location && '📍 <span dir="auto">' + hEsc(h.location) + '</span>', h.price && '<b dir="auto">' + hEsc(h.price) + '</b>', dates && '📅 ' + dates].filter(Boolean)
     return '<div class="hkind">' + hEsc(KINDS[h.kind + ' ' + h.term]) + '</div><div class="ht" dir="auto">' + hEsc(h.title) + '</div>'
       + (facts.length ? '<div class="hfacts">' + facts.join('') + '</div>' : '')
+      + (!inList ? '' : h.lat != null ? '<button class="hshow" type="button" data-hmap="' + h.id + '">📍 ' + "Show on the map" + '</button>' : '<div class="hoff">' + "Not on the map: no place given, or outside the area" + '</div>')
       + (h.description ? '<div class="hd" dir="auto">' + hEsc(h.description) + '</div>' : '')
       + (h.phone ? '<a class="hwa" href="https://wa.me/' + encodeURIComponent(h.phone) + '?text=' + encodeURIComponent(WA_TEXT + h.title) + '" target="_blank" rel="noopener" data-goatcounter-click="whatsapp/' + hEsc(PAGE) + '" data-goatcounter-title="Housing WhatsApp">💬 ' + hEsc(WA[h.kind]) + '</a>' : '')
       + '<div class="hwhen">' + "Posted" + ' ' + hPosted.format(new Date(h.posted * 1000)) + '</div>'
   }
   if (hsec) {
     for (const kind of ['offer', 'ask']) {
-      const off = HOUSING.filter((h) => h.kind === kind && h.lat == null)
-      hsec.querySelector('[data-list=' + kind + ']').innerHTML = off.map((h) => '<div class="hcard" style="--k:' + COLORS[kind] + '">' + hCard(h) + '</div>').join('')
+      // Every listing of this kind, those on the map first
+      const all = HOUSING.filter((h) => h.kind === kind).sort((a, b) => (b.lat != null) - (a.lat != null))
+      hsec.querySelector('[data-list=' + kind + ']').innerHTML = all.map((h) => '<div class="hcard" style="--k:' + COLORS[kind] + '">' + hCard(h, true) + '</div>').join('')
         || '<p class="sub">' + "None." + '</p>'
     }
     let map = null
+    const markers = new Map()
+    let wanted = null // a listing to show once the map has loaded
     const mapEl = hsec.querySelector('.hmap')
+    const showOnMap = (id) => {
+      const m = markers.get(id)
+      if (!m) { wanted = id; return drawMap() }
+      map.setView(m.getLatLng(), Math.max(map.getZoom(), 14))
+      m.openPopup()
+      mapEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    }
+    hsec.addEventListener('click', (e) => { const b = e.target.closest('[data-hmap]'); if (b) showOnMap(Number(b.dataset.hmap)) })
     const drawMap = () => {
       if (map) return map.invalidateSize()
       const placed = HOUSING.filter((h) => h.lat != null)
@@ -516,10 +533,11 @@
           const n = seen.get(key) ?? 0
           seen.set(key, n + 1)
           const r = n ? 0.0015 * Math.sqrt(n) : 0
-          L.circleMarker([h.lat + r * Math.sin(n * 2.4), h.lng + r * Math.cos(n * 2.4)], { radius: 9, weight: 2, color: '#fff', fillColor: COLORS[h.kind], fillOpacity: 0.95 })
-            .bindPopup('<div class="hpop" dir="auto">' + hCard(h) + '</div>', { maxWidth: 300 }).addTo(map)
+          markers.set(h.id, L.circleMarker([h.lat + r * Math.sin(n * 2.4), h.lng + r * Math.cos(n * 2.4)], { radius: 9, weight: 2, color: '#fff', fillColor: COLORS[h.kind], fillOpacity: 0.95 })
+            .bindPopup('<div class="hpop" dir="auto">' + hCard(h) + '</div>', { maxWidth: 300 }).addTo(map))
         }
         map.fitBounds(L.latLngBounds(placed.map((h) => [h.lat, h.lng])).pad(0.25), { maxZoom: 13 })
+        if (wanted != null) { showOnMap(wanted); wanted = null }
       }
       document.head.append(js)
     }
