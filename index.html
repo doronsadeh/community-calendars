@@ -116,6 +116,27 @@
   .share:hover { border-color: var(--sea); }
   .empty { color: var(--muted); padding: 12px 0; }
   .note { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+  /* Housing: a map of the listings with a place in the area, and the rest in two lists beside it */
+  .housing { margin-bottom: 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .housing > h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .hkey { font-family: var(--body); font-size: 13px; display: inline-flex; align-items: center; gap: 5px; color: var(--muted); }
+  .hdot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--k); border: 2px solid #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .25); flex: none; }
+  .hbody { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; }
+  .hmap { height: min(64vh, 560px); border-radius: 10px; border: 1px solid var(--line); background: var(--bg); z-index: 0; }
+  .hmap .empty { padding: 16px; }
+  .hside { max-height: min(64vh, 560px); overflow-y: auto; padding-inline-end: 4px; }
+  .hside h3 { font-size: 15px; margin: 0 0 2px; display: flex; align-items: center; gap: 6px; }
+  .hside .sub { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+  .hside section + section { margin-top: 16px; }
+  .hcard { background: var(--bg); border-inline-start: 4px solid var(--k); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; font-size: 14px; }
+  .hkind { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--k); }
+  .ht { font-weight: 600; }
+  .hfacts { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 10px; }
+  .hfacts b { color: var(--fg); font-weight: 600; }
+  .hd { white-space: pre-line; overflow-wrap: anywhere; font-size: 13px; margin-top: 4px; }
+  .hwhen { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .hpop { font: 14px/1.45 var(--body); color: #14302f; max-width: 280px; --bg: #f6f7f4; --fg: #14302f; --muted: #5b6f6d; }
+  .leaflet-popup-content { margin: 10px 12px; }
   .tabs { display: none; }
   .index { padding-block: 26px 40px; display: grid; gap: 12px; max-width: 560px; }
   .index a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-decoration: none; font-weight: 500; }
@@ -125,6 +146,12 @@
     .tabs button { flex: 1; font: inherit; font-weight: 500; padding: 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
     .tabs button[aria-selected="true"] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
     main[data-tab="calendar"] aside, main[data-tab="questions"] .cal { display: none; }
+    main:not([data-tab="housing"]) + .housing, main[data-tab="housing"] .cal, main[data-tab="housing"] aside { display: none; }
+    main[data-tab="housing"] { padding-bottom: 0; }
+    .housing { padding: 12px; }
+    .hbody { grid-template-columns: 1fr; }
+    .hmap { height: 55vh; }
+    .hside { max-height: none; overflow: visible; }
     aside { position: static; max-height: none; }
     .cal iframe, .evlist { height: 70vh; }
   }
