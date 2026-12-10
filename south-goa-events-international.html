@@ -634,7 +634,7 @@ window.HousingMap = (() => {
   const hsec = document.querySelector('.housing')
   const KINDS = {"offer sublet":"Sublet offered","offer rental":"For rent","ask sublet":"Looking for a sublet","ask rental":"Looking to rent"}
   const COLORS = { offer: '#0e8a5f', ask: '#d9480f' }
-  const MAPS_KEY = ""
+  const MAPS_KEY = "AIzaSyCn-eRjjvOhbivqJ_WVASkxCZwohKcTxbw"
   const WA = {"offer":"WhatsApp the advertiser","ask":"WhatsApp them"}, WA_TEXT = "Hi, I saw your post on the community website: ", PAGE = decodeURIComponent(location.pathname.split('/').pop())
   const hEsc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
   const hDay = new Intl.DateTimeFormat(document.documentElement.lang === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })

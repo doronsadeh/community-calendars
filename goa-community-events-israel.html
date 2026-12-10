@@ -974,7 +974,7 @@ window.HousingMap = (() => {
   const hsec = document.querySelector('.housing')
   const KINDS = {"offer sublet":"מציעים סאבלט","offer rental":"להשכרה","ask sublet":"מחפשים סאבלט","ask rental":"מחפשים דירה"}
   const COLORS = { offer: '#0e8a5f', ask: '#d9480f' }
-  const MAPS_KEY = ""
+  const MAPS_KEY = "AIzaSyCn-eRjjvOhbivqJ_WVASkxCZwohKcTxbw"
   const WA = {"offer":"וואטסאפ למפרסם","ask":"וואטסאפ למחפש"}, WA_TEXT = "היי, ראיתי באתר הקהילה את ההודעה שלך: ", PAGE = decodeURIComponent(location.pathname.split('/').pop())
   const hEsc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
   const hDay = new Intl.DateTimeFormat(document.documentElement.lang === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
