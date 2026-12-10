@@ -141,22 +141,26 @@
   .hwhen { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .hpop { font: 14px/1.45 var(--body); color: #14302f; max-width: 280px; --bg: #f6f7f4; --fg: #14302f; --muted: #5b6f6d; }
   .leaflet-popup-content { margin: 10px 12px; }
-  .tabs { display: none; }
+  /* Calendar / Questions / Housing: a bar at the top (it stays there while scrolling) that shows one of them at a time */
+  .tabs { display: flex; gap: 6px; padding-block: 16px 10px; position: sticky; top: 0; z-index: 10; background: var(--bg); }
+  .tabs button { flex: 0 1 200px; font: inherit; font-weight: 500; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
+  .tabs button:hover { border-color: var(--sea); }
+  .tabs button[aria-selected="true"] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
+  main { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
+  main[data-tab="calendar"] aside, main[data-tab="questions"] .cal { display: none; }
+  main:not([data-tab="housing"]) + .housing, main[data-tab="housing"] .cal, main[data-tab="housing"] aside { display: none; }
+  main[data-tab="housing"] { padding-block: 0; }
+  .housing { margin-top: 12px; }
+  /* Questions on their own: a readable width, and the page scrolls instead of the pane */
+  aside { position: static; max-height: none; max-width: 860px; width: 100%; margin-inline: auto; }
   .index { padding-block: 26px 40px; display: grid; gap: 12px; max-width: 560px; }
   .index a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-decoration: none; font-weight: 500; }
   @media (max-width: 900px) {
-    main { grid-template-columns: 1fr; padding-top: 14px; }
-    .tabs { display: flex; gap: 6px; padding-top: 16px; }
-    .tabs button { flex: 1; font: inherit; font-weight: 500; padding: 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
-    .tabs button[aria-selected="true"] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
-    main[data-tab="calendar"] aside, main[data-tab="questions"] .cal { display: none; }
-    main:not([data-tab="housing"]) + .housing, main[data-tab="housing"] .cal, main[data-tab="housing"] aside { display: none; }
-    main[data-tab="housing"] { padding-bottom: 0; }
+    .tabs button { flex: 1; padding: 9px; }
     .housing { padding: 12px; }
     .hbody { grid-template-columns: 1fr; }
     .hmap { height: 55vh; }
     .hside { max-height: none; overflow: visible; }
-    aside { position: static; max-height: none; }
     .cal iframe, .evlist { height: 70vh; }
   }
 </style>
