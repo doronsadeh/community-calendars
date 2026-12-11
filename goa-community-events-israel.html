@@ -50,7 +50,7 @@
   footer a { color: inherit; }
   /* Counts: bottom of the header at the end of the line (left on Hebrew pages, right on English ones); under the search box on narrow screens */
   header .wrap { position: relative; }
-  .visits { display: flex; gap: 28px; line-height: 1; width: max-content; margin: 16px auto 0 0; direction: ltr; }
+  .visits { display: flex; gap: clamp(16px, 4vw, 28px); line-height: 1; width: max-content; margin: 16px auto 0 0; direction: ltr; }
   [dir=ltr] .visits { margin: 16px 0 0 auto; }
   .visits > div:not([hidden]) { display: flex; flex-direction: column; align-items: center; }
   .visits b { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 7vw, 60px); color: var(--mango); }
@@ -202,7 +202,7 @@
     <input type="search" placeholder="חיפוש באירועים, למשל: יוגה או &quot;מעגל נשים&quot;" aria-label="חיפוש באירועים, למשל: יוגה או &quot;מעגל נשים&quot;" autocomplete="off" enterkeyhint="search">
     <span class="count" aria-live="polite"></span>
   </form>
-  <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div></div>
+  <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div><div class="stat-installs" hidden><b></b><span></span></div></div>
 </div></header>
 <div class="wrap">
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">יומן</button><button role="tab" aria-selected="false" data-tab="questions">שאלות (80)</button><button role="tab" aria-selected="false" data-tab="housing">מגורים (9)</button><button role="tab" aria-selected="false" data-tab="market">יד שנייה (14)</button></div>
@@ -824,8 +824,8 @@ window.HousingMap = (() => {
     el.querySelector('span').textContent = n === 1 ? one : many
   }
   // Calendar additions: clicks on "Add to Google Calendar" and on the iCal link
-  const loadCounts = () => Promise.all([counter(location.pathname), counter("add/goa-community-events-israel.html"), counter("ical/goa-community-events-israel.html")])
-    .then(([visits, add, ical]) => {
+  const loadCounts = () => Promise.all([counter(location.pathname), counter("add/goa-community-events-israel.html"), counter("ical/goa-community-events-israel.html"), counter("install/goa-community-events-israel.html")])
+    .then(([visits, add, ical, installs]) => {
       if (visits == null) return
       const el = document.querySelector('.visits')
       show(el.querySelector('.stat-visits'), visits + 38, "ביקור", "ביקורים")
@@ -833,6 +833,9 @@ window.HousingMap = (() => {
       // Shown once someone has clicked
       if (adds) show(el.querySelector('.stat-adds'), adds, "הוספה ליומן", "הוספות ליומן")
       el.querySelector('.stat-adds').hidden = !adds
+      // App installs, likewise
+      if (installs) show(el.querySelector('.stat-installs'), installs, "התקנה", "התקנות")
+      el.querySelector('.stat-installs').hidden = !installs
       el.hidden = false
     })
     .catch(() => {})
@@ -1208,11 +1211,21 @@ window.HousingMap = (() => {
   const hint = document.querySelector('.install-hint')
   let prompt = null
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt = e; installBtn.hidden = false })
-  addEventListener('appinstalled', () => {
-    installBtn.hidden = true
-    window.goatcounter?.count?.({ path: 'install/' + decodeURIComponent(location.pathname.split('/').pop()), title: 'Installed as an app', event: true })
-  })
+  const installPage = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html'
+  const countInstall = () => {
+    try {
+      if (localStorage.getItem('installed:' + installPage)) return
+      localStorage.setItem('installed:' + installPage, '1')
+    } catch {}
+    // The counter's script may still be loading
+    const send = (tries) => window.goatcounter?.count
+      ? window.goatcounter.count({ path: 'install/' + installPage, title: 'Installed as an app', event: true })
+      : tries && setTimeout(send, 500, tries - 1)
+    send(20)
+  }
+  addEventListener('appinstalled', () => { installBtn.hidden = true; countInstall() })
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone
+  if (navigator.standalone) countInstall()
   if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) installBtn.hidden = false
   installBtn.onclick = async () => {
     if (prompt) { prompt.prompt(); await prompt.userChoice; prompt = null; installBtn.hidden = true }
