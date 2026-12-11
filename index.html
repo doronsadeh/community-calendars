@@ -67,6 +67,13 @@
   .calendars a[aria-current] { background: var(--mango); color: var(--mango-fg); }
   .install { font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: var(--sea-fg); border: 1.5px solid currentColor; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
   .install:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  /* Shown on phones in place of opening Google Calendar, which can't add a calendar there */
+  .add-mobile { border: 0; border-radius: 16px; padding: 22px; width: min(92vw, 400px); background: var(--panel); color: var(--fg); box-shadow: 0 12px 40px rgb(0 0 0 / .3); }
+  .add-mobile::backdrop { background: rgb(0 0 0 / .5); }
+  .add-mobile h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
+  .add-mobile p { margin: 0 0 18px; line-height: 1.5; }
+  .add-mobile button { font: inherit; font-weight: 600; background: var(--mango); color: var(--mango-fg); border: 0; border-radius: 999px; padding: 8px 20px; cursor: pointer; }
+  .add-mobile button:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
   .install-hint { margin: 10px 0 0; font-size: 14px; background: rgb(255 255 255 / .12); border-radius: 10px; padding: 8px 12px; max-width: 640px; }
   .btn:focus-visible, .links a:focus-visible, .tabs button:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; padding-block: 22px 40px; align-items: start; }

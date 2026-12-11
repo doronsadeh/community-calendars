@@ -73,6 +73,13 @@
   .calendars a[aria-current] { background: var(--mango); color: var(--mango-fg); }
   .install { font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: var(--sea-fg); border: 1.5px solid currentColor; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
   .install:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  /* Shown on phones in place of opening Google Calendar, which can't add a calendar there */
+  .add-mobile { border: 0; border-radius: 16px; padding: 22px; width: min(92vw, 400px); background: var(--panel); color: var(--fg); box-shadow: 0 12px 40px rgb(0 0 0 / .3); }
+  .add-mobile::backdrop { background: rgb(0 0 0 / .5); }
+  .add-mobile h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
+  .add-mobile p { margin: 0 0 18px; line-height: 1.5; }
+  .add-mobile button { font: inherit; font-weight: 600; background: var(--mango); color: var(--mango-fg); border: 0; border-radius: 999px; padding: 8px 20px; cursor: pointer; }
+  .add-mobile button:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
   .install-hint { margin: 10px 0 0; font-size: 14px; background: rgb(255 255 255 / .12); border-radius: 10px; padding: 8px 12px; max-width: 640px; }
   .btn:focus-visible, .links a:focus-visible, .tabs button:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; padding-block: 22px 40px; align-items: start; }
@@ -193,7 +200,7 @@
 <header><div class="wrap">
   <p class="eyebrow">לוח האירועים של הקהילה</p>
   <h1 dir="auto">Goa Community Events (Israel)</h1>
-  <div class="links"><a class="btn" href="https://calendar.google.com/calendar/u/0?cid=M2IyOGQ2OTE4YTRmZGRmMzIwYzgwNzZkNzllNzMyNWI4MDkzMGU2OGNkN2M4ZWFkMWM5YmYzYzU2Y2MyOGY3ZUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer" data-goatcounter-click="add/goa-community-events-israel.html" data-goatcounter-title="Add to Google Calendar">הוספה ליומן גוגל</a>
+  <div class="links"><a class="btn" data-add href="https://calendar.google.com/calendar/u/0?cid=M2IyOGQ2OTE4YTRmZGRmMzIwYzgwNzZkNzllNzMyNWI4MDkzMGU2OGNkN2M4ZWFkMWM5YmYzYzU2Y2MyOGY3ZUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer" data-goatcounter-click="add/goa-community-events-israel.html" data-goatcounter-title="Add to Google Calendar">הוספה ליומן גוגל</a>
     <a href="https://calendar.google.com/calendar/ical/3b28d6918a4fddf320c8076d79e7325b80930e68cd7c8ead1c9bf3c56cc28f7e%40group.calendar.google.com/public/basic.ics" data-goatcounter-click="ical/goa-community-events-israel.html" data-goatcounter-title="iCal link">קישור ליומנים אחרים (iCal)</a><button class="install" type="button" hidden>התקנה כאפליקציה</button>
     <button class="switch" type="button" aria-expanded="false" aria-controls="calendars">כל היומנים ▾</button></div>
   <nav class="calendars" id="calendars" aria-label="כל היומנים" hidden><a href="goa-community-events-israel.html" dir="auto" aria-current="page">Goa Community Events (Israel)</a><a href="south-goa-events-international.html" dir="auto">South Goa Events (International)</a></nav>
@@ -651,6 +658,7 @@
       <p class="note">נאסף אוטומטית מהודעות בקבוצות הוואטסאפ, בלי שמות וכתובות. כפתור הוואטסאפ פותח שיחה עם מי שפרסם את ההודעה. מוצגים פריטים שפורסמו בחודש האחרון; ייתכן שחלקם כבר נמכרו.</p>
     </section>
 </div>
+<dialog class="add-mobile" aria-labelledby="add-mobile-title"><h2 id="add-mobile-title">ההוספה אפשרית רק ממחשב</h2><p>גוגל מאפשרת להוסיף את היומן רק מדפדפן במחשב. פתחו את העמוד הזה במחשב והוסיפו אותו שם; אחרי זה הוא יופיע גם ביומן בטלפון, באותו חשבון גוגל.</p><form method="dialog"><button>הבנתי</button></form></dialog>
 <footer dir="ltr"><div class="wrap">© 2026 <a href="https://doronsadeh.me/" target="_blank" rel="noopener">Doron Sadeh Consulting</a></div></footer>
 <script>// The housing map, shared by the viewer (served as /housing-map.js) and the public website (inlined by site.mjs).
 // Google Maps when a key is given (GOOGLE_MAPS_KEY), otherwise Leaflet with OpenStreetMap. Both offer the same calls:
@@ -1230,6 +1238,20 @@ window.HousingMap = (() => {
   installBtn.onclick = async () => {
     if (prompt) { prompt.prompt(); await prompt.userChoice; prompt = null; installBtn.hidden = true }
     else hint.hidden = !hint.hidden
+  }
+
+
+  const onPhone = /android|iphone|ipod|mobile/i.test(navigator.userAgent) || (matchMedia('(pointer: coarse)').matches && matchMedia('(max-width: 820px)').matches)
+  const addDialog = document.querySelector('.add-mobile')
+  if (onPhone && addDialog?.showModal) {
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest?.('a[data-add]')) return
+      e.preventDefault()
+      e.stopPropagation()
+      addDialog.showModal()
+    }, true)
+    // A tap outside the box closes it too
+    addDialog.addEventListener('click', (e) => { if (e.target === addDialog) addDialog.close() })
   }
 
 </script>
