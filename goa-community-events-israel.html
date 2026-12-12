@@ -192,6 +192,7 @@
   .ftag.soon { color: #d9480f; border-color: #d9480f; }
   .ftag.open { color: #0e8a5f; border-color: #0e8a5f; }
   .foffer { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; }
+  .food .label { font-size: 13px; color: var(--muted); align-self: center; margin-inline-end: 4px; }
   .fphotos { display: flex; gap: 6px; overflow-x: auto; margin-top: 6px; }
   .fphotos img { height: 120px; width: auto; border-radius: 8px; display: block; }
   /* Questions on their own: a readable width, and the page scrolls instead of the pane */
@@ -688,6 +689,7 @@
   <section class="food" aria-label="אוכל בקהילה: מבשלים, אופים, מסעדות ובתי קפה">
       <h2>אוכל בקהילה: מבשלים, אופים, מסעדות ובתי קפה</h2>
       <div class="mcats chips"><button class="chip" type="button" aria-pressed="true" data-fcat="">הכול</button><button class="chip" type="button" aria-pressed="false" data-fcat="bread">לחם וחלות</button><button class="chip" type="button" aria-pressed="false" data-fcat="cakes">עוגות ומתוקים</button><button class="chip" type="button" aria-pressed="false" data-fcat="meals">ארוחות</button><button class="chip" type="button" aria-pressed="false" data-fcat="drinks">משקאות</button></div>
+      <div class="mcats chips" role="group" aria-label="תזונה"><span class="label">תזונה:</span><button class="chip" type="button" aria-pressed="true" data-fdiet="">הכול</button><button class="chip" type="button" aria-pressed="false" data-fdiet="vegan">טבעוני</button><button class="chip" type="button" aria-pressed="false" data-fdiet="gluten_free">ללא גלוטן</button></div>
       <div class="fgrid"></div>
       <p class="note">נאסף אוטומטית מהודעות בקבוצות הוואטסאפ, ממבשלים, אופים, מסעדות ובתי קפה שפרסמו בעצמם בשלושת החודשים האחרונים. הסדר לפי מספר האנשים השונים שהמליצו עליהם בקבוצות. כפתור הוואטסאפ פותח שיחה עם מי שפרסם. כדאי לוודא מחירים ומועדים לפני שמזמינים.</p>
     </section>
@@ -1254,15 +1256,27 @@ window.HousingMap = (() => {
         + (c.phone ? '<a class="hwa" href="https://wa.me/' + encodeURIComponent(c.phone) + '?text=' + encodeURIComponent(L.line + c.offers[0].title) + '" target="_blank" rel="noopener" data-goatcounter-click="whatsapp/' + fEsc(F_PAGE) + '" data-goatcounter-title="Food WhatsApp">💬 ' + fEsc(L.order) + '</a>' : '')
         + c.offers.map((o) => offer(o, L)).join('') + '</div>'
     }
+    // Diets chosen together must all hold for an offer (vegan and gluten-free: both); a card shows only its offers
+    // that pass, and is left out when none do
     let fcat = '', fTerms = []
+    const fDiets = new Set()
     const draw = () => {
-      const list = FOOD.filter((c) => (!fcat || c.offers.some((o) => o.category === fcat))
+      const list = FOOD.map((c) => ({ ...c, offers: c.offers.filter((o) => [...fDiets].every((d) => o.diet.includes(d))), rank: FOOD.indexOf(c) + 1 }))
+        .filter((c) => c.offers.length && (!fcat || c.offers.some((o) => o.category === fcat))
         && (!fTerms.length || hit(fTerms, [c.name, ...c.offers.flatMap((o) => [o.title, o.menu, o.price, o.delivery, o.location, o.repeat, F_L[c.lang].cat[o.category], ...o.diet.map((x) => F_L.he.diet[x] + ' ' + F_L.en.diet[x])])].join(' '))))
-      fsec.querySelector('.fgrid').innerHTML = list.map((c) => card(c, FOOD.indexOf(c) + 1)).join('') || '<p class="sub">' + "אין." + '</p>'
+      fsec.querySelector('.fgrid').innerHTML = list.map((c) => card(c, c.rank)).join('') || '<p class="sub">' + "אין." + '</p>'
       return list.length
     }
     SEARCH.food = (ts) => { fTerms = ts; return draw() }
     fsec.addEventListener('click', (e) => {
+      const d = e.target.closest('[data-fdiet]')
+      if (d) {
+        // All clears the diets; a diet chip toggles, and All is lit only when none is chosen
+        if (!d.dataset.fdiet) fDiets.clear()
+        else fDiets.has(d.dataset.fdiet) ? fDiets.delete(d.dataset.fdiet) : fDiets.add(d.dataset.fdiet)
+        for (const o of fsec.querySelectorAll('[data-fdiet]')) o.setAttribute('aria-pressed', o.dataset.fdiet ? fDiets.has(o.dataset.fdiet) : !fDiets.size)
+        return runSearch()
+      }
       const b = e.target.closest('[data-fcat]')
       if (!b) return
       fcat = b.dataset.fcat
