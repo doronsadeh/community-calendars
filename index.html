@@ -171,38 +171,42 @@
   .mbody { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   .mbody h3 { font-size: 15px; margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
   .mcat { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-inline-start: 6px; }
-  /* Market items are paper cards like the Food tab's (see .fcard), but plain: no ruled lines. The rule under
-     the title takes the kind's colour (for sale, wanted), and the kind is stamped */
-  .market [data-mlist] { display: flex; flex-direction: column; gap: 22px; padding-top: 8px; }
-  .market .hcard { --fg: #2d2a24; --muted: #6b6b66; --line: #dcdcd6; position: relative; color: var(--fg); background: linear-gradient(175deg, #ffffff, #f7f7f4);
+  /* Market items and housing listings are paper cards like the Food tab's (see .fcard), but plain: no ruled lines.
+     The rule under the title takes the kind's colour, and the kind is stamped. The map's popups keep their own look.
+     For sale and places offered on a very light green, wanted on a very light red, both translucent so the page shows
+     through a little. On the dark theme the same tints sit on a dark page, so the text and the stamp turn light */
+  .market [data-mlist], .housing [data-list] { display: flex; flex-direction: column; gap: 22px; padding-top: 8px; }
+  /* The housing lists scroll beside the map: room for the tape at the top and the tilt at the sides */
+  .housing [data-list] { padding: 12px 6px 6px; }
+  .hside { overflow-x: hidden; }
+  .market .hcard, .housing [data-list] .hcard { --fg: #2d2a24; --muted: #6b6b66; --line: #dcdcd6; position: relative; color: var(--fg); background: #fff;
     border: 0; border-radius: 3px; padding: 16px 14px 12px; margin: 0;
     box-shadow: 0 1px 1px rgba(0, 0, 0, .14), 0 8px 16px -8px rgba(0, 0, 0, .35); transition: transform .15s ease, box-shadow .15s ease; }
-  /* For sale on a very light green, wanted on a very light red, both translucent so the page shows through a little. On
-     the dark theme the same tints sit on a dark page, so the text and the kind's stamp turn light */
-  .market [data-mlist="sell"] .hcard { background: rgba(140, 215, 160, .24); }
-  .market [data-mlist="buy"] .hcard { background: rgba(245, 140, 130, .2); }
+  .market [data-mlist="sell"] .hcard, .housing [data-list="offer"] .hcard { background: rgba(140, 215, 160, .24); }
+  .market [data-mlist="buy"] .hcard, .housing [data-list="ask"] .hcard { background: rgba(245, 140, 130, .2); }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .market .hcard { --fg: #eef3f2; --muted: #c2ccca; }
-    :root:not([data-theme="light"]) .market .hkind { color: color-mix(in srgb, var(--k) 45%, #fff); border-color: currentColor; }
-    :root:not([data-theme="light"]) .market [data-mlist="sell"] .hcard { background: rgba(120, 210, 150, .16); }
-    :root:not([data-theme="light"]) .market [data-mlist="buy"] .hcard { background: rgba(240, 130, 120, .16); }
+    :root:not([data-theme="light"]) .market .hcard, :root:not([data-theme="light"]) .housing [data-list] .hcard { --fg: #eef3f2; --muted: #c2ccca; }
+    :root:not([data-theme="light"]) .market .hkind, :root:not([data-theme="light"]) .housing [data-list] .hkind { color: color-mix(in srgb, var(--k) 45%, #fff); border-color: currentColor; }
+    :root:not([data-theme="light"]) .market [data-mlist="sell"] .hcard, :root:not([data-theme="light"]) .housing [data-list="offer"] .hcard { background: rgba(120, 210, 150, .16); }
+    :root:not([data-theme="light"]) .market [data-mlist="buy"] .hcard, :root:not([data-theme="light"]) .housing [data-list="ask"] .hcard { background: rgba(240, 130, 120, .16); }
   }
-  :root[data-theme="dark"] .market .hcard { --fg: #eef3f2; --muted: #c2ccca; }
-  :root[data-theme="dark"] .market .hkind { color: color-mix(in srgb, var(--k) 45%, #fff); border-color: currentColor; }
-  :root[data-theme="dark"] .market [data-mlist="sell"] .hcard { background: rgba(120, 210, 150, .16); }
-  :root[data-theme="dark"] .market [data-mlist="buy"] .hcard { background: rgba(240, 130, 120, .16); }
-  .market .hcard:nth-child(odd) { transform: rotate(-.5deg); }
-  .market .hcard:nth-child(odd) { transform: rotate(-.5deg); }
-  .market .hcard:nth-child(even) { transform: rotate(.45deg); }
-  .market .hcard:nth-child(3n) { transform: rotate(-.2deg); }
-  .market .hcard:hover, .market .hcard:focus-within { transform: none; box-shadow: 0 1px 1px rgba(0, 0, 0, .14), 0 14px 22px -10px rgba(0, 0, 0, .45); }
-  .market .hcard::before { content: ''; position: absolute; top: -9px; inset-inline-start: calc(50% - 34px); width: 68px; height: 20px; transform: rotate(-2deg);
+  :root[data-theme="dark"] .market .hcard, :root[data-theme="dark"] .housing [data-list] .hcard { --fg: #eef3f2; --muted: #c2ccca; }
+  :root[data-theme="dark"] .market .hkind, :root[data-theme="dark"] .housing [data-list] .hkind { color: color-mix(in srgb, var(--k) 45%, #fff); border-color: currentColor; }
+  :root[data-theme="dark"] .market [data-mlist="sell"] .hcard, :root[data-theme="dark"] .housing [data-list="offer"] .hcard { background: rgba(120, 210, 150, .16); }
+  :root[data-theme="dark"] .market [data-mlist="buy"] .hcard, :root[data-theme="dark"] .housing [data-list="ask"] .hcard { background: rgba(240, 130, 120, .16); }
+  .market .hcard:nth-child(odd), .housing [data-list] .hcard:nth-child(odd) { transform: rotate(-.5deg); }
+  .market .hcard:nth-child(even), .housing [data-list] .hcard:nth-child(even) { transform: rotate(.45deg); }
+  .market .hcard:nth-child(3n), .housing [data-list] .hcard:nth-child(3n) { transform: rotate(-.2deg); }
+  .market .hcard:hover, .housing [data-list] .hcard:hover, .market .hcard:focus-within, .housing [data-list] .hcard:focus-within { transform: none; box-shadow: 0 1px 1px rgba(0, 0, 0, .14), 0 14px 22px -10px rgba(0, 0, 0, .45); }
+  .market .hcard::before, .housing [data-list] .hcard::before { content: ''; position: absolute; top: -9px; inset-inline-start: calc(50% - 34px); width: 68px; height: 20px; transform: rotate(-2deg);
     background: rgba(250, 226, 130, .62); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
-  .market .hcard:nth-child(even)::before { transform: rotate(1.5deg); inset-inline-start: calc(50% - 20px); }
-  .market .hkind { display: inline-block; border: 1.5px solid var(--k); border-radius: 3px; padding: 0 6px; line-height: 18px; transform: rotate(-3deg); }
-  .market .ht { font-family: var(--display); font-weight: 400; font-size: 18px; line-height: 1.3; margin-top: 6px; padding-bottom: 7px; margin-bottom: 7px;
+  .market .hcard:nth-child(even)::before, .housing [data-list] .hcard:nth-child(even)::before { transform: rotate(1.5deg); inset-inline-start: calc(50% - 20px); }
+  /* "Show on map" in the card's own ink, so it reads on the dark theme too (--sea stays dark there) */
+  .housing [data-list] .hshow { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 35%, transparent); }
+  .market .hkind, .housing [data-list] .hkind { display: inline-block; border: 1.5px solid var(--k); border-radius: 3px; padding: 0 6px; line-height: 18px; transform: rotate(-3deg); }
+  .market .ht, .housing [data-list] .ht { font-family: var(--display); font-weight: 400; font-size: 18px; line-height: 1.3; margin-top: 6px; padding-bottom: 7px; margin-bottom: 7px;
     border-bottom: 2px solid color-mix(in srgb, var(--k) 50%, #fff); }
-  @media (prefers-reduced-motion: reduce) { .market .hcard { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .market .hcard, .housing [data-list] .hcard { transition: none; } }
   /* Food: cooks to order from, ranked, one paper index card each (a card speaks its cook's language) */
   main:not([data-tab="food"]) ~ .food, main[data-tab="food"] .cal, main[data-tab="food"] aside { display: none; }
   main[data-tab="food"] { padding-block: 0; }
@@ -211,8 +215,8 @@
   /* Columns the script fills in turn (see draw), so cards of different heights stack without gaps and the top row is still ranks 1, 2, 3 */
   .fgrid { display: flex; gap: 12px; align-items: flex-start; }
   .fcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-top: 8px; }
-  /* Each cook is a paper index card: cream paper (in the dark theme too), the name above a red rule, the offers on
-     blue ruled lines, a strip of tape on top. Everything below the red rule sits on a 24px line, so text meets the rules */
+  /* Each cook is a paper index card: smooth cream paper (in the dark theme too), the name above a red rule, a strip of
+     tape on top */
   .fcard { --fg: #2d2a24; --muted: #6e6858; --line: #d8ccab; --panel: #fffdf3; position: relative; color: var(--fg); font-size: 14px;
     background: linear-gradient(175deg, #fffcf0, #f8f1da); border-radius: 3px; padding: 14px 14px 12px;
     box-shadow: 0 1px 1px rgba(0, 0, 0, .14), 0 8px 16px -8px rgba(0, 0, 0, .35); transition: transform .15s ease, box-shadow .15s ease; }
@@ -231,16 +235,15 @@
   .fscore { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
   .fscore b { color: #0e7a55; font-size: 15px; }
   .fhead .hwa { margin-top: 8px; }
-  .fbody { line-height: 24px; background: repeating-linear-gradient(to bottom, transparent 0 23px, #cfdcea 23px 24px) 0 -3px; padding-bottom: 3px; }
-  .foffer + .foffer { margin-top: 24px; }
-  .foffer .hd, .foffer .hfacts { margin: 0; line-height: 24px; }
-  .foffer .hfacts { gap: 0 10px; }
+  .fbody { padding-top: 8px; }
+  .foffer + .foffer { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #d8ccab; }
+  .foffer .hd { margin-top: 2px; }
   /* Tags are highlighter strokes */
   .ftag { display: inline-block; font-size: 12px; font-weight: 600; line-height: 18px; border-radius: 2px; padding: 0 6px; margin: 0; margin-inline-end: 4px; vertical-align: 1px; background: #fbeea0; color: #5c5330; }
   .ftag.soon { background: #ffd3bd; color: #a83a0c; }
   .ftag.open { background: #cdeedd; color: #0b6b4a; }
-  /* Photos are prints stuck on the card: six lines tall with their margins */
-  .fphotos { display: flex; gap: 8px; overflow-x: auto; margin: 12px 0; padding: 0 2px; height: 120px; box-sizing: border-box; }
+  /* Photos are prints stuck on the card */
+  .fphotos { display: flex; gap: 8px; overflow-x: auto; margin: 10px 0 4px; padding: 0 2px; height: 120px; box-sizing: border-box; }
   .fphotos img { height: 108px; width: auto; display: block; border: 4px solid #fff; border-radius: 2px; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); margin-top: 2px; }
   @media (prefers-reduced-motion: reduce) { .fcard { transition: none; } }
   .food .label { font-size: 13px; color: var(--muted); align-self: center; margin-inline-end: 4px; }
