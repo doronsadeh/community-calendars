@@ -171,6 +171,21 @@
   .mbody { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   .mbody h3 { font-size: 15px; margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
   .mcat { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-inline-start: 6px; }
+  /* Food: cooks to order from, ranked, one card each (a card speaks its cook's language) */
+  main:not([data-tab="food"]) ~ .food, main[data-tab="food"] .cal, main[data-tab="food"] aside { display: none; }
+  main[data-tab="food"] { padding-block: 0; }
+  .food { margin: 12px 0 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .food > h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+  .fcard { background: var(--bg); border-inline-start: 4px solid #0e8a5f; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .fcard .fname { font-weight: 600; font-size: 16px; }
+  .fcard .frank { color: var(--muted); margin-inline-end: 6px; }
+  .fscore { font-size: 13px; color: var(--muted); margin: 2px 0 6px; }
+  .fscore b { color: #0e8a5f; font-size: 15px; }
+  .ftag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 7px; margin: 0 0 4px; margin-inline-end: 4px; background: var(--panel); color: var(--muted); border: 1px solid var(--line); }
+  .ftag.soon { color: #d9480f; border-color: #d9480f; }
+  .ftag.open { color: #0e8a5f; border-color: #0e8a5f; }
+  .foffer { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; }
   /* Questions on their own: a readable width, and the page scrolls instead of the pane */
   aside { position: static; max-height: none; max-width: 860px; width: 100%; margin-inline: auto; }
   .index { padding-block: 26px 40px; display: grid; gap: 12px; max-width: 560px; }
@@ -181,6 +196,7 @@
     .hbody { grid-template-columns: 1fr; }
     .mbody { grid-template-columns: 1fr; }
     .market { padding: 12px; }
+    .food { padding: 12px; }
     .hmap { height: 55vh; }
     .hside { max-height: none; overflow: visible; }
     .cal iframe, .evlist { height: 70vh; }
