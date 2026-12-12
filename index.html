@@ -171,26 +171,47 @@
   .mbody { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   .mbody h3 { font-size: 15px; margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
   .mcat { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-inline-start: 6px; }
-  /* Food: cooks to order from, ranked, one card each (a card speaks its cook's language) */
+  /* Food: cooks to order from, ranked, one paper index card each (a card speaks its cook's language) */
   main:not([data-tab="food"]) ~ .food, main[data-tab="food"] .cal, main[data-tab="food"] aside { display: none; }
   main[data-tab="food"] { padding-block: 0; }
   .food { margin: 12px 0 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   .food > h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
   /* Columns the script fills in turn (see draw), so cards of different heights stack without gaps and the top row is still ranks 1, 2, 3 */
   .fgrid { display: flex; gap: 12px; align-items: flex-start; }
-  .fcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-  .fcard { background: var(--bg); border-inline-start: 4px solid #0e8a5f; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
-  .fcard .fname { font-weight: 600; font-size: 16px; }
-  .fcard .frank { color: var(--muted); margin-inline-end: 6px; }
-  .fscore { font-size: 13px; color: var(--muted); margin: 2px 0 6px; }
-  .fscore b { color: #0e8a5f; font-size: 15px; }
-  .ftag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 7px; margin: 0 0 4px; margin-inline-end: 4px; background: var(--panel); color: var(--muted); border: 1px solid var(--line); }
-  .ftag.soon { color: #d9480f; border-color: #d9480f; }
-  .ftag.open { color: #0e8a5f; border-color: #0e8a5f; }
-  .foffer { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; }
+  .fcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-top: 8px; }
+  /* Each cook is a paper index card: cream paper (in the dark theme too), the name above a red rule, the offers on
+     blue ruled lines, a strip of tape on top. Everything below the red rule sits on a 24px line, so text meets the rules */
+  .fcard { --fg: #2d2a24; --muted: #6e6858; --line: #d8ccab; --panel: #fffdf3; position: relative; color: var(--fg); font-size: 14px;
+    background: linear-gradient(175deg, #fffcf0, #f8f1da); border-radius: 3px; padding: 14px 14px 12px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, .14), 0 8px 16px -8px rgba(0, 0, 0, .35); transition: transform .15s ease, box-shadow .15s ease; }
+  .fcard:nth-child(odd) { transform: rotate(-.5deg); }
+  .fcard:nth-child(even) { transform: rotate(.45deg); }
+  .fcard:nth-child(3n) { transform: rotate(-.2deg); }
+  .fcard:hover, .fcard:focus-within { transform: none; box-shadow: 0 1px 1px rgba(0, 0, 0, .14), 0 14px 22px -10px rgba(0, 0, 0, .45); }
+  .fcard::before { content: ''; position: absolute; top: -9px; inset-inline-start: calc(50% - 34px); width: 68px; height: 20px; transform: rotate(-2deg);
+    background: rgba(250, 226, 130, .62); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+  .fcard:nth-child(even)::before { transform: rotate(1.5deg); inset-inline-start: calc(50% - 20px); }
+  .fhead { border-bottom: 2px solid #e2908c; padding-bottom: 8px; }
+  .fcard .fname { font-family: var(--display); font-weight: 400; font-size: 19px; line-height: 1.25; }
+  /* The rank, stamped */
+  .fcard .frank { display: inline-block; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 4px; border: 1.5px solid #b5483b; border-radius: 999px; color: #b5483b;
+    font-size: 13px; line-height: 21px; text-align: center; vertical-align: 2px; margin-inline-end: 8px; transform: rotate(-8deg); }
+  .fscore { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+  .fscore b { color: #0e7a55; font-size: 15px; }
+  .fhead .hwa { margin-top: 8px; }
+  .fbody { line-height: 24px; background: repeating-linear-gradient(to bottom, transparent 0 23px, #cfdcea 23px 24px) 0 -3px; padding-bottom: 3px; }
+  .foffer + .foffer { margin-top: 24px; }
+  .foffer .hd, .foffer .hfacts { margin: 0; line-height: 24px; }
+  .foffer .hfacts { gap: 0 10px; }
+  /* Tags are highlighter strokes */
+  .ftag { display: inline-block; font-size: 12px; font-weight: 600; line-height: 18px; border-radius: 2px; padding: 0 6px; margin: 0; margin-inline-end: 4px; vertical-align: 1px; background: #fbeea0; color: #5c5330; }
+  .ftag.soon { background: #ffd3bd; color: #a83a0c; }
+  .ftag.open { background: #cdeedd; color: #0b6b4a; }
+  /* Photos are prints stuck on the card: six lines tall with their margins */
+  .fphotos { display: flex; gap: 8px; overflow-x: auto; margin: 12px 0; padding: 0 2px; height: 120px; box-sizing: border-box; }
+  .fphotos img { height: 108px; width: auto; display: block; border: 4px solid #fff; border-radius: 2px; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); margin-top: 2px; }
+  @media (prefers-reduced-motion: reduce) { .fcard { transition: none; } }
   .food .label { font-size: 13px; color: var(--muted); align-self: center; margin-inline-end: 4px; }
-  .fphotos { display: flex; gap: 6px; overflow-x: auto; margin-top: 6px; }
-  .fphotos img { height: 120px; width: auto; border-radius: 8px; display: block; }
   /* Questions on their own: a readable width, and the page scrolls instead of the pane */
   aside { position: static; max-height: none; max-width: 860px; width: 100%; margin-inline: auto; }
   .index { padding-block: 26px 40px; display: grid; gap: 12px; max-width: 560px; }
