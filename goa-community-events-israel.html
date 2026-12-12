@@ -200,7 +200,10 @@
   .index { padding-block: 26px 40px; display: grid; gap: 12px; max-width: 560px; }
   .index a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-decoration: none; font-weight: 500; }
   @media (max-width: 900px) {
-    .tabs button { flex: 1; padding: 9px; }
+    /* All five tabs fit across a phone: equal widths, smaller text, the count under the name */
+    .tabs { gap: 4px; }
+    .tabs button { flex: 1 1 0; min-width: 0; padding: 7px 2px; font-size: clamp(11px, 3.4vw, 15px); line-height: 1.25; }
+    .tabs .tn { display: block; font-size: .9em; opacity: .85; }
     .housing { padding: 12px; }
     .hbody { grid-template-columns: 1fr; }
     .mbody { grid-template-columns: 1fr; }
@@ -231,7 +234,7 @@
   <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div><div class="stat-installs" hidden><b></b><span></span></div></div>
 </div></header>
 <div class="wrap">
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">יומן</button><button role="tab" aria-selected="false" data-tab="questions">שאלות (84)</button><button role="tab" aria-selected="false" data-tab="food">אוכל (9)</button><button role="tab" aria-selected="false" data-tab="housing">מגורים (11)</button><button role="tab" aria-selected="false" data-tab="market">יד שנייה (24)</button></div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">יומן</button><button role="tab" aria-selected="false" data-tab="questions">שאלות <span class="tn">(84)</span></button><button role="tab" aria-selected="false" data-tab="food">אוכל <span class="tn">(9)</span></button><button role="tab" aria-selected="false" data-tab="housing">מגורים <span class="tn">(11)</span></button><button role="tab" aria-selected="false" data-tab="market">יד שנייה <span class="tn">(24)</span></button></div>
   <main data-tab="calendar">
     <div class="cal">
       <div class="types" role="group" aria-label="סוגי אירועים"><span class="label">סוגי אירועים:</span><button class="tchip" type="button" aria-pressed="false" data-tag="wellness">מדיטציה וריפוי</button><button class="tchip" type="button" aria-pressed="false" data-tag="workshop">סדנאות ושיעורים</button><button class="tchip" type="button" aria-pressed="false" data-tag="music">מוזיקה ומסיבות</button><button class="tchip" type="button" aria-pressed="false" data-tag="community">קהילה וחגים</button><button class="tchip" type="button" aria-pressed="false" data-tag="movement">ריקוד ותנועה</button><button class="tchip" type="button" aria-pressed="false" data-tag="yoga">יוגה</button><button class="tchip" type="button" aria-pressed="false" data-tag="kids">ילדים ומשפחה</button><button class="tchip" type="button" aria-pressed="false" data-tag="food">אוכל ושווקים</button><button class="tchip" type="button" aria-pressed="false" data-tag="talks">הרצאות והקרנות</button><button class="tchip" type="button" aria-pressed="false" data-tag="outdoors">ספורט וטבע</button><button class="tchip" type="button" aria-pressed="false" data-tag="other">אחר</button><button class="clear" type="button" hidden>הצגת הכול</button></div>

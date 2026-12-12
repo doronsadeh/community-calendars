@@ -200,7 +200,10 @@
   .index { padding-block: 26px 40px; display: grid; gap: 12px; max-width: 560px; }
   .index a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-decoration: none; font-weight: 500; }
   @media (max-width: 900px) {
-    .tabs button { flex: 1; padding: 9px; }
+    /* All five tabs fit across a phone: equal widths, smaller text, the count under the name */
+    .tabs { gap: 4px; }
+    .tabs button { flex: 1 1 0; min-width: 0; padding: 7px 2px; font-size: clamp(11px, 3.4vw, 15px); line-height: 1.25; }
+    .tabs .tn { display: block; font-size: .9em; opacity: .85; }
     .housing { padding: 12px; }
     .hbody { grid-template-columns: 1fr; }
     .mbody { grid-template-columns: 1fr; }
@@ -231,7 +234,7 @@
   <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div><div class="stat-installs" hidden><b></b><span></span></div></div>
 </div></header>
 <div class="wrap">
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">Calendar</button><button role="tab" aria-selected="false" data-tab="questions">Questions (4)</button><button role="tab" aria-selected="false" data-tab="food">Food (22)</button><button role="tab" aria-selected="false" data-tab="housing">Housing (5)</button><button role="tab" aria-selected="false" data-tab="market">Market (13)</button></div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">Calendar</button><button role="tab" aria-selected="false" data-tab="questions">Questions <span class="tn">(4)</span></button><button role="tab" aria-selected="false" data-tab="food">Food <span class="tn">(22)</span></button><button role="tab" aria-selected="false" data-tab="housing">Housing <span class="tn">(5)</span></button><button role="tab" aria-selected="false" data-tab="market">Market <span class="tn">(13)</span></button></div>
   <main data-tab="calendar">
     <div class="cal">
       <div class="types" role="group" aria-label="Event types"><span class="label">Event types:</span><button class="tchip" type="button" aria-pressed="false" data-tag="yoga">Yoga</button><button class="tchip" type="button" aria-pressed="false" data-tag="wellness">Meditation & healing</button><button class="tchip" type="button" aria-pressed="false" data-tag="movement">Dance & movement</button><button class="tchip" type="button" aria-pressed="false" data-tag="workshop">Workshops & classes</button><button class="tchip" type="button" aria-pressed="false" data-tag="music">Music & parties</button><button class="tchip" type="button" aria-pressed="false" data-tag="community">Community & holidays</button><button class="tchip" type="button" aria-pressed="false" data-tag="food">Food & markets</button><button class="tchip" type="button" aria-pressed="false" data-tag="kids">Kids & family</button><button class="tchip" type="button" aria-pressed="false" data-tag="outdoors">Sport & outdoors</button><button class="tchip" type="button" aria-pressed="false" data-tag="talks">Talks & screenings</button><button class="tchip" type="button" aria-pressed="false" data-tag="other">Other</button><button class="clear" type="button" hidden>Show all</button></div>
