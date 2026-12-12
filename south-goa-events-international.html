@@ -267,6 +267,8 @@
   /* Names, titles and places open Google Maps: the text keeps its look, with a dotted underline */
   .fmap { color: inherit; text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
   .fmap:hover { text-decoration-style: solid; }
+  .fnoloc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .fnoloc a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: #25d366; text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .fmap:focus-visible { outline: 2px solid #b5483b; outline-offset: 2px; border-radius: 2px; }
   .fbody { padding-top: 8px; }
   .foffer + .foffer { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #d8ccab; }
@@ -941,11 +943,13 @@ window.HousingMap = (() => {
   if (fsec) {
     const F_L = {
       he: { recs: (n) => n ? (n === 1 ? 'המלצה בקבוצות' : 'המלצות בקבוצות') : 'עדיין אין המלצות', ordered: (n) => n + ' הזמינו', complaints: (n) => '⚠️ ' + (n === 1 ? 'תלונה אחת' : n + ' תלונות'),
+        noLoc: ['אין מיקום מדויק, כדאי לשאול', 'בקבוצה'],
         fromGroup: "מהקבוצה", joinGroup: "פתיחת הקבוצה בוואטסאפ או הצטרפות אליה",
         order: 'הזמנה בוואטסאפ', orderBy: (d, t) => 'להזמין עד ' + d + (t ? ' ' + t : ''), ready: (d) => 'מוכן ' + d, today: 'היום', tomorrow: 'מחר', locale: 'he-IL',
         line: 'היי, ראיתי באתר הקהילה ואשמח להזמין: ', cat: {"bread":"לחם וחלות","cakes":"עוגות ומתוקים","meals":"ארוחות","snacks":"חטיפים וממרחים","drinks":"משקאות","produce":"ביצים, תוצרת וחלב","other":"אחר"},
         diet: { vegan: 'טבעוני', vegetarian: 'צמחוני', gluten_free: 'ללא גלוטן', dairy_free: 'ללא חלב', sugar_free: 'ללא סוכר', kosher: 'כשר' } },
       en: { recs: (n) => n ? (n === 1 ? 'recommendation in the groups' : 'recommendations in the groups') : 'No recommendations yet', ordered: (n) => n + ' ordered', complaints: (n) => '⚠️ ' + n + (n === 1 ? ' complaint' : ' complaints'),
+        noLoc: ['No exact location, best to ask in', 'the group'],
         fromGroup: "From", joinGroup: "Open the group on WhatsApp, or join it",
         order: 'Order on WhatsApp', orderBy: (d, t) => 'Order by ' + d + (t ? ' ' + t : ''), ready: (d) => 'Ready ' + d, today: 'today', tomorrow: 'tomorrow', locale: 'en-GB',
         line: 'Hi, I saw your offer on the community website and would like to order: ', cat: {"bread":"Bread and challah","cakes":"Cakes and sweets","meals":"Meals","snacks":"Snacks and spreads","drinks":"Drinks","produce":"Eggs, produce, dairy","other":"Other"},
@@ -963,18 +967,17 @@ window.HousingMap = (() => {
       return { label: o.order_by ? L.orderBy(name(o.order_by), o.order_by_time) : L.ready(name(o.ready_on)), soon: d <= tomorrow }
     }
     // Google Maps, searching for the place: its name (the first one, for "Zest / זסט") with where it is, from this offer or
-    // another of the card's. With no place known the link carries only the name (data-fnear), and a click searches for
-    // it around the visitor (see the click handler), or across Goa when their location isn't available
+    // another of the card's. A card with no place known has no map link: it says so, and sends people to ask in the group
     const F_MAPS = 'https://www.google.com/maps/search/'
-    const fPlace = (c, o) => {
+    const fWhere = (c, o) => {
       const name = String(c.name).split(' / ')[0].trim()
-      const where = [o, ...c.offers].map((x) => x.location).find((l) => l && l.trim().toLowerCase() !== name.toLowerCase())
-      return where ? { href: F_MAPS + '?api=1&query=' + encodeURIComponent(name + ', ' + where + (/goa|גואה/i.test(where) ? '' : ', Goa')) }
-        : { href: F_MAPS + '?api=1&query=' + encodeURIComponent(name + ', Goa'), near: name }
+      return [o, ...c.offers].map((x) => x.location).find((l) => l && l.trim().toLowerCase() !== name.toLowerCase())
     }
     const fMap = (c, o, html) => {
-      const p = fPlace(c, o)
-      return '<a class="fmap" href="' + fEsc(p.href) + '"' + (p.near ? ' data-fnear="' + fEsc(p.near) + '"' : '') + ' target="_blank" rel="noopener" data-goatcounter-click="maps/' + fEsc(F_PAGE) + '" data-goatcounter-title="Food map">' + html + '</a>'
+      const where = fWhere(c, o)
+      if (!where) return html
+      const href = F_MAPS + '?api=1&query=' + encodeURIComponent(String(c.name).split(' / ')[0].trim() + ', ' + where + (/goa|גואה/i.test(where) ? '' : ', Goa'))
+      return '<a class="fmap" href="' + fEsc(href) + '" target="_blank" rel="noopener" data-goatcounter-click="maps/' + fEsc(F_PAGE) + '" data-goatcounter-title="Food map">' + html + '</a>'
     }
     const offer = (o, L, c) => {
       const d = due(o, L)
@@ -993,6 +996,11 @@ window.HousingMap = (() => {
       return '<div class="fcard" dir="' + (c.lang === 'he' ? 'rtl' : 'ltr') + '" lang="' + c.lang + '"><div class="fhead"><div class="fname" dir="auto"><span class="frank">' + n + '</span>' + fMap(c, c.offers[0], fEsc(c.name)) + '</div>'
         + '<div class="fscore">' + (c.recs ? '<b>★ ' + c.recs + '</b> ' : '') + fEsc(L.recs(c.recs)) + (extra ? ' · ' + fEsc(extra) : '') + '</div>'
         + srcLine(c.groups, L.fromGroup, L.joinGroup)
+        + (fWhere(c, c.offers[0]) ? '' : (() => {
+          const g = (c.groups || []).find((x) => x.link)
+          const word = g ? '<a href="' + fEsc(g.link) + '" target="_blank" rel="noopener" title="' + fEsc(L.joinGroup) + '" data-goatcounter-click="group/' + fEsc(F_PAGE) + '" data-goatcounter-title="Group link">' + fEsc(L.noLoc[1]) + '</a>' : fEsc(L.noLoc[1])
+          return '<div class="fnoloc">📍 ' + fEsc(L.noLoc[0]) + ' ' + word + '</div>'
+        })())
         + (c.phone ? '<a class="hwa" href="https://wa.me/' + encodeURIComponent(c.phone) + '?text=' + encodeURIComponent(L.line + c.offers[0].title) + '" target="_blank" rel="noopener" data-goatcounter-click="whatsapp/' + fEsc(F_PAGE) + '" data-goatcounter-title="Food WhatsApp">💬 ' + fEsc(L.order) + '</a>' : '') + '</div>'
         + '<div class="fbody">' + c.offers.map((o) => offer(o, L, c)).join('') + '</div></div>'
     }
@@ -1018,18 +1026,6 @@ window.HousingMap = (() => {
     // Lay the cards out again when the number of columns that fit changes: the tab opens, the window is resized, a phone turns
     new ResizeObserver(() => { if (fgrid.clientWidth && fCols() !== fShown) draw() }).observe(fgrid)
     fsec.addEventListener('click', (e) => {
-      // A place with no known location: search for it around the visitor. The tab is opened now, while the click still
-      // allows it, and sent to the search once the location comes; if it doesn't, the link's own search across Goa
-      const near = e.target.closest('[data-fnear]')
-      if (near && navigator.geolocation) {
-        e.preventDefault()
-        const w = window.open('', '_blank')
-        const go = (url) => { if (w && !w.closed) w.location.href = url; else location.href = url }
-        navigator.geolocation.getCurrentPosition(
-          (pos) => go(F_MAPS + encodeURIComponent(near.dataset.fnear) + '/@' + pos.coords.latitude.toFixed(5) + ',' + pos.coords.longitude.toFixed(5) + ',14z'),
-          () => go(near.href), { timeout: 8000, maximumAge: 600000 })
-        return
-      }
       const d = e.target.closest('[data-fdiet]')
       if (d) {
         // All clears the diets; a diet chip toggles, and All is lit only when none is chosen
