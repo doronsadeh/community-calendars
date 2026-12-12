@@ -182,7 +182,9 @@
   main[data-tab="food"] { padding-block: 0; }
   .food { margin: 12px 0 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   .food > h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
-  .fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+  /* Columns the script fills in turn (see draw), so cards of different heights stack without gaps and the top row is still ranks 1, 2, 3 */
+  .fgrid { display: flex; gap: 12px; align-items: flex-start; }
+  .fcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
   .fcard { background: var(--bg); border-inline-start: 4px solid #0e8a5f; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
   .fcard .fname { font-weight: 600; font-size: 16px; }
   .fcard .frank { color: var(--muted); margin-inline-end: 6px; }
@@ -867,15 +869,24 @@ window.HousingMap = (() => {
     // Diets chosen together must all hold for an offer (vegan and gluten-free: both); a card shows only its offers
     // that pass, and is left out when none do
     let fcat = '', fTerms = []
+    const fgrid = fsec.querySelector('.fgrid')
+    // As many columns as fit at 300px each; one while the tab is hidden (it has no width then)
+    const fCols = () => Math.max(1, Math.floor((fgrid.clientWidth + 12) / 312))
+    let fShown = 0
     const fDiets = new Set()
     const draw = () => {
       const list = FOOD.map((c) => ({ ...c, offers: c.offers.filter((o) => [...fDiets].every((d) => o.diet.includes(d))), rank: FOOD.indexOf(c) + 1 }))
         .filter((c) => c.offers.length && (!fcat || c.offers.some((o) => o.category === fcat))
         && (!fTerms.length || hit(fTerms, [c.name, ...c.offers.flatMap((o) => [o.title, o.menu, o.price, o.delivery, o.location, o.repeat, F_L[c.lang].cat[o.category], ...o.diet.map((x) => F_L.he.diet[x] + ' ' + F_L.en.diet[x])])].join(' '))))
-      fsec.querySelector('.fgrid').innerHTML = list.map((c) => card(c, c.rank)).join('') || '<p class="sub">' + "None." + '</p>'
+      fShown = fCols()
+      const cols = Array.from({ length: fShown }, () => [])
+      list.forEach((c, i) => cols[i % fShown].push(card(c, c.rank)))
+      fgrid.innerHTML = list.length ? cols.map((col) => '<div class="fcol">' + col.join('') + '</div>').join('') : '<p class="sub">' + "None." + '</p>'
       return list.length
     }
     SEARCH.food = (ts) => { fTerms = ts; return draw() }
+    // Lay the cards out again when the number of columns that fit changes: the tab opens, the window is resized, a phone turns
+    new ResizeObserver(() => { if (fgrid.clientWidth && fCols() !== fShown) draw() }).observe(fgrid)
     fsec.addEventListener('click', (e) => {
       const d = e.target.closest('[data-fdiet]')
       if (d) {
