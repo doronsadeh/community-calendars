@@ -171,12 +171,27 @@
   .mbody { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   .mbody h3 { font-size: 15px; margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
   .mcat { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-inline-start: 6px; }
-  /* Market items are paper cards like the Food tab's (see .fcard), but plain white: no ruled lines. The rule under
+  /* Market items are paper cards like the Food tab's (see .fcard), but plain: no ruled lines. The rule under
      the title takes the kind's colour (for sale, wanted), and the kind is stamped */
   .market [data-mlist] { display: flex; flex-direction: column; gap: 22px; padding-top: 8px; }
   .market .hcard { --fg: #2d2a24; --muted: #6b6b66; --line: #dcdcd6; position: relative; color: var(--fg); background: linear-gradient(175deg, #ffffff, #f7f7f4);
     border: 0; border-radius: 3px; padding: 16px 14px 12px; margin: 0;
     box-shadow: 0 1px 1px rgba(0, 0, 0, .14), 0 8px 16px -8px rgba(0, 0, 0, .35); transition: transform .15s ease, box-shadow .15s ease; }
+  /* For sale on a very light green, wanted on a very light red, both translucent so the page shows through a little. On
+     the dark theme the same tints sit on a dark page, so the text and the kind's stamp turn light */
+  .market [data-mlist="sell"] .hcard { background: rgba(140, 215, 160, .24); }
+  .market [data-mlist="buy"] .hcard { background: rgba(245, 140, 130, .2); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .market .hcard { --fg: #eef3f2; --muted: #c2ccca; }
+    :root:not([data-theme="light"]) .market .hkind { color: color-mix(in srgb, var(--k) 45%, #fff); border-color: currentColor; }
+    :root:not([data-theme="light"]) .market [data-mlist="sell"] .hcard { background: rgba(120, 210, 150, .16); }
+    :root:not([data-theme="light"]) .market [data-mlist="buy"] .hcard { background: rgba(240, 130, 120, .16); }
+  }
+  :root[data-theme="dark"] .market .hcard { --fg: #eef3f2; --muted: #c2ccca; }
+  :root[data-theme="dark"] .market .hkind { color: color-mix(in srgb, var(--k) 45%, #fff); border-color: currentColor; }
+  :root[data-theme="dark"] .market [data-mlist="sell"] .hcard { background: rgba(120, 210, 150, .16); }
+  :root[data-theme="dark"] .market [data-mlist="buy"] .hcard { background: rgba(240, 130, 120, .16); }
+  .market .hcard:nth-child(odd) { transform: rotate(-.5deg); }
   .market .hcard:nth-child(odd) { transform: rotate(-.5deg); }
   .market .hcard:nth-child(even) { transform: rotate(.45deg); }
   .market .hcard:nth-child(3n) { transform: rotate(-.2deg); }
