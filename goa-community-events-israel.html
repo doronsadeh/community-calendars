@@ -49,13 +49,15 @@
   header::after { content: ""; position: absolute; inset: auto 0 0; height: 14px;
     background: radial-gradient(14px 8px at 14px 14px, var(--bg) 98%, transparent) 0 0 / 28px 14px repeat-x; }
   .eyebrow { font-size: 13px; letter-spacing: .06em; opacity: .8; margin: 0 0 4px; }
-  /* Share the site: top of the header, across from the title (left on Hebrew pages, right on English ones) */
-  .shareapp { position: absolute; top: -8px; inset-inline-end: 0; z-index: 1; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 600;
+  /* Share the site. Narrow screens: a row under the search box, the button at the start (right on Hebrew pages) and the
+     counts across from it. Wide screens: the top of the header, where the line above the title would start (it is hidden there) */
+  .hfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+  .hfoot .visits, [dir=ltr] .hfoot .visits { margin: 0; }
+  .shareapp { flex: none; margin-inline-start: 4px; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 600;
     color: var(--sea-fg); background: rgb(255 255 255 / .14); border: 1.5px solid rgb(255 255 255 / .55); border-radius: 999px; padding: 5px 12px; cursor: pointer;
     -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
   .shareapp:hover { background: rgb(255 255 255 / .24); }
   .shareapp:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
-  header .eyebrow { padding-inline-end: 110px; }
   footer { padding-block: 18px 28px; font-size: 13px; color: var(--muted); text-align: center; }
   footer a { color: inherit; }
   /* Counts: bottom of the header at the end of the line (left on Hebrew pages, right on English ones); under the search box on narrow screens */
@@ -68,6 +70,11 @@
   @media (min-width: 840px) {
     .visits { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 0; margin: 0; }
     [dir=ltr] .visits { left: auto; right: max(16px, env(safe-area-inset-right, 0px)); margin: 0; }
+    .hfoot { display: contents; }
+    header:has(.shareapp) .eyebrow { display: none; }
+    header:has(.shareapp) .wrap { padding-top: 46px; }
+    .shareapp { position: absolute; top: 0; right: max(16px, env(safe-area-inset-right, 0px)); margin: 0; }
+    [dir=ltr] .shareapp { right: auto; left: max(16px, env(safe-area-inset-left, 0px)); }
   }
   h1 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 0 0 14px; text-wrap: balance; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
@@ -301,7 +308,6 @@
 </head>
 <body>
 <header class="photo" style="--photo:url('headers/default.webp')"><div class="wrap">
-  <button class="shareapp" type="button" data-shareapp data-goatcounter-click="shareapp/goa-community-events-israel.html" data-goatcounter-title="Share the site"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>שיתוף</span></button>
   <p class="eyebrow">לוח האירועים של הקהילה</p>
   <h1 dir="auto">Goa Community Events (Israel)</h1>
   <div class="links"><a class="btn" data-add href="https://calendar.google.com/calendar/u/0?cid=M2IyOGQ2OTE4YTRmZGRmMzIwYzgwNzZkNzllNzMyNWI4MDkzMGU2OGNkN2M4ZWFkMWM5YmYzYzU2Y2MyOGY3ZUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer" data-goatcounter-click="add/goa-community-events-israel.html" data-goatcounter-title="Add to Google Calendar">הוספה ליומן גוגל</a>
@@ -313,7 +319,9 @@
     <input type="search" placeholder="חיפוש באירועים, למשל: יוגה או &quot;מעגל נשים&quot;" aria-label="חיפוש באירועים, למשל: יוגה או &quot;מעגל נשים&quot;" autocomplete="off" enterkeyhint="search">
     <span class="count" aria-live="polite"></span>
   </form>
-  <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div><div class="stat-installs" hidden><b></b><span></span></div></div>
+  <div class="hfoot">
+  <button class="shareapp" type="button" data-shareapp data-goatcounter-click="shareapp/goa-community-events-israel.html" data-goatcounter-title="Share the site"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>שיתוף</span></button>
+  <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div><div class="stat-installs" hidden><b></b><span></span></div></div></div>
 </div></header>
 <div class="wrap">
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">יומן</button><button role="tab" aria-selected="false" data-tab="questions">שאלות <span class="tn">(89)</span></button><button role="tab" aria-selected="false" data-tab="food">אוכל <span class="tn">(36)</span></button><button role="tab" aria-selected="false" data-tab="housing">מגורים <span class="tn">(15)</span></button><button role="tab" aria-selected="false" data-tab="market">יד שנייה <span class="tn">(27)</span></button></div>
