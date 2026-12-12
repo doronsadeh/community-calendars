@@ -43,6 +43,13 @@
   header::after { content: ""; position: absolute; inset: auto 0 0; height: 14px;
     background: radial-gradient(14px 8px at 14px 14px, var(--bg) 98%, transparent) 0 0 / 28px 14px repeat-x; }
   .eyebrow { font-size: 13px; letter-spacing: .06em; opacity: .8; margin: 0 0 4px; }
+  /* Share the site: top of the header, across from the title (left on Hebrew pages, right on English ones) */
+  .shareapp { position: absolute; top: -8px; inset-inline-end: 0; z-index: 1; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 600;
+    color: var(--sea-fg); background: rgb(255 255 255 / .14); border: 1.5px solid rgb(255 255 255 / .55); border-radius: 999px; padding: 5px 12px; cursor: pointer;
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .shareapp:hover { background: rgb(255 255 255 / .24); }
+  .shareapp:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  header .eyebrow { padding-inline-end: 110px; }
   footer { padding-block: 18px 28px; font-size: 13px; color: var(--muted); text-align: center; }
   footer a { color: inherit; }
   /* Counts: bottom of the header at the end of the line (left on Hebrew pages, right on English ones); under the search box on narrow screens */

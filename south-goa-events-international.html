@@ -49,6 +49,13 @@
   header::after { content: ""; position: absolute; inset: auto 0 0; height: 14px;
     background: radial-gradient(14px 8px at 14px 14px, var(--bg) 98%, transparent) 0 0 / 28px 14px repeat-x; }
   .eyebrow { font-size: 13px; letter-spacing: .06em; opacity: .8; margin: 0 0 4px; }
+  /* Share the site: top of the header, across from the title (left on Hebrew pages, right on English ones) */
+  .shareapp { position: absolute; top: -8px; inset-inline-end: 0; z-index: 1; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 600;
+    color: var(--sea-fg); background: rgb(255 255 255 / .14); border: 1.5px solid rgb(255 255 255 / .55); border-radius: 999px; padding: 5px 12px; cursor: pointer;
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .shareapp:hover { background: rgb(255 255 255 / .24); }
+  .shareapp:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  header .eyebrow { padding-inline-end: 110px; }
   footer { padding-block: 18px 28px; font-size: 13px; color: var(--muted); text-align: center; }
   footer a { color: inherit; }
   /* Counts: bottom of the header at the end of the line (left on Hebrew pages, right on English ones); under the search box on narrow screens */
@@ -294,6 +301,7 @@
 </head>
 <body>
 <header class="photo" style="--photo:url('headers/default.webp')"><div class="wrap">
+  <button class="shareapp" type="button" data-shareapp data-goatcounter-click="shareapp/south-goa-events-international.html" data-goatcounter-title="Share the site"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
   <p class="eyebrow">Community events calendar</p>
   <h1 dir="auto">South Goa Events (International)</h1>
   <div class="links"><a class="btn" data-add href="https://calendar.google.com/calendar/u/0?cid=MWYwZGFlZDNjM2ZiMjBjMGI0ODNiN2E0NDAzMmE4ZjI3MDZjZGI0MTg1M2I2YTE0NjViMWRmZTdiYWFlZDgzMkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer" data-goatcounter-click="add/south-goa-events-international.html" data-goatcounter-title="Add to Google Calendar">Add to Google Calendar</a>
@@ -730,6 +738,19 @@ window.HousingMap = (() => {
   openShared()
   // Copy link on a question: on phones the share sheet (WhatsApp and so on), elsewhere the clipboard. The list is
   // redrawn by the search, so this listens on the whole page.
+  // Share the site: the phone's share sheet where there is one, otherwise the link is copied
+  document.querySelector('[data-shareapp]')?.addEventListener('click', async (e) => {
+    const b = e.currentTarget, label = b.querySelector('span'), text = label.textContent
+    const url = location.origin + location.pathname
+    try {
+      if (navigator.share) return await navigator.share({ title: document.title, text: "Events, questions, housing, market and food from the Goa community groups", url })
+      await navigator.clipboard.writeText(url)
+      label.textContent = "Link copied"
+      setTimeout(() => (label.textContent = text), 1800)
+    } catch (err) {
+      if (err.name !== 'AbortError') prompt("Copy link", url)
+    }
+  })
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-share]')
     if (!b) return
