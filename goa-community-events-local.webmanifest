@@ -1,8 +1,8 @@
 {
-  "id": "./goa-community-events-israel.html",
-  "name": "Goa Community Events (Israel)",
+  "id": "./goa-community-events-local.html",
+  "name": "Goa Community Events (Local)",
   "short_name": "Goa Community",
-  "start_url": "./goa-community-events-israel.html",
+  "start_url": "./goa-community-events-local.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f7f4",
