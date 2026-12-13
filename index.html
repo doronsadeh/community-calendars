@@ -287,6 +287,11 @@
   .fphotos { display: flex; gap: 8px; overflow-x: auto; margin: 10px 0 4px; padding: 0 2px; height: 120px; box-sizing: border-box; }
   .fphotos img { height: 108px; width: auto; display: block; border: 4px solid #fff; border-radius: 2px; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); margin-top: 2px; }
   @media (prefers-reduced-motion: reduce) { .fcard { transition: none; } }
+  .frecent { font-size: 12.5px; color: var(--muted); margin: -4px 0 10px; }
+  .frecent a { color: inherit; }
+  /* The card a "recently added" name leads to: a glow that fades */
+  .fcard.fflash { animation: fflash 2.4s ease-out; }
+  @keyframes fflash { 0%, 35% { box-shadow: 0 0 0 4px #e0a526, 0 8px 16px -8px rgba(0, 0, 0, .35); } 100% { box-shadow: 0 1px 1px rgba(0, 0, 0, .14), 0 8px 16px -8px rgba(0, 0, 0, .35); } }
   .food .label { font-size: 13px; color: var(--muted); align-self: center; margin-inline-end: 4px; }
   /* Questions on their own: a readable width, and the page scrolls instead of the pane */
   aside { position: static; max-height: none; max-width: 860px; width: 100%; margin-inline: auto; }
