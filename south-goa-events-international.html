@@ -596,8 +596,12 @@ window.HousingMap = (() => {
     el.querySelector('b').textContent = n.toLocaleString('en')
     el.querySelector('span').textContent = n === 1 ? one : many
   }
-  // Calendar additions: clicks on "Add to Google Calendar" and on the iCal link
-  const loadCounts = () => Promise.all([counter(((p) => p.replace(/\.(en|he)\.html$/, '.html'))(location.pathname)), counter("add/south-goa-events-international.html"), counter("ical/south-goa-events-international.html"), counter("install/south-goa-events-international.html")])
+  // Calendar additions: clicks on "Add to Google Calendar" and on the iCal link. Each count is the sum over the page's
+  // addresses; null when the counter is off (403)
+  const PAGES = ["south-goa-events-international.html"]
+  const here = ((p) => p.replace(/\.(en|he)\.html$/, '.html'))(location.pathname)
+  const total = (path) => Promise.all(PAGES.map((p) => counter(path(p)))).then((ns) => ns.some((n) => n == null) ? null : ns.reduce((a, n) => a + (n || 0), 0))
+  const loadCounts = () => Promise.all([total((p) => here.replace(/[^/]*$/, p)), total((p) => 'add/' + p), total((p) => 'ical/' + p), total((p) => 'install/' + p)])
     .then(([visits, add, ical, installs]) => {
       if (visits == null) return
       const el = document.querySelector('.visits')

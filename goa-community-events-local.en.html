@@ -320,7 +320,7 @@
 </style>
 <script>window.goatcounter = { path: (p) => p.replace(/\.(en|he)\.html$/, '.html') }</script>
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<meta name="qa-version" content="bebd079027a1">
+<meta name="qa-version" content="3f80291fd8f8">
 <meta name="events-version" content="c34a7006a866">
 <link rel="alternate" hreflang="he" href="goa-community-events-local.html">
 <script>
@@ -347,7 +347,7 @@
   <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div><div class="stat-installs" hidden><b></b><span></span></div></div></div>
 </div></header>
 <div class="wrap">
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">Calendar</button><button role="tab" aria-selected="false" data-tab="questions">Questions <span class="tn">(98)</span></button><button role="tab" aria-selected="false" data-tab="food">Food <span class="tn">(38)</span></button><button role="tab" aria-selected="false" data-tab="housing">Housing <span class="tn">(22)</span></button><button role="tab" aria-selected="false" data-tab="market">Market <span class="tn">(32)</span></button></div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">Calendar</button><button role="tab" aria-selected="false" data-tab="questions">Questions <span class="tn">(99)</span></button><button role="tab" aria-selected="false" data-tab="food">Food <span class="tn">(38)</span></button><button role="tab" aria-selected="false" data-tab="housing">Housing <span class="tn">(22)</span></button><button role="tab" aria-selected="false" data-tab="market">Market <span class="tn">(32)</span></button></div>
   <main data-tab="calendar">
     <div class="cal">
       <div class="types" role="group" aria-label="Event types"><span class="label">Event types:</span><button class="tchip" type="button" aria-pressed="false" data-tag="wellness">Meditation & healing</button><button class="tchip" type="button" aria-pressed="false" data-tag="movement">Dance & movement</button><button class="tchip" type="button" aria-pressed="false" data-tag="workshop">Workshops & classes</button><button class="tchip" type="button" aria-pressed="false" data-tag="music">Music & parties</button><button class="tchip" type="button" aria-pressed="false" data-tag="outdoors">Sport & outdoors</button><button class="tchip" type="button" aria-pressed="false" data-tag="community">Community & holidays</button><button class="tchip" type="button" aria-pressed="false" data-tag="yoga">Yoga</button><button class="tchip" type="button" aria-pressed="false" data-tag="kids">Kids & family</button><button class="tchip" type="button" aria-pressed="false" data-tag="talks">Talks & screenings</button><button class="tchip" type="button" aria-pressed="false" data-tag="food">Food & markets</button><button class="tchip" type="button" aria-pressed="false" data-tag="other">Other</button><button class="clear" type="button" hidden>Show all</button></div>
@@ -448,7 +448,14 @@ You can also come to comfort the family later in the week, not only on the day o
       <button class="trbtn" type="button" data-orig>🌐 Translated automatically · Show original</button>
     </details>
       </div></section>
-      <section><h2>All questions <span class="n">(98)</span></h2><div class="list">
+      <section><h2>All questions <span class="n">(99)</span></h2><div class="list">
+    <details id="q-105" data-cat="Services" data-asked="1" data-tr>
+      <summary><span dir="auto" data-alt="איפה בדרום גואה אפשר להשתמש במחשב מדי פעם לכמה שעות (כמו אינטרנט קפה)?">Where in South Goa can I use a computer from time to time for a few hours (like an internet café)?</span></summary>
+      <p class="answer" dir="auto" data-alt="יש מחשב לשימוש בקפה קשיש.">There is a computer for use at an old café.</p>
+      <div class="src">👥 From <a href="https://chat.whatsapp.com/HKqb0QRu17qFqOSV4A1kmv" target="_blank" rel="noopener" dir="auto" title="Open the group on WhatsApp, or join it" data-goatcounter-click="group/goa-community-events-local.html" data-goatcounter-title="Group link">הקהילה! חיים בדרום גואה❤</a></div>
+      <div class="meta">Asked once · Services<button class="share" type="button" data-share data-goatcounter-click="share/goa-community-events-local.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
+      <button class="trbtn" type="button" data-orig>🌐 Translated automatically · Show original</button>
+    </details>
     <details id="q-103" data-cat="Food" data-asked="1" data-tr>
       <summary><span dir="auto" data-alt="איפה אפשר למצוא מרק מומו בדרום גואה (פאלולים)?">Where can I find Mumo soup in South Goa (Palolem)?</span></summary>
       <p class="answer" dir="auto" data-alt="לי ורדי המליצה על &amp;quot;שמיים קטן&amp;quot; ואמרה שמאוד אהבה את המרק שם.">Lee Vardi recommended &quot;Shamayim Katan&quot; and said she really loved the soup there.</p>
@@ -1265,12 +1272,16 @@ window.HousingMap = (() => {
     el.querySelector('b').textContent = n.toLocaleString('en')
     el.querySelector('span').textContent = n === 1 ? one : many
   }
-  // Calendar additions: clicks on "Add to Google Calendar" and on the iCal link
-  const loadCounts = () => Promise.all([counter(((p) => p.replace(/\.(en|he)\.html$/, '.html'))(location.pathname)), counter("add/goa-community-events-local.html"), counter("ical/goa-community-events-local.html"), counter("install/goa-community-events-local.html")])
+  // Calendar additions: clicks on "Add to Google Calendar" and on the iCal link. Each count is the sum over the page's
+  // addresses; null when the counter is off (403)
+  const PAGES = ["goa-community-events-israel.html","goa-community-events-local.html"]
+  const here = ((p) => p.replace(/\.(en|he)\.html$/, '.html'))(location.pathname)
+  const total = (path) => Promise.all(PAGES.map((p) => counter(path(p)))).then((ns) => ns.some((n) => n == null) ? null : ns.reduce((a, n) => a + (n || 0), 0))
+  const loadCounts = () => Promise.all([total((p) => here.replace(/[^/]*$/, p)), total((p) => 'add/' + p), total((p) => 'ical/' + p), total((p) => 'install/' + p)])
     .then(([visits, add, ical, installs]) => {
       if (visits == null) return
       const el = document.querySelector('.visits')
-      show(el.querySelector('.stat-visits'), visits + 0, "visit", "visits")
+      show(el.querySelector('.stat-visits'), visits + 38, "visit", "visits")
       const adds = (add || 0) + (ical || 0)
       // Shown once someone has clicked
       if (adds) show(el.querySelector('.stat-adds'), adds, "calendar add", "calendar adds")
