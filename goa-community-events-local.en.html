@@ -149,6 +149,8 @@
   summary::before { content: "+"; color: var(--sea); font-weight: 600; width: 1ch; flex: none; }
   details[open] summary::before { content: "–"; }
   details.shared { background: color-mix(in srgb, var(--sea) 10%, transparent); box-shadow: inset 3px 0 0 var(--sea); padding-inline: 10px; border-radius: 6px; }
+  details.qflash { animation: qflash 2.4s ease-out; }
+  @keyframes qflash { 0%, 35% { box-shadow: inset 3px 0 0 var(--sea), 0 0 0 3px #e0a526; } 100% { box-shadow: inset 3px 0 0 var(--sea), 0 0 0 3px transparent; } }
   .answer { margin: 6px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
   .meta { font-size: 12px; color: var(--muted); margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
   .share { font: inherit; color: var(--sea); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; cursor: pointer; margin-inline-start: auto; }
@@ -1462,16 +1464,27 @@ window.HousingMap = (() => {
     nav.hidden = !nav.hidden
     sw.setAttribute('aria-expanded', !nav.hidden)
   }
-  // A shared question link (page.html#q-12): opens that question, highlighted, and scrolls to it
+  // A shared question link (page.html#q-12): opens that question with its answer, highlighted, and scrolls it to
+  // just below the sticky tabs. The tab is switched first: that redraws the list, which closes every question.
+  // Scrolled again once the page has loaded, as the header photo and the rest can move it until then.
   function openShared() {
     const d = /^#q-[0-9]+$/.test(location.hash) && document.getElementById(location.hash.slice(1))
     if (!d) return
+    // A reload would otherwise put back where the page was scrolled, over the question
+    try { history.scrollRestoration = 'manual' } catch {}
+    document.querySelector('.tabs [data-tab=questions]')?.click()
     for (const o of document.querySelectorAll('details.shared')) o.classList.remove('shared')
     d.hidden = false
     d.open = true
-    d.classList.add('shared')
-    document.querySelector('.tabs [data-tab=questions]')?.click()
-    d.scrollIntoView({ block: 'center' })
+    d.classList.add('shared', 'qflash')
+    d.addEventListener('animationend', () => d.classList.remove('qflash'), { once: true })
+    const place = () => {
+      d.style.scrollMarginTop = (document.querySelector('.tabs')?.offsetHeight ?? 0) + 16 + 'px'
+      d.scrollIntoView({ block: 'start', behavior: 'auto' })
+    }
+    place()
+    requestAnimationFrame(place)
+    if (document.readyState !== 'complete') addEventListener('load', () => { if (d.open) place() }, { once: true })
   }
   addEventListener('hashchange', openShared)
   openShared()
