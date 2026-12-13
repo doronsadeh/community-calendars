@@ -324,8 +324,9 @@
 <meta name="events-version" content="bd0ed1290682">
 <link rel="alternate" hreflang="he" href="goa-community-events-local.html">
 <script>
-  // The language the visitor last chose with the switch in the header: open the page in it
-  try { const l = localStorage.getItem('lang'); if (l && l !== "en") location.replace("goa-community-events-local.html" + location.search + location.hash) } catch {}
+  // The language the visitor chose with this page's switch: open the page in it. The choice is kept per calendar
+  // page with the page's default language at the time ("en:he"), so a default changed in the viewer applies again.
+  try { const [l, d] = (localStorage.getItem("lang:goa-community-events-local.html") || '').split(':'); if (l && d === "he" && l !== "en") location.replace("goa-community-events-local.html" + location.search + location.hash) } catch {}
 </script>
 </head>
 <body>
@@ -1438,7 +1439,7 @@ window.HousingMap = (() => {
   }
   // The language switch: remembered, and the open question (or other place on the page) kept
   document.querySelector('.langswitch a')?.addEventListener('click', (e) => {
-    try { localStorage.setItem('lang', e.currentTarget.dataset.lang) } catch {}
+    try { localStorage.setItem("lang:goa-community-events-local.html", e.currentTarget.dataset.lang + ':' + "he"); localStorage.removeItem('lang') } catch {}
     e.currentTarget.href = e.currentTarget.getAttribute('href').split('#')[0] + location.hash
   })
   const sw = document.querySelector('.switch')
