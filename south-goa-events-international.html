@@ -68,6 +68,8 @@
   .langswitch > * { padding: 5px 12px; color: var(--sea-fg); text-decoration: none; line-height: 1.3; }
   .langswitch [aria-current] { background: var(--sea-fg); color: var(--sea); }
   .langswitch a:hover { background: rgb(255 255 255 / .24); }
+  .trbtn { display: block; margin-top: 6px; padding: 0; border: 0; background: none; font: inherit; font-size: 12px; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .trbtn:hover { color: inherit; }
   .langswitch a:focus-visible { outline: 3px solid var(--mango); outline-offset: -3px; }
   .shareapp:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   footer { padding-block: 18px 28px; font-size: 13px; color: var(--muted); text-align: center; }
@@ -359,24 +361,28 @@
       <p class="answer" dir="auto">At the Kadamba bus stand in Madgaon (Margao) there is a service running between Madgaon bus stand and Canacona bus stand, which could be used to send items.</p>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Transport<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
+      
     </details>
     <details id="q-70" data-cat="Activities" data-asked="1">
       <summary><span dir="auto">Can anyone recommend a Hindi tutor or Hindi classes in the Patnem area?</span></summary>
       <p class="answer" dir="auto">Lana shared an ad for Hindi classes taught by Jan Robert, aimed at Western learners. There are batches of 1 class/week or 3 classes/week. The next 1 class/week batches (advanced beginners, and total beginners) each need one more person to start. Contact: contact details are in the group, so ask there.</p>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Activities<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
+      
     </details>
     <details id="q-62" data-cat="Services" data-asked="1">
       <summary><span dir="auto">Can anyone share the phone number of a snake catcher in South Goa?</span></summary>
       <p class="answer" dir="auto">Simon Neoness gave the contact: Pritam, contact details are in the group.</p>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Services<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
+      
     </details>
     <details id="q-58" data-cat="Community" data-asked="1">
       <summary><span dir="auto">Can regular members pin a message in the group?</span></summary>
       <p class="answer" dir="auto">No. Only a group admin can pin messages. Mor Shavit tried and couldn&#39;t pin one, and Lana and Anouk explained that pinning is limited to admins.</p>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Community<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
+      
     </details>
       </div></section>
       <p class="empty nomatch" hidden>No questions match your search.</p>
@@ -661,10 +667,12 @@ window.HousingMap = (() => {
   // The search bar searches the open tab: each tab's section registers a function that shows what matches the terms
   // and returns how many do (Questions uses filter() below)
   const SEARCH = {}
+  // The original of a translated field, as text
+  const altText = (el) => { if (!el?.dataset.alt) return ''; const x = document.createElement('div'); x.innerHTML = el.dataset.alt; return x.textContent }
   const hit = (ts, text) => { const ws = words(text); return ts.every((t) => termScore(t, ws).score > 0) }
   const cards = [...document.querySelectorAll('details')].map((d, i) => ({
     d, i, html: d.innerHTML, list: d.parentElement, asked: Number(d.dataset.asked),
-    q: words(d.querySelector('summary').textContent), a: words(d.querySelector('.answer').textContent),
+    q: words(d.querySelector('summary').textContent + ' ' + altText(d.querySelector('summary span'))), a: words(d.querySelector('.answer').textContent + ' ' + altText(d.querySelector('.answer'))),
   }))
   let cat = ''
 
@@ -690,6 +698,7 @@ window.HousingMap = (() => {
     const ranked = []
     for (const c of cards) {
       c.d.innerHTML = c.html
+      c.d.removeAttribute('data-showing-orig')
       let score = 0, matched = 0
       const hits = new Set()
       for (const t of ts) {
@@ -797,6 +806,20 @@ window.HousingMap = (() => {
     }
   })
 
+  const trEsc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+  const trAlt = (o, k) => o.orig?.[k] != null ? ' data-alt="' + trEsc(trEsc(o.orig[k])) + '"' : ''
+  const trBtn = (o) => o.orig ? '<button class="trbtn" type="button" data-orig>🌐 ' + "Translated automatically · Show original" + '</button>' : ''
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-orig]')
+    if (!b) return
+    e.preventDefault()
+    const box = b.closest('[data-tr]')
+    for (const el of box.querySelectorAll('[data-alt]')) { const now = el.innerHTML; el.innerHTML = el.dataset.alt; el.dataset.alt = now }
+    const showing = box.toggleAttribute('data-showing-orig')
+    b.textContent = '🌐 ' + (showing ? "Show translation" : "Translated automatically · Show original")
+  })
+
+
   let EVENTS = JSON.parse(document.getElementById('events-data').textContent)
   const list = document.querySelector('.evlist')
   const chosen = new Set()
@@ -817,7 +840,7 @@ window.HousingMap = (() => {
     if (!on) return 0
     const now = todayHere()
     const shown = EVENTS.filter((e) => e.date >= now && (!chosen.size || e.tags.some((k) => chosen.has(k)))
-      && (!ts.length || hit(ts, [e.title, e.place, ...e.tags.map((k) => TAGS[k])].join(' '))))
+      && (!ts.length || hit(ts, [e.title, e.orig?.title, e.place, ...e.tags.map((k) => TAGS[k])].join(' '))))
     let html = '', day = ''
     for (const e of shown) {
       if (e.date !== day) { day = e.date; html += '<h3>' + dayFmt.format(new Date(e.date + 'T00:00:00Z')) + '</h3>' }
@@ -867,11 +890,12 @@ window.HousingMap = (() => {
     // Dates kept left to right so a Hebrew page doesn't flip the range
     const dates = h.from && h.to ? '⁦' + hDate(h.from) + ' – ' + hDate(h.to) + '⁩' : h.from ? "from" + ' ' + hDate(h.from) : h.to ? "until" + ' ' + hDate(h.to) : ''
     const facts = [h.location && '📍 <span dir="auto">' + hEsc(h.location) + '</span>', h.price && '<b dir="auto">' + hEsc(h.price) + '</b>', dates && '📅 ' + dates].filter(Boolean)
-    return '<div class="hkind">' + hEsc(KINDS[h.kind + ' ' + h.term]) + '</div><div class="ht" dir="auto">' + hEsc(h.title) + '</div>'
+    return '<div class="hkind">' + hEsc(KINDS[h.kind + ' ' + h.term]) + '</div><div class="ht" dir="auto"' + trAlt(h, 'title') + '>' + hEsc(h.title) + '</div>'
       + (facts.length ? '<div class="hfacts">' + facts.join('') + '</div>' : '')
       + (!inList ? '' : h.lat != null ? '<button class="hshow" type="button" data-hmap="' + h.id + '">📍 ' + "Show on the map" + '</button>' : '<div class="hoff">' + "Not on the map: no place given, or outside the area" + '</div>')
-      + (h.description ? '<div class="hd" dir="auto">' + hEsc(h.description) + '</div>' : '')
-      + (h.phone ? '<a class="hwa" href="https://wa.me/' + encodeURIComponent(h.phone) + '?text=' + encodeURIComponent(WA_TEXT + h.title) + '" target="_blank" rel="noopener" data-goatcounter-click="whatsapp/' + hEsc(PAGE) + '" data-goatcounter-title="Housing WhatsApp">💬 ' + hEsc(WA[h.kind]) + '</a>' : '')
+      + (h.description ? '<div class="hd" dir="auto"' + trAlt(h, 'description') + '>' + hEsc(h.description) + '</div>' : '')
+      + trBtn(h)
+      + (h.phone ? '<a class="hwa" href="https://wa.me/' + encodeURIComponent(h.phone) + '?text=' + encodeURIComponent(WA_TEXT + (h.orig?.title ?? h.title)) + '" target="_blank" rel="noopener" data-goatcounter-click="whatsapp/' + hEsc(PAGE) + '" data-goatcounter-title="Housing WhatsApp">💬 ' + hEsc(WA[h.kind]) + '</a>' : '')
       + srcLine([h.group])
       + '<div class="hwhen">' + "Posted" + ' ' + hPosted.format(new Date(h.posted * 1000)) + '</div>'
   }
@@ -881,14 +905,14 @@ window.HousingMap = (() => {
       for (const kind of ['offer', 'ask']) {
         // Every listing of this kind, those on the map first
         const all = hVisible.filter((h) => h.kind === kind).sort((a, b) => (b.lat != null) - (a.lat != null))
-        hsec.querySelector('[data-list=' + kind + ']').innerHTML = all.map((h) => '<div class="hcard" style="--k:' + COLORS[kind] + '">' + hCard(h, true) + '</div>').join('')
+        hsec.querySelector('[data-list=' + kind + ']').innerHTML = all.map((h) => '<div class="hcard" data-tr style="--k:' + COLORS[kind] + '">' + hCard(h, true) + '</div>').join('')
           || '<p class="sub">' + "None." + '</p>'
       }
     }
-    const markers = () => hVisible.filter((h) => h.lat != null).map((h) => ({ id: h.id, lat: h.lat, lng: h.lng, color: COLORS[h.kind], title: h.title, html: '<div class="hpop" dir="auto">' + hCard(h) + '</div>' }))
+    const markers = () => hVisible.filter((h) => h.lat != null).map((h) => ({ id: h.id, lat: h.lat, lng: h.lng, color: COLORS[h.kind], title: h.title, html: '<div class="hpop" data-tr dir="auto">' + hCard(h) + '</div>' }))
     drawLists()
     SEARCH.housing = (ts) => {
-      hVisible = ts.length ? HOUSING.filter((h) => hit(ts, [h.title, h.description, h.location, h.price, KINDS[h.kind + ' ' + h.term]].join(' '))) : HOUSING
+      hVisible = ts.length ? HOUSING.filter((h) => hit(ts, [h.title, h.description, ...Object.values(h.orig || {}), h.location, h.price, KINDS[h.kind + ' ' + h.term]].join(' '))) : HOUSING
       drawLists()
       if (map) { map.close(); map.set(markers()) }
       return hVisible.length
@@ -930,11 +954,12 @@ window.HousingMap = (() => {
     const M_WA_TEXT = "Hi, I saw your post on the community website: ", M_PAGE = decodeURIComponent(location.pathname.split('/').pop())
     const mEsc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
     const mPosted = new Intl.DateTimeFormat(document.documentElement.lang === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'short' })
-    const mCard = (i) => '<div class="hcard" style="--k:' + M_COLORS[i.kind] + '"><span class="hkind">' + mEsc(M_KIND[i.kind]) + '</span><span class="mcat">' + mEsc(M_CATS[i.category] || '') + '</span>'
-      + '<div class="ht" dir="auto">' + mEsc(i.title) + '</div>'
+    const mCard = (i) => '<div class="hcard" data-tr style="--k:' + M_COLORS[i.kind] + '"><span class="hkind">' + mEsc(M_KIND[i.kind]) + '</span><span class="mcat">' + mEsc(M_CATS[i.category] || '') + '</span>'
+      + '<div class="ht" dir="auto"' + trAlt(i, 'title') + '>' + mEsc(i.title) + '</div>'
       + ((i.price || i.location) ? '<div class="hfacts">' + (i.price ? '<b dir="auto">' + mEsc(i.price) + '</b>' : '') + (i.location ? '<span>📍 <span dir="auto">' + mEsc(i.location) + '</span></span>' : '') + '</div>' : '')
-      + (i.description ? '<div class="hd" dir="auto">' + mEsc(i.description) + '</div>' : '')
-      + (i.phone ? '<a class="hwa" href="https://wa.me/' + encodeURIComponent(i.phone) + '?text=' + encodeURIComponent(M_WA_TEXT + i.title) + '" target="_blank" rel="noopener" data-goatcounter-click="whatsapp/' + mEsc(M_PAGE) + '" data-goatcounter-title="Market WhatsApp">💬 ' + mEsc(M_WA[i.kind]) + '</a>' : '')
+      + (i.description ? '<div class="hd" dir="auto"' + trAlt(i, 'description') + '>' + mEsc(i.description) + '</div>' : '')
+      + trBtn(i)
+      + (i.phone ? '<a class="hwa" href="https://wa.me/' + encodeURIComponent(i.phone) + '?text=' + encodeURIComponent(M_WA_TEXT + (i.orig?.title ?? i.title)) + '" target="_blank" rel="noopener" data-goatcounter-click="whatsapp/' + mEsc(M_PAGE) + '" data-goatcounter-title="Market WhatsApp">💬 ' + mEsc(M_WA[i.kind]) + '</a>' : '')
       + srcLine([i.group])
       + '<div class="hwhen">' + "Posted" + ' ' + mPosted.format(new Date(i.posted * 1000)) + '</div></div>'
     let cat = '', mTerms = []
@@ -942,7 +967,7 @@ window.HousingMap = (() => {
       let n = 0
       for (const kind of ['sell', 'buy']) {
         const items = MARKET.filter((i) => i.kind === kind && (!cat || i.category === cat)
-          && (!mTerms.length || hit(mTerms, [i.title, i.description, i.location, i.price, M_CATS[i.category]].join(' '))))
+          && (!mTerms.length || hit(mTerms, [i.title, i.description, ...Object.values(i.orig || {}), i.location, i.price, M_CATS[i.category]].join(' '))))
         n += items.length
         msec.querySelector('[data-mlist=' + kind + ']').innerHTML = items.map(mCard).join('') || '<p class="sub">' + "None." + '</p>'
       }
@@ -1003,19 +1028,19 @@ window.HousingMap = (() => {
     }
     const offer = (o, L, c) => {
       const d = due(o, L)
-      const facts = [o.price && '<b dir="auto">' + fEsc(o.price) + '</b>', o.delivery && '<span>🚚 <span dir="auto">' + fEsc(o.delivery) + '</span></span>', o.location && '<span>' + fMap(c, o, '📍 <span dir="auto">' + fEsc(o.location) + '</span>') + '</span>'].filter(Boolean)
-      return '<div class="foffer">' + (d ? '<span class="ftag ' + (d.soon ? 'soon' : 'open') + '">' + fEsc(d.label) + '</span>' : '') + (o.repeat ? '<span class="ftag" dir="auto">↻ ' + fEsc(o.repeat) + '</span>' : '')
+      const facts = [o.price && '<b dir="auto">' + fEsc(o.price) + '</b>', o.delivery && '<span>🚚 <span dir="auto"' + trAlt(o, 'delivery') + '>' + fEsc(o.delivery) + '</span></span>', o.location && '<span>' + fMap(c, o, '📍 <span dir="auto">' + fEsc(o.location) + '</span>') + '</span>'].filter(Boolean)
+      return '<div class="foffer">' + (d ? '<span class="ftag ' + (d.soon ? 'soon' : 'open') + '">' + fEsc(d.label) + '</span>' : '') + (o.repeat ? '<span class="ftag">↻ <span dir="auto"' + trAlt(o, 'repeat') + '>' + fEsc(o.repeat) + '</span></span>' : '')
         + '<span class="mcat">' + fEsc(L.cat[o.category] || '') + '</span>'
-        + '<div class="ht" dir="auto">' + fMap(c, o, fEsc(o.title)) + '</div>'
+        + '<div class="ht" dir="auto">' + fMap(c, o, '<span' + trAlt(o, 'title') + '>' + fEsc(o.title) + '</span>') + '</div>'
         + (o.diet.length ? '<div>' + o.diet.map((x) => '<span class="ftag">' + fEsc(L.diet[x] || x) + '</span>').join('') + '</div>' : '')
         + (facts.length ? '<div class="hfacts">' + facts.join('') + '</div>' : '')
-        + (o.menu ? '<div class="hd" dir="auto">' + fEsc(o.menu) + '</div>' : '')
+        + (o.menu ? '<div class="hd" dir="auto"' + trAlt(o, 'menu') + '>' + fEsc(o.menu) + '</div>' : '')
         + (o.photos.length ? '<div class="fphotos">' + o.photos.map((p) => '<a href="' + p + '" target="_blank" rel="noopener"><img src="' + p + '" alt="' + fEsc(o.title) + '" loading="lazy"></a>').join('') + '</div>' : '') + '</div>'
     }
     const card = (c, n) => {
       const L = F_L[document.documentElement.lang === 'he' ? 'he' : 'en']
       const extra = [c.ordered && L.ordered(c.ordered), c.complaints && L.complaints(c.complaints)].filter(Boolean).join(' · ')
-      return '<div class="fcard"><div class="fhead"><div class="fname" dir="auto"><span class="frank">' + n + '</span>' + fMap(c, c.offers[0], fEsc(c.name)) + '</div>'
+      return '<div class="fcard" data-tr><div class="fhead"><div class="fname" dir="auto"><span class="frank">' + n + '</span>' + fMap(c, c.offers[0], fEsc(c.name)) + '</div>'
         + '<div class="fscore">' + (c.recs ? '<b>★ ' + c.recs + '</b> ' : '') + fEsc(L.recs(c.recs)) + (extra ? ' · ' + fEsc(extra) : '') + '</div>'
         + srcLine(c.groups, L.fromGroup, L.joinGroup)
         + (fWhere(c, c.offers[0]) ? '' : (() => {
@@ -1023,8 +1048,8 @@ window.HousingMap = (() => {
           const word = g ? '<a href="' + fEsc(g.link) + '" target="_blank" rel="noopener" title="' + fEsc(L.joinGroup) + '" data-goatcounter-click="group/' + fEsc(F_PAGE) + '" data-goatcounter-title="Group link">' + fEsc(L.noLoc[1]) + '</a>' : fEsc(L.noLoc[1])
           return '<div class="fnoloc">📍 ' + fEsc(L.noLoc[0]) + ' ' + word + '</div>'
         })())
-        + (c.phone ? '<a class="hwa" href="https://wa.me/' + encodeURIComponent(c.phone) + '?text=' + encodeURIComponent(F_L[c.lang].line + c.offers[0].title) + '" target="_blank" rel="noopener" data-goatcounter-click="whatsapp/' + fEsc(F_PAGE) + '" data-goatcounter-title="Food WhatsApp">💬 ' + fEsc(L.order) + '</a>' : '') + '</div>'
-        + '<div class="fbody">' + c.offers.map((o) => offer(o, L, c)).join('') + '</div></div>'
+        + (c.phone ? '<a class="hwa" href="https://wa.me/' + encodeURIComponent(c.phone) + '?text=' + encodeURIComponent(F_L[c.lang].line + (c.offers[0].orig?.title ?? c.offers[0].title)) + '" target="_blank" rel="noopener" data-goatcounter-click="whatsapp/' + fEsc(F_PAGE) + '" data-goatcounter-title="Food WhatsApp">💬 ' + fEsc(L.order) + '</a>' : '') + '</div>'
+        + '<div class="fbody">' + c.offers.map((o) => offer(o, L, c)).join('') + '</div>' + (c.offers.some((o) => o.orig) ? trBtn({ orig: true }) : '') + '</div>'
     }
     // Diets chosen together must all hold for an offer (vegan and gluten-free: both); a card shows only its offers
     // that pass, and is left out when none do
@@ -1037,7 +1062,7 @@ window.HousingMap = (() => {
     const draw = () => {
       const list = FOOD.map((c) => ({ ...c, offers: c.offers.filter((o) => [...fDiets].every((d) => o.diet.includes(d))), rank: FOOD.indexOf(c) + 1 }))
         .filter((c) => c.offers.length && (!fcat || c.offers.some((o) => o.category === fcat))
-        && (!fTerms.length || hit(fTerms, [c.name, ...c.offers.flatMap((o) => [o.title, o.menu, o.price, o.delivery, o.location, o.repeat, F_L[c.lang].cat[o.category], ...o.diet.map((x) => F_L.he.diet[x] + ' ' + F_L.en.diet[x])])].join(' '))))
+        && (!fTerms.length || hit(fTerms, [c.name, ...c.offers.flatMap((o) => [o.title, o.menu, ...Object.values(o.orig || {}), o.price, o.delivery, o.location, o.repeat, F_L[c.lang].cat[o.category], ...o.diet.map((x) => F_L.he.diet[x] + ' ' + F_L.en.diet[x])])].join(' '))))
       fShown = fCols()
       const cols = Array.from({ length: fShown }, () => [])
       list.forEach((c, i) => cols[i % fShown].push(card(c, c.rank)))
