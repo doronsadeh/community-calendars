@@ -265,6 +265,8 @@
   .jokes > h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 12px; }
   .jokes h3 { font-family: var(--display); font-weight: 400; font-size: 18px; margin: 0 0 4px; }
   .jokes .sub { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  .jshare { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: -4px 0 14px; }
+  .jshare .jwa { text-decoration: none; }
   .jbody { display: grid; grid-template-columns: minmax(240px, 340px) minmax(0, 1fr); gap: 20px; align-items: start; }
   .jrank { background: var(--sea); color: var(--sea-fg); border-radius: 12px; padding: 14px; position: sticky; top: 72px; }
   .jrank .sub { color: color-mix(in srgb, var(--sea-fg) 78%, transparent); }
@@ -822,7 +824,19 @@ window.HousingMap = (() => {
   // A shared question link (page.html#q-12): opens that question with its answer, highlighted, and scrolls it to
   // just below the sticky tabs. The tab is switched first: that redraws the list, which closes every question.
   // Scrolled again once the page has loaded, as the header photo and the rest can move it until then.
+  // A tab's link (page.html#jokes, #food, #housing, #market, #questions, #calendar) opens that tab, its top just below
+  // the tabs.
   function openShared() {
+    const tab = /^#[a-z]+$/.test(location.hash) && document.querySelector('.tabs [data-tab="' + location.hash.slice(1) + '"]')
+    if (tab) {
+      try { history.scrollRestoration = 'manual' } catch {}
+      tab.click()
+      const top = () => scrollTo(0, document.querySelector('.tabs').getBoundingClientRect().top + scrollY)
+      top()
+      requestAnimationFrame(top)
+      if (document.readyState !== 'complete') addEventListener('load', top, { once: true })
+      return
+    }
     const d = /^#q-[0-9]+$/.test(location.hash) && document.getElementById(location.hash.slice(1))
     if (!d) return
     // A reload would otherwise put back where the page was scrolled, over the question
@@ -1097,6 +1111,17 @@ window.HousingMap = (() => {
     const jCard = (j) => '<div class="joke">' + (j.context ? '<div class="ctx" dir="auto">' + jEsc(j.context) + '</div>' : '')
       + '<div class="who" dir="auto">' + jEsc(j.author || J_ANON) + '</div><div class="tx" dir="auto">' + jEsc(j.text) + '</div>'
       + '<div class="jm"><span class="st" title="' + J_FUNNY + ' ' + j.funny + '/5" aria-label="' + J_FUNNY + ' ' + j.funny + '/5">' + stars(j.funny) + '</span><span>' + jWhen.format(new Date(j.ts * 1000)) + '</span>' + (j.group ? '<span dir="auto">' + jEsc(j.group.name) + '</span>' : '') + '</div></div>'
+    // Sharing: the page's address opening on this tab, as a WhatsApp message (pick the chat there) or copied
+    const jUrl = location.origin + location.pathname + '#jokes'
+    jsec.querySelector('.jwa').href = 'https://wa.me/?text=' + encodeURIComponent("😂 הבדיחות של הקהילה, ומי הכי מצחיק:" + ' ' + jUrl)
+    jsec.querySelector('[data-jcopy]').addEventListener('click', async (e) => {
+      const b = e.currentTarget, label = b.textContent
+      try {
+        await navigator.clipboard.writeText(jUrl)
+        b.textContent = '✓ ' + "הקישור הועתק"
+        setTimeout(() => (b.textContent = label), 1500)
+      } catch { prompt("העתקת קישור", jUrl) }
+    })
     let sort = 'funny', jTerms = []
     const jlist = jsec.querySelector('.jlist')
     const draw = () => {
