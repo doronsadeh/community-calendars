@@ -84,18 +84,18 @@
      tapping it opens why */
   .moodrow { display: flex; margin: -4px 0 14px; }
   .mood { max-width: min(100%, 520px); font-size: 14px; }
-  .mood summary { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: rgb(255 255 255 / .14); cursor: pointer; list-style: none; }
-  .mood summary::-webkit-details-marker { display: none; }
-  .mood summary:hover { background: rgb(255 255 255 / .22); }
-  .mood summary:focus-visible { outline: 2px solid var(--mango); outline-offset: 2px; }
-  .mood summary b { font-weight: 600; }
-  .mood .mchev { font-size: 11px; opacity: .7; transition: transform .15s; }
-  .mood[open] .mchev { transform: rotate(180deg); }
+  .msum { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 0; border-radius: 999px; background: rgb(255 255 255 / .14); color: inherit; font: inherit; cursor: pointer; }
+  .msum:hover { background: rgb(255 255 255 / .22); }
+  .msum:focus-visible { outline: 2px solid var(--mango); outline-offset: 2px; }
+  .msum b { font-weight: 600; }
+  .msum .mchev { font-size: 11px; opacity: .7; transition: transform .15s; }
+  .msum[aria-expanded="true"] .mchev { transform: rotate(180deg); }
   .mwhy { margin-top: 8px; padding: 10px 14px; border-radius: 12px; background: rgb(0 0 0 / .32); line-height: 1.45; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   .mwhy p { margin: 0; }
   .mwhy .mmeta { margin-top: 4px; font-size: 12px; opacity: .75; }
-  header.photo .mood summary { background: rgb(0 0 0 / .3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-  header.photo .mood summary:hover { background: rgb(0 0 0 / .42); }
+  .mwhy[hidden] { display: none; }
+  header.photo .msum { background: rgb(0 0 0 / .3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  header.photo .msum:hover { background: rgb(0 0 0 / .42); }
   .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
   .btn { display: inline-block; background: var(--mango); color: var(--mango-fg); font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px; }
   .links a:not(.btn) { color: var(--sea-fg); opacity: .9; }

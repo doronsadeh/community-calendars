@@ -90,18 +90,18 @@
      tapping it opens why */
   .moodrow { display: flex; margin: -4px 0 14px; }
   .mood { max-width: min(100%, 520px); font-size: 14px; }
-  .mood summary { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: rgb(255 255 255 / .14); cursor: pointer; list-style: none; }
-  .mood summary::-webkit-details-marker { display: none; }
-  .mood summary:hover { background: rgb(255 255 255 / .22); }
-  .mood summary:focus-visible { outline: 2px solid var(--mango); outline-offset: 2px; }
-  .mood summary b { font-weight: 600; }
-  .mood .mchev { font-size: 11px; opacity: .7; transition: transform .15s; }
-  .mood[open] .mchev { transform: rotate(180deg); }
+  .msum { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 0; border-radius: 999px; background: rgb(255 255 255 / .14); color: inherit; font: inherit; cursor: pointer; }
+  .msum:hover { background: rgb(255 255 255 / .22); }
+  .msum:focus-visible { outline: 2px solid var(--mango); outline-offset: 2px; }
+  .msum b { font-weight: 600; }
+  .msum .mchev { font-size: 11px; opacity: .7; transition: transform .15s; }
+  .msum[aria-expanded="true"] .mchev { transform: rotate(180deg); }
   .mwhy { margin-top: 8px; padding: 10px 14px; border-radius: 12px; background: rgb(0 0 0 / .32); line-height: 1.45; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   .mwhy p { margin: 0; }
   .mwhy .mmeta { margin-top: 4px; font-size: 12px; opacity: .75; }
-  header.photo .mood summary { background: rgb(0 0 0 / .3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-  header.photo .mood summary:hover { background: rgb(0 0 0 / .42); }
+  .mwhy[hidden] { display: none; }
+  header.photo .msum { background: rgb(0 0 0 / .3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  header.photo .msum:hover { background: rgb(0 0 0 / .42); }
   .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
   .btn { display: inline-block; background: var(--mango); color: var(--mango-fg); font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px; }
   .links a:not(.btn) { color: var(--sea-fg); opacity: .9; }
@@ -429,9 +429,9 @@
   <p class="eyebrow">Community events calendar</p>
   <div class="langswitch at-left" role="group" aria-label="Language"><a href="south-goa-events-international.he.html" lang="he" hreflang="he" data-lang="he" data-goatcounter-click="lang/south-goa-events-international.html" data-goatcounter-title="Switch to Hebrew">עברית</a><span aria-current="true" lang="en">English</span></div>
   <h1 dir="auto">South Goa Events (International)</h1>
-  <div class="moodrow" dir="ltr"><details class="mood">
-    <summary dir="ltr" data-goatcounter-click="mood/south-goa-events-international.html" data-goatcounter-title="Group mood"><span aria-hidden="true">😄</span> Group mood: <b>Cheerful</b> <span class="mchev" aria-hidden="true">▾</span></summary>
-    <div class="mwhy" dir="ltr"><p dir="auto">The groups are full of season event listings, music, yoga and festive plans, with a few questions and people helping each other.</p><p class="mmeta">From 91 messages by 60 people in the last 24 hours</p></div></details></div>
+  <div class="moodrow" dir="ltr"><div class="mood">
+    <button type="button" class="msum" dir="ltr" aria-expanded="false" aria-controls="moodwhy" onclick="const w = document.getElementById('moodwhy'); w.hidden = !w.hidden; this.setAttribute('aria-expanded', String(!w.hidden))" data-goatcounter-click="mood/south-goa-events-international.html" data-goatcounter-title="Group mood"><span aria-hidden="true">😄</span> Group mood: <b>Cheerful</b> <span class="mchev" aria-hidden="true">▾</span></button>
+    <div class="mwhy" id="moodwhy" dir="ltr" hidden><p dir="auto">The groups are full of season event listings, music, yoga and festive plans, with a few questions and people helping each other.</p><p class="mmeta">From 91 messages by 60 people in the last 24 hours</p></div></div></div>
   <div class="links"><a class="btn" data-add href="https://calendar.google.com/calendar/u/0?cid=MWYwZGFlZDNjM2ZiMjBjMGI0ODNiN2E0NDAzMmE4ZjI3MDZjZGI0MTg1M2I2YTE0NjViMWRmZTdiYWFlZDgzMkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer" data-goatcounter-click="add/south-goa-events-international.html" data-goatcounter-title="Add to Google Calendar">Add to Google Calendar</a>
     <a href="https://calendar.google.com/calendar/ical/1f0daed3c3fb20c0b483b7a44032a8f2706cdb41853b6a1465b1dfe7baaed832%40group.calendar.google.com/public/basic.ics" data-goatcounter-click="ical/south-goa-events-international.html" data-goatcounter-title="iCal link">Link for other calendar apps (iCal)</a><button class="install" type="button" hidden>Install as an app</button>
     <button class="switch" type="button" aria-expanded="false" aria-controls="calendars">All groups ▾</button></div>
