@@ -80,6 +80,10 @@
     [dir=ltr] .visits { left: auto; right: max(16px, env(safe-area-inset-right, 0px)); margin: 0; }
   }
   h1 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 0 0 14px; text-wrap: balance; }
+  /* The groups' mood over the last 24 hours, a small pill under the calendar's name */
+  .mood { display: inline-flex; align-items: center; gap: 6px; margin: -4px 0 14px; padding: 4px 12px; border-radius: 999px; background: rgb(255 255 255 / .14); font-size: 14px; cursor: default; }
+  .mood b { font-weight: 600; }
+  header.photo .mood { background: rgb(0 0 0 / .3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
   .btn { display: inline-block; background: var(--mango); color: var(--mango-fg); font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px; }
   .links a:not(.btn) { color: var(--sea-fg); opacity: .9; }
