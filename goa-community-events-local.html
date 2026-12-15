@@ -138,6 +138,10 @@
   .add-mobile p { margin: 0 0 18px; line-height: 1.5; }
   .add-mobile button { font: inherit; font-weight: 600; background: var(--mango); color: var(--mango-fg); border: 0; border-radius: 999px; padding: 8px 20px; cursor: pointer; }
   .add-mobile button:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+  /* A ticker headline's note: its date, the headline, what to know, and a way to the tab it belongs to */
+  .topicdlg .tdate { margin: 0 0 4px; font-size: 13px; opacity: .7; }
+  .topicdlg .tbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .topicdlg .tclose { background: transparent; color: inherit; border: 1.5px solid currentColor; }
   .install-hint { margin: 10px 0 0; font-size: 14px; background: rgb(255 255 255 / .12); border-radius: 10px; padding: 8px 12px; max-width: 640px; }
   .btn:focus-visible, .links a:focus-visible, .tabs button:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; padding-block: 22px 40px; align-items: start; }
@@ -393,7 +397,7 @@
 </style>
 <script>window.goatcounter = { path: (p) => p.replace(/\.(en|he)\.html$/, '.html') }</script>
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<meta name="qa-version" content="a43ef8b3ae3a">
+<meta name="qa-version" content="3f1a2c8c0538">
 <meta name="events-version" content="4a6f818fa404">
 <script>try { const s = sessionStorage.getItem('swipe-in'); if (s) { document.documentElement.dataset.swipeIn = s; addEventListener('DOMContentLoaded', () => setTimeout(() => { sessionStorage.removeItem('swipe-in'); delete document.documentElement.dataset.swipeIn }, 400)) } } catch {}</script>
 <link rel="alternate" hreflang="en" href="goa-community-events-local.en.html">
@@ -420,7 +424,7 @@
   <div class="hfoot">
   <button class="shareapp at-right" type="button" data-shareapp data-goatcounter-click="shareapp/goa-community-events-local.html" data-goatcounter-title="Share the site"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>שיתוף</span></button>
   <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div><div class="stat-installs" hidden><b></b><span></span></div></div></div>
-</div><div class="ticker" role="region" aria-label="הנושאים שהכי מדברים עליהם בקבוצות"><div class="tview"><ul class="ttrack"><li><span title="5 הודעות של 4 אנשים"><span class="thl" dir="auto">תקלת וואטסאפ בהודו: תמונות וקבצים לא נשלחים</span> <span class="tmeta">💬 5</span></span></li><li><button type="button" class="tlink" data-faqs="100,103,106,116,110,3,109" title="לשאלות על הנושא · 25 הודעות של 13 אנשים"><span class="thl" dir="auto">מומו ואוכל טוב: המלצות בפאלולים ובפנג&#39;ים</span> <span class="tmeta">💬 25</span></button></li><li><span title="11 הודעות של 10 אנשים"><span class="thl" dir="auto">סאבלטים: בתים ודירות פנויים בפאלולים, פאטנם וקולומב לחגים</span> <span class="tmeta">💬 11</span></span></li><li><button type="button" class="tlink" data-faqs="111,104,66" title="לשאלות על הנושא · 7 הודעות של 5 אנשים"><span class="thl" dir="auto">נהיגה בצד שמאל ושכירת קטנוע או רכב לשהייה ארוכה</span> <span class="tmeta">💬 7</span></button></li><li><button type="button" class="tlink" data-faqs="119,120,107,90" title="לשאלות על הנושא · 6 הודעות של 5 אנשים"><span class="thl" dir="auto">הדרך להגיע מישראל לגואה: דלהי, לילה בשדה וטיסת המשך</span> <span class="tmeta">💬 6</span></button></li></ul></div></div></header>
+</div><div class="ticker" role="region" aria-label="הנושאים שהכי מדברים עליהם בקבוצות"><div class="tview"><ul class="ttrack"><li><button type="button" class="tlink" data-date="13 בדצמ׳" data-sum="נפתח גיוס תרומות למשפחת נהג ריקשה מקומי שנהרג בתאונה. נאספו כ-214 אלף מתוך 500 אלף רופי; אפשר גם לתרום במזומן בפטנם עד יום חמישי." title="לפרטים · 9 הודעות של 4 אנשים"><span class="thl" dir="auto">תרומות לתמיכה במשפחת נהג הריקשה שנהרג בתאונה</span> <span class="tmeta">13 בדצמ׳ · 💬 9</span></button></li><li><button type="button" class="tlink" data-faqs="4,6,78" data-date="13 בדצמ׳" data-sum="ערב סרט ב&quot;בית בינ&quot;ה&quot; ביום רביעי ב-20:00, הרצאה על פחדי ילדים הערב ב-20:30, הופעה של Pahadi Roots הערב, וחגיגה אוריינטלית ב-The Mount ביום חמישי." data-tab="calendar" title="לשאלות על הנושא · 10 הודעות של 6 אנשים"><span class="thl" dir="auto">אירועים השבוע: סרט בבית בינ&quot;ה, מוזיקה בהאונט ובפאהאדי רוטס</span> <span class="tmeta">13 בדצמ׳ · 💬 10</span></button></li><li><button type="button" class="tlink" data-date="14 בדצמ׳" data-sum="ביום שני בבוקר דווחה תקלה עולמית בווטסאפ, ותמונות, הקלטות וקבצים לא נשלחו. חברים בקהילה אישרו שהם חוו את זה." title="לפרטים · 6 הודעות של 5 אנשים"><span class="thl" dir="auto">תקלה בווטסאפ בהודו ובעולם: קשה לשלוח תמונות וקבצים</span> <span class="tmeta">14 בדצמ׳ · 💬 6</span></button></li><li><button type="button" class="tlink" data-faqs="100,103,116,106" data-date="13 בדצמ׳" data-sum="חברי הקהילה המליצו על מקומות למומו בפאלולים, כולל עגלת מומו נפאלית ליד קאו קורנר ומסעדה חדשה של שף צרפתי. יש מקומות שבהם ההכנה טרייה ולכן לוקחת זמן." data-tab="food" title="לשאלות על הנושא · 14 הודעות של 8 אנשים"><span class="thl" dir="auto">מומו מומלץ בפאלולים: דיון על המקומות הטובים</span> <span class="tmeta">13 בדצמ׳ · 💬 14</span></button></li><li><button type="button" class="tlink" data-faqs="109,124,3" data-date="14 בדצמ׳" data-sum="הומלצו מקומות לסלטים ואוכל טרי ללא שמני מכונות, כמו זסט, קנטין אינדיאן, בהקטי קוטיר וניריס, וכן מקומות לארוחת בוקר ליד חוף ויקטור." data-tab="food" title="לשאלות על הנושא · 12 הודעות של 6 אנשים"><span class="thl" dir="auto">מסעדות טובות: המלצות לאוכל נקי, סלטים וארוחת בוקר</span> <span class="tmeta">14 בדצמ׳ · 💬 12</span></button></li></ul></div></div></header>
 <div class="wrap">
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">יומן</button><button role="tab" aria-selected="false" data-tab="questions">שאלות <span class="tn">(117)</span></button><button role="tab" aria-selected="false" data-tab="food">אוכל <span class="tn">(42)</span></button><button role="tab" aria-selected="false" data-tab="housing">מגורים <span class="tn">(31)</span></button><button role="tab" aria-selected="false" data-tab="market">יד שנייה <span class="tn">(36)</span></button><button role="tab" aria-selected="false" data-tab="jokes">בדיחות <span class="tn">(67)</span></button></div>
   <main data-tab="calendar">
@@ -1306,6 +1310,7 @@
     </section>
 </div>
 <dialog class="add-mobile" aria-labelledby="add-mobile-title"><h2 id="add-mobile-title">ההוספה אפשרית רק ממחשב</h2><p>גוגל מאפשרת להוסיף את היומן רק מדפדפן במחשב. פתחו את העמוד הזה במחשב והוסיפו אותו שם; אחרי זה הוא יופיע גם ביומן בטלפון, באותו חשבון גוגל.</p><form method="dialog"><button>הבנתי</button></form></dialog>
+<dialog class="add-mobile topicdlg" aria-labelledby="topicdlg-title"><p class="tdate"></p><h2 id="topicdlg-title" dir="auto"></h2><p class="tsum" dir="auto"></p><form method="dialog" class="tbtns"><button type="button" class="tgo" hidden></button><button class="tclose">סגירה</button></form></dialog>
 <footer dir="ltr"><div class="wrap">© 2026 <a href="https://doronsadeh.me/" target="_blank" rel="noopener">Doron Sadeh Consulting</a></div></footer>
 <script>// The housing map, shared by the viewer (served as /housing-map.js) and the public website (inlined by site.mjs).
 // Google Maps when a key is given (GOOGLE_MAPS_KEY), otherwise Leaflet with OpenStreetMap. Both offer the same calls:
@@ -1684,9 +1689,26 @@ window.HousingMap = (() => {
     tk.addEventListener('touchstart', () => tk.classList.add('paused'), { passive: true })
     for (const ev of ['touchend', 'touchcancel']) tk.addEventListener(ev, () => setTimeout(() => tk.classList.remove('paused'), 600))
     const bar = document.querySelector('.topicbar')
+    const dlg = document.querySelector('.topicdlg'), go = dlg?.querySelector('.tgo')
+    const TABS = {"calendar":"יומן","housing":"מגורים","market":"יד שנייה","food":"אוכל"}, MORE = "עוד בטאב"
+    go?.addEventListener('click', () => {
+      dlg.close()
+      document.querySelector('.tabs [data-tab="' + go.dataset.tab + '"]')?.click()
+      scrollTo({ top: document.querySelector('.tabs').getBoundingClientRect().top + scrollY, behavior: 'smooth' })
+    })
+    dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
     track.addEventListener('click', (e) => {
       const b = e.target.closest('.tlink')
-      if (!b || !bar) return
+      if (!b) return
+      if (!b.dataset.faqs || !bar) {
+        dlg.querySelector('.tdate').textContent = b.dataset.date
+        dlg.querySelector('h2').textContent = b.querySelector('.thl').textContent
+        dlg.querySelector('.tsum').textContent = b.dataset.sum
+        go.hidden = !b.dataset.tab
+        if (b.dataset.tab) { go.dataset.tab = b.dataset.tab; go.textContent = MORE + ' ' + TABS[b.dataset.tab] }
+        dlg.showModal()
+        return
+      }
       only = new Set(b.dataset.faqs.split(',').map((id) => 'q-' + id))
       bar.querySelector('b').textContent = b.querySelector('.thl').textContent
       bar.hidden = false

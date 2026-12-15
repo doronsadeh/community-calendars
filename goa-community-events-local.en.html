@@ -138,6 +138,10 @@
   .add-mobile p { margin: 0 0 18px; line-height: 1.5; }
   .add-mobile button { font: inherit; font-weight: 600; background: var(--mango); color: var(--mango-fg); border: 0; border-radius: 999px; padding: 8px 20px; cursor: pointer; }
   .add-mobile button:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+  /* A ticker headline's note: its date, the headline, what to know, and a way to the tab it belongs to */
+  .topicdlg .tdate { margin: 0 0 4px; font-size: 13px; opacity: .7; }
+  .topicdlg .tbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .topicdlg .tclose { background: transparent; color: inherit; border: 1.5px solid currentColor; }
   .install-hint { margin: 10px 0 0; font-size: 14px; background: rgb(255 255 255 / .12); border-radius: 10px; padding: 8px 12px; max-width: 640px; }
   .btn:focus-visible, .links a:focus-visible, .tabs button:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; padding-block: 22px 40px; align-items: start; }
@@ -393,7 +397,7 @@
 </style>
 <script>window.goatcounter = { path: (p) => p.replace(/\.(en|he)\.html$/, '.html') }</script>
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<meta name="qa-version" content="6ad285b3e5ff">
+<meta name="qa-version" content="7c12bff7dfae">
 <meta name="events-version" content="4a6f818fa404">
 <script>try { const s = sessionStorage.getItem('swipe-in'); if (s) { document.documentElement.dataset.swipeIn = s; addEventListener('DOMContentLoaded', () => setTimeout(() => { sessionStorage.removeItem('swipe-in'); delete document.documentElement.dataset.swipeIn }, 400)) } } catch {}</script>
 <link rel="alternate" hreflang="he" href="goa-community-events-local.html">
@@ -420,7 +424,7 @@
   <div class="hfoot">
   <button class="shareapp at-right" type="button" data-shareapp data-goatcounter-click="shareapp/goa-community-events-local.html" data-goatcounter-title="Share the site"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
   <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div><div class="stat-installs" hidden><b></b><span></span></div></div></div>
-</div><div class="ticker" role="region" aria-label="What the groups are talking about most"><div class="tview"><ul class="ttrack"><li><span title="5 messages from 4 people"><span class="thl" dir="auto">WhatsApp outage in India: photos and files not sending</span> <span class="tmeta">💬 5</span></span></li><li><button type="button" class="tlink" data-faqs="100,103,106,116,110,3,109" title="Questions about this · 25 messages from 13 people"><span class="thl" dir="auto">Momo and food tips in Palolem and Panjim</span> <span class="tmeta">💬 25</span></button></li><li><span title="11 messages from 10 people"><span class="thl" dir="auto">Sublets available in Palolem, Patnem and Colomb for the holidays</span> <span class="tmeta">💬 11</span></span></li><li><button type="button" class="tlink" data-faqs="111,104,66" title="Questions about this · 7 messages from 5 people"><span class="thl" dir="auto">Left-side driving and scooter or car rental for long stays</span> <span class="tmeta">💬 7</span></button></li><li><button type="button" class="tlink" data-faqs="119,120,107,90" title="Questions about this · 6 messages from 5 people"><span class="thl" dir="auto">Getting from Israel to Goa: Delhi, airport night, connecting flight</span> <span class="tmeta">💬 6</span></button></li></ul></div></div></header>
+</div><div class="ticker" role="region" aria-label="What the groups are talking about most"><div class="tview"><ul class="ttrack"><li><button type="button" class="tlink" data-date="13 Dec" data-sum="A fundraiser supports the family of a local rickshaw driver killed in a crash. About 214k of 500k rupees was raised; cash can also be given in Patnem until Thursday." title="Details · 9 messages from 4 people"><span class="thl" dir="auto">Fundraiser for family of local rickshaw driver killed in crash</span> <span class="tmeta">13 Dec · 💬 9</span></button></li><li><button type="button" class="tlink" data-faqs="4,6,78" data-date="13 Dec" data-sum="Movie night at Bina House Wednesday 20:00, a free talk on children&#39;s fears tonight 20:30, Pahadi Roots live tonight, and an oriental music night at The Mount on Thursday." data-tab="calendar" title="Questions about this · 10 messages from 6 people"><span class="thl" dir="auto">This week&#39;s events: Bina House film, music at The Mount and Pahadi Roots</span> <span class="tmeta">13 Dec · 💬 10</span></button></li><li><button type="button" class="tlink" data-date="14 Dec" data-sum="On Monday morning a global WhatsApp issue was reported; photos, voice notes and files would not send. Several members confirmed they saw it." title="Details · 6 messages from 5 people"><span class="thl" dir="auto">WhatsApp outage: photos and files failing to send</span> <span class="tmeta">14 Dec · 💬 6</span></button></li><li><button type="button" class="tlink" data-faqs="100,103,116,106" data-date="13 Dec" data-sum="Members recommended momo spots in Palolem, including a Nepali momo cart near Cow Corner and a new restaurant run by a French chef. Fresh preparation means some places take a while." data-tab="food" title="Questions about this · 14 messages from 8 people"><span class="thl" dir="auto">Best momos in Palolem: community recommendations</span> <span class="tmeta">13 Dec · 💬 14</span></button></li><li><button type="button" class="tlink" data-faqs="109,124,3" data-date="14 Dec" data-sum="Members suggested places for salads and fresh food without machine oils, such as Zest, Canteen Indian, Bhakti Kutir and Niris, plus breakfast near Victor beach." data-tab="food" title="Questions about this · 12 messages from 6 people"><span class="thl" dir="auto">Healthy eating and breakfast recommendations in South Goa</span> <span class="tmeta">14 Dec · 💬 12</span></button></li></ul></div></div></header>
 <div class="wrap">
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">Calendar</button><button role="tab" aria-selected="false" data-tab="questions">Questions <span class="tn">(117)</span></button><button role="tab" aria-selected="false" data-tab="food">Food <span class="tn">(42)</span></button><button role="tab" aria-selected="false" data-tab="housing">Housing <span class="tn">(31)</span></button><button role="tab" aria-selected="false" data-tab="market">Market <span class="tn">(36)</span></button><button role="tab" aria-selected="false" data-tab="jokes">Jokes <span class="tn">(67)</span></button></div>
   <main data-tab="calendar">
@@ -1306,6 +1310,7 @@
     </section>
 </div>
 <dialog class="add-mobile" aria-labelledby="add-mobile-title"><h2 id="add-mobile-title">Adding works only from a computer</h2><p>Google only lets you add this calendar from a desktop browser. Open this page on a computer and add it there; after that it shows in the calendar on your phone as well, in the same Google account.</p><form method="dialog"><button>Got it</button></form></dialog>
+<dialog class="add-mobile topicdlg" aria-labelledby="topicdlg-title"><p class="tdate"></p><h2 id="topicdlg-title" dir="auto"></h2><p class="tsum" dir="auto"></p><form method="dialog" class="tbtns"><button type="button" class="tgo" hidden></button><button class="tclose">Close</button></form></dialog>
 <footer dir="ltr"><div class="wrap">© 2026 <a href="https://doronsadeh.me/" target="_blank" rel="noopener">Doron Sadeh Consulting</a></div></footer>
 <script>// The housing map, shared by the viewer (served as /housing-map.js) and the public website (inlined by site.mjs).
 // Google Maps when a key is given (GOOGLE_MAPS_KEY), otherwise Leaflet with OpenStreetMap. Both offer the same calls:
@@ -1684,9 +1689,26 @@ window.HousingMap = (() => {
     tk.addEventListener('touchstart', () => tk.classList.add('paused'), { passive: true })
     for (const ev of ['touchend', 'touchcancel']) tk.addEventListener(ev, () => setTimeout(() => tk.classList.remove('paused'), 600))
     const bar = document.querySelector('.topicbar')
+    const dlg = document.querySelector('.topicdlg'), go = dlg?.querySelector('.tgo')
+    const TABS = {"calendar":"Calendar","housing":"Housing","market":"Market","food":"Food"}, MORE = "More in"
+    go?.addEventListener('click', () => {
+      dlg.close()
+      document.querySelector('.tabs [data-tab="' + go.dataset.tab + '"]')?.click()
+      scrollTo({ top: document.querySelector('.tabs').getBoundingClientRect().top + scrollY, behavior: 'smooth' })
+    })
+    dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
     track.addEventListener('click', (e) => {
       const b = e.target.closest('.tlink')
-      if (!b || !bar) return
+      if (!b) return
+      if (!b.dataset.faqs || !bar) {
+        dlg.querySelector('.tdate').textContent = b.dataset.date
+        dlg.querySelector('h2').textContent = b.querySelector('.thl').textContent
+        dlg.querySelector('.tsum').textContent = b.dataset.sum
+        go.hidden = !b.dataset.tab
+        if (b.dataset.tab) { go.dataset.tab = b.dataset.tab; go.textContent = MORE + ' ' + TABS[b.dataset.tab] }
+        dlg.showModal()
+        return
+      }
       only = new Set(b.dataset.faqs.split(',').map((id) => 'q-' + id))
       bar.querySelector('b').textContent = b.querySelector('.thl').textContent
       bar.hidden = false
