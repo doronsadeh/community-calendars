@@ -107,7 +107,13 @@
   /* The hot-topics ticker at the bottom of the header (see news.mjs): the headlines run across in the page's reading
      direction, pausing under the finger or the mouse; standing still, and scrollable, for people who turn motion off */
   .ticker { position: relative; z-index: 1; display: flex; align-items: center; margin: 22px 0 -8px; background: rgb(0 0 0 / .28); border-block: 1px solid rgb(255 255 255 / .14); font-size: 14px; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-  .tlabel { flex: none; padding: 8px 12px; font-weight: 700; background: var(--mango); color: var(--mango-fg); white-space: nowrap; }
+  .tlink { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+  .tlink .thl { text-decoration: underline; text-decoration-color: rgb(255 255 255 / .45); text-underline-offset: 3px; }
+  .tlink:hover .thl { text-decoration-color: var(--mango); }
+  .tlink:focus-visible { outline: 2px solid var(--mango); outline-offset: 2px; border-radius: 4px; }
+  /* The questions a ticker headline opened: which topic, and a way back to all of them */
+  .topicbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--mango) 18%, transparent); font-size: 14px; }
+  .topicbar[hidden] { display: none; }
   .tview { flex: 1; overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
   .ttrack { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: ticker var(--tdur, 40s) linear infinite; }
   .ttrack li { padding: 8px 18px; white-space: nowrap; }
@@ -387,7 +393,7 @@
 </style>
 <script>window.goatcounter = { path: (p) => p.replace(/\.(en|he)\.html$/, '.html') }</script>
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<meta name="qa-version" content="77d31cb30e7b">
+<meta name="qa-version" content="1f5d5d9499cf">
 <meta name="events-version" content="992ff0941781">
 <script>try { const s = sessionStorage.getItem('swipe-in'); if (s) { document.documentElement.dataset.swipeIn = s; addEventListener('DOMContentLoaded', () => setTimeout(() => { sessionStorage.removeItem('swipe-in'); delete document.documentElement.dataset.swipeIn }, 400)) } } catch {}</script>
 <link rel="alternate" hreflang="he" href="south-goa-events-international.he.html">
@@ -414,7 +420,7 @@
   <div class="hfoot">
   <button class="shareapp at-right" type="button" data-shareapp data-goatcounter-click="shareapp/south-goa-events-international.html" data-goatcounter-title="Share the site"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
   <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div><div class="stat-installs" hidden><b></b><span></span></div></div></div>
-</div><div class="ticker" role="region" aria-label="What the groups are talking about most"><span class="tlabel">🔥 Community now</span><div class="tview"><ul class="ttrack"><li title="5 messages from 4 people"><span dir="auto">Christmas &amp; New Year events in South Goa: Solstice, Kala Bahia, Dec 31 Patnem</span> <span class="tmeta">💬 5</span></li></ul></div></div></header>
+</div></header>
 <div class="wrap">
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">Calendar</button><button role="tab" aria-selected="false" data-tab="questions">Questions <span class="tn">(4)</span></button><button role="tab" aria-selected="false" data-tab="food">Food <span class="tn">(28)</span></button><button role="tab" aria-selected="false" data-tab="housing">Housing <span class="tn">(5)</span></button><button role="tab" aria-selected="false" data-tab="market">Market <span class="tn">(16)</span></button></div>
   <main data-tab="calendar">
@@ -425,6 +431,7 @@
     </div>
     <aside aria-label="Most common questions">
       <div class="chips"><button class="chip" aria-pressed="true" data-cat="">All</button><button class="chip" aria-pressed="false" data-cat="Transport">Transport</button><button class="chip" aria-pressed="false" data-cat="Activities">Activities</button><button class="chip" aria-pressed="false" data-cat="Services">Services</button><button class="chip" aria-pressed="false" data-cat="Community">Community</button></div>
+      <div class="topicbar" hidden><span>Questions about: <b dir="auto"></b></span><button type="button" class="chip" data-cleartopic>✕ All questions</button></div>
       <div class="scroll">
       <section><h2>Most common questions</h2><div class="list">
     <p class="empty">No question has been asked much more often than others yet.</p>
@@ -773,6 +780,8 @@ window.HousingMap = (() => {
     q: words(d.querySelector('summary').textContent + ' ' + altText(d.querySelector('summary span'))), a: words(d.querySelector('.answer').textContent + ' ' + altText(d.querySelector('.answer'))),
   }))
   let cat = ''
+  // The questions a ticker headline opened (their element ids), or null for all
+  let only = null
 
   function highlight(el, hits) {
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
@@ -806,7 +815,7 @@ window.HousingMap = (() => {
         score += s
         for (const h of [...inQ.hits, ...inA.hits]) hits.add(h)
       }
-      const ok = (!cat || c.d.dataset.cat === cat) && (!ts.length || matched > 0)
+      const ok = (!cat || c.d.dataset.cat === cat) && (!ts.length || matched > 0) && (!only || only.has(c.d.id))
       c.d.hidden = !ok
       if (!ok) continue
       shown++
@@ -817,7 +826,7 @@ window.HousingMap = (() => {
     ranked.sort((x, y) => y.key[0] - x.key[0] || y.key[1] - x.key[1] || y.key[2] - x.key[2])
     for (const { c } of ranked) c.list.append(c.d)
     // While searching, a section without results is hidden
-    for (const sec of document.querySelectorAll('.scroll section')) sec.hidden = !!ts.length && !sec.querySelector('details:not([hidden])')
+    for (const sec of document.querySelectorAll('.scroll section')) sec.hidden = (!!ts.length || !!only) && !sec.querySelector('details:not([hidden])')
     document.querySelector('.nomatch').hidden = shown > 0 || !cards.length
     count.textContent = ts.length ? RESULTS[Math.min(shown, 2)].replace('2', shown) : ''
     return shown
@@ -859,7 +868,8 @@ window.HousingMap = (() => {
     nav.hidden = !nav.hidden
     sw.setAttribute('aria-expanded', !nav.hidden)
   }
-  // The ticker: its headlines twice in a row, so the loop has no gap, at an even reading speed; a tap pauses it
+  // The ticker: its headlines twice in a row, so the loop has no gap, at an even reading speed. It pauses under the
+  // mouse or a finger; a headline with common questions about it opens them in the Questions tab
   ;(() => {
     const tk = document.querySelector('.ticker'), track = tk?.querySelector('.ttrack')
     if (!track) return
@@ -871,7 +881,22 @@ window.HousingMap = (() => {
     track.insertAdjacentHTML('beforeend', track.innerHTML)
     for (const li of [...track.children].slice(track.children.length / 2)) li.setAttribute('aria-hidden', 'true')
     track.style.setProperty('--tdur', Math.max(20, round / 45) + 's')
-    tk.addEventListener('click', () => tk.classList.toggle('paused'))
+    tk.addEventListener('touchstart', () => tk.classList.add('paused'), { passive: true })
+    for (const ev of ['touchend', 'touchcancel']) tk.addEventListener(ev, () => setTimeout(() => tk.classList.remove('paused'), 600))
+    const bar = document.querySelector('.topicbar')
+    track.addEventListener('click', (e) => {
+      const b = e.target.closest('.tlink')
+      if (!b || !bar) return
+      only = new Set(b.dataset.faqs.split(',').map((id) => 'q-' + id))
+      bar.querySelector('b').textContent = b.querySelector('.thl').textContent
+      bar.hidden = false
+      input.value = ''
+      document.querySelector('.tabs [data-tab="questions"]').click()
+      const open = [...document.querySelectorAll('aside details:not([hidden])')]
+      if (open.length === 1) open[0].open = true
+      scrollTo({ top: document.querySelector('.tabs').getBoundingClientRect().top + scrollY, behavior: 'smooth' })
+    })
+    bar?.querySelector('[data-cleartopic]').addEventListener('click', () => { only = null; bar.hidden = true; filter() })
   })()
   // On a phone, a swipe sideways on the header moves to the next or previous group's calendar (in the order of
   // "All groups"), on the same tab. Next is the way the page reads: a swipe left in English, right in Hebrew. The page

@@ -101,7 +101,13 @@
   /* The hot-topics ticker at the bottom of the header (see news.mjs): the headlines run across in the page's reading
      direction, pausing under the finger or the mouse; standing still, and scrollable, for people who turn motion off */
   .ticker { position: relative; z-index: 1; display: flex; align-items: center; margin: 22px 0 -8px; background: rgb(0 0 0 / .28); border-block: 1px solid rgb(255 255 255 / .14); font-size: 14px; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-  .tlabel { flex: none; padding: 8px 12px; font-weight: 700; background: var(--mango); color: var(--mango-fg); white-space: nowrap; }
+  .tlink { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+  .tlink .thl { text-decoration: underline; text-decoration-color: rgb(255 255 255 / .45); text-underline-offset: 3px; }
+  .tlink:hover .thl { text-decoration-color: var(--mango); }
+  .tlink:focus-visible { outline: 2px solid var(--mango); outline-offset: 2px; border-radius: 4px; }
+  /* The questions a ticker headline opened: which topic, and a way back to all of them */
+  .topicbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--mango) 18%, transparent); font-size: 14px; }
+  .topicbar[hidden] { display: none; }
   .tview { flex: 1; overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
   .ttrack { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: ticker var(--tdur, 40s) linear infinite; }
   .ttrack li { padding: 8px 18px; white-space: nowrap; }
