@@ -693,12 +693,30 @@ window.HousingMap = (() => {
     for (let i = 1; i <= 2 && w.length - i >= 3 && /[והבלמשכ]/.test(w[i - 1]); i++) out.push(w.slice(i))
     return out
   }
-  // How well one typed word matches one word of the text (0 = not at all): 3 the same word, 2 a word that starts with it
+  // A Hebrew word's singular and plural forms: its stem (the word without ה, ת, ים, ות or יות at the end, at least
+  // 3 letters) with each of those endings, so דירה finds דירות and דירת, ילדים finds ילד and ילדה, מונית finds מוניות.
+  // Final letters are already plain here (ים is ימ). Words of 3 letters keep their last letter: בית stays בית.
+  const ENDINGS = ['', 'ה', 'ת', 'ימ', 'ות', 'יות']
+  const formsOf = new Map()
+  function forms(t) {
+    if (formsOf.has(t)) return formsOf.get(t)
+    let out = new Set()
+    if (/^[א-ת]{3,}$/.test(t)) {
+      const m = t.match(/^(.{3,}?)(יות|ות|ימ|ה|ת)$/)
+      const stem = m && (m[2] !== 'ת' || t.length >= 5) ? m[1] : t
+      for (const e of ENDINGS) out.add(stem + e)
+      out.delete(t)
+    }
+    formsOf.set(t, out)
+    return out
+  }
+  // How well one typed word matches one word of the text (0 = not at all): 3 the same word, 2 a word that starts with
+  // it or is its singular or plural
   function wordScore(t, w) {
     let best = 0
     for (const b of bases(w)) {
       if (b === t) return 3
-      if (b.startsWith(t)) best = 2
+      if (b.startsWith(t) || forms(t).has(b)) best = 2
     }
     return best
   }
