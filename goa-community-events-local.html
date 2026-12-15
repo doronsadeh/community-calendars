@@ -103,6 +103,13 @@
   .swipepill.go { background: var(--mango); color: var(--mango-fg); transform: translateY(-50%) scale(1); }
   .swipepill[data-side="right"] { right: 12px; }
   .swipepill[data-side="left"] { left: 12px; }
+  header { touch-action: pan-y; }
+  /* A calendar arrived at by a swipe slides in from the side the finger moved away from */
+  html[data-swipe-in] body > header, html[data-swipe-in] body > .wrap, html[data-swipe-in] body > footer { animation: swipe-in .34s cubic-bezier(.2,.8,.2,1) both; }
+  html[data-swipe-in="left"] { --swipe-from: -100%; }
+  html[data-swipe-in="right"] { --swipe-from: 100%; }
+  @keyframes swipe-in { from { transform: translateX(var(--swipe-from)); opacity: .35; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { html[data-swipe-in] body > * { animation: none; } }
   .install { font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: var(--sea-fg); border: 1.5px solid currentColor; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
   .install:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   /* Shown on phones in place of opening Google Calendar, which can't add a calendar there */
@@ -369,6 +376,7 @@
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <meta name="qa-version" content="7e0f4545e64f">
 <meta name="events-version" content="6049fb65aa0e">
+<script>try { const s = sessionStorage.getItem('swipe-in'); if (s) { document.documentElement.dataset.swipeIn = s; addEventListener('DOMContentLoaded', () => setTimeout(() => { sessionStorage.removeItem('swipe-in'); delete document.documentElement.dataset.swipeIn }, 400)) } } catch {}</script>
 <link rel="alternate" hreflang="en" href="goa-community-events-local.en.html">
 <script>
   // The language the visitor chose with this page's switch: open the page in it. The choice is kept per calendar
@@ -1606,60 +1614,67 @@ window.HousingMap = (() => {
     nav.hidden = !nav.hidden
     sw.setAttribute('aria-expanded', !nav.hidden)
   }
-  // On a phone, a swipe sideways moves to the next or previous group's calendar (in the order of "All groups"),
-  // on the same tab. Next is the way the page reads: a swipe left in English, right in Hebrew. A pill at the edge
-  // names the calendar it goes to while the finger moves. Not from inside things that scroll sideways (the tabs,
-  // the chips, photos, maps) or from the screen's edges, where the phone has its own back gesture.
+  // On a phone, a swipe sideways on the header moves to the next or previous group's calendar (in the order of
+  // "All groups"), on the same tab. Next is the way the page reads: a swipe left in English, right in Hebrew. The page
+  // follows the finger, with a pill at the edge naming the calendar it goes to; let go past the mark (or with a quick
+  // flick) and the page slides off that way and the next one slides in from the other side, otherwise it springs
+  // back. Not from the search field or the screen's edges, where the phone has its own back gesture.
   ;(() => {
     const cals = [["Goa Community Events (Local)","goa-community-events-local.html"],["South Goa Events (International)","south-goa-events-international.html"]], here = cals.findIndex(([, h]) => h === "goa-community-events-local.html")
-    if (here < 0 || !matchMedia('(pointer: coarse)').matches) return
+    const head = document.querySelector('header')
+    if (here < 0 || !head || !matchMedia('(pointer: coarse)').matches) return
     const rtl = document.documentElement.dir === 'rtl'
     const target = (dx) => cals[(here + ((dx < 0) !== rtl ? 1 : -1) + cals.length) % cals.length]
+    const parts = () => document.querySelectorAll('body > header, body > .wrap, body > footer')
+    const move = (x, ease) => { for (const el of parts()) { el.style.transition = ease || 'none'; el.style.transform = x ? 'translateX(' + x + 'px)' : ''; el.style.opacity = x ? Math.max(.35, 1 - Math.abs(x) / innerWidth) : '' } }
     const pill = document.createElement('div')
     pill.className = 'swipepill'
     pill.setAttribute('aria-hidden', 'true')
     pill.dir = 'auto'
     document.body.append(pill)
-    const sideways = (el) => {
-      for (; el && el !== document.body; el = el.parentElement) {
-        if (el.matches('input, textarea, select, .leaflet-container, .tabs, .chips')) return true
-        const o = getComputedStyle(el).overflowX
-        if ((o === 'auto' || o === 'scroll') && el.scrollWidth > el.clientWidth) return true
-      }
-    }
-    let x0, y0, t0, dx = 0, mode
-    addEventListener('touchstart', (e) => {
+    const fetched = new Set()
+    const prefetch = (href) => { if (fetched.has(href)) return; fetched.add(href); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = encodeURI(href); document.head.append(l) }
+    const MARK = Math.min(110, innerWidth * .28)
+    let x0, y0, t0, dx = 0, mode = 'no', busy
+    head.addEventListener('touchstart', (e) => {
       const t = e.touches[0]
-      mode = e.touches.length === 1 && t.clientX > 24 && t.clientX < innerWidth - 24 && !sideways(e.target) ? '' : 'no'
+      mode = !busy && e.touches.length === 1 && t.clientX > 24 && t.clientX < innerWidth - 24 && !e.target.closest('input, textarea, select') ? '' : 'no'
       x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); dx = 0
     }, { passive: true })
-    addEventListener('touchmove', (e) => {
+    head.addEventListener('touchmove', (e) => {
       if (mode === 'no') return
       const t = e.touches[0]
       dx = t.clientX - x0
       const dy = t.clientY - y0
       if (!mode) {
-        if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return
-        mode = Math.abs(dx) > Math.abs(dy) * 1.5 ? 'x' : 'no'
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return
+        mode = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'no'
         if (mode !== 'x') return
+        prefetch(target(-1)[1]); prefetch(target(1)[1])
       }
-      const go = Math.abs(dx) > 80
+      if (e.cancelable) e.preventDefault()
+      move(dx)
       pill.textContent = (dx < 0 ? '← ' : '') + target(dx)[0] + (dx > 0 ? ' →' : '')
       pill.dataset.side = dx < 0 ? 'right' : 'left'
-      pill.style.opacity = Math.min(1, Math.abs(dx) / 80)
-      pill.classList.toggle('go', go)
+      pill.style.opacity = Math.min(1, Math.abs(dx) / MARK)
+      pill.classList.toggle('go', Math.abs(dx) > MARK)
       pill.classList.add('on')
-    }, { passive: true })
-    addEventListener('touchend', () => {
-      const go = mode === 'x' && (Math.abs(dx) > 80 || (Math.abs(dx) > 40 && Date.now() - t0 < 250))
-      if (mode === 'x') pill.classList.remove('on')
+    }, { passive: false })
+    const end = () => {
+      if (mode !== 'x') { mode = 'no'; return }
       mode = 'no'
-      if (!go) return
-      const tab = document.querySelector('main')?.dataset.tab
-      location.href = encodeURI(target(dx)[1]) + (tab && tab !== 'calendar' ? '#' + tab : '')
-    })
-    addEventListener('touchcancel', () => { mode = 'no'; pill.classList.remove('on') })
-    addEventListener('pageshow', () => pill.classList.remove('on'))
+      const go = Math.abs(dx) > MARK || (Math.abs(dx) > 40 && Date.now() - t0 < 250)
+      if (!go) { move(0, 'transform .25s cubic-bezier(.2,.8,.2,1), opacity .25s'); pill.classList.remove('on'); return }
+      busy = true
+      const to = target(dx), tab = document.querySelector('main')?.dataset.tab
+      move(Math.sign(dx) * innerWidth, 'transform .22s cubic-bezier(.4,0,1,1), opacity .22s')
+      try { sessionStorage.setItem('swipe-in', dx < 0 ? 'right' : 'left') } catch {}
+      setTimeout(() => { location.href = encodeURI(to[1]) + (tab && tab !== 'calendar' ? '#' + tab : '') }, 200)
+    }
+    head.addEventListener('touchend', end)
+    head.addEventListener('touchcancel', () => { dx = 0; end() })
+    // Back to this page from the next one (the browser keeps it as it was): put it back in place
+    addEventListener('pageshow', (e) => { if (e.persisted) { busy = false; move(0); pill.classList.remove('on') } })
   })()
   // A shared question link (page.html#q-12): opens that question with its answer, highlighted, and scrolls it to
   // just below the sticky tabs. The tab is switched first: that redraws the list, which closes every question.
@@ -1671,6 +1686,7 @@ window.HousingMap = (() => {
     if (tab) {
       try { history.scrollRestoration = 'manual' } catch {}
       tab.click()
+      if (document.documentElement.dataset.swipeIn) return // arrived by a swipe on the header: stay at the top
       const top = () => scrollTo(0, document.querySelector('.tabs').getBoundingClientRect().top + scrollY)
       top()
       requestAnimationFrame(top)

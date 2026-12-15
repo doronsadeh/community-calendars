@@ -97,6 +97,13 @@
   .swipepill.go { background: var(--mango); color: var(--mango-fg); transform: translateY(-50%) scale(1); }
   .swipepill[data-side="right"] { right: 12px; }
   .swipepill[data-side="left"] { left: 12px; }
+  header { touch-action: pan-y; }
+  /* A calendar arrived at by a swipe slides in from the side the finger moved away from */
+  html[data-swipe-in] body > header, html[data-swipe-in] body > .wrap, html[data-swipe-in] body > footer { animation: swipe-in .34s cubic-bezier(.2,.8,.2,1) both; }
+  html[data-swipe-in="left"] { --swipe-from: -100%; }
+  html[data-swipe-in="right"] { --swipe-from: 100%; }
+  @keyframes swipe-in { from { transform: translateX(var(--swipe-from)); opacity: .35; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { html[data-swipe-in] body > * { animation: none; } }
   .install { font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: var(--sea-fg); border: 1.5px solid currentColor; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
   .install:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   /* Shown on phones in place of opening Google Calendar, which can't add a calendar there */
