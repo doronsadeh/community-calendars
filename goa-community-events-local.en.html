@@ -97,6 +97,12 @@
   .calendars a { color: var(--sea-fg); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 999px; background: rgb(255 255 255 / .12); }
   .calendars a:hover { background: rgb(255 255 255 / .2); }
   .calendars a[aria-current] { background: var(--mango); color: var(--mango-fg); }
+  /* Swiping sideways between calendars (phones): the name of the calendar the swipe goes to, at the screen's edge */
+  .swipepill { position: fixed; top: 50%; z-index: 50; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 10px 16px; border-radius: 999px; background: var(--sea, #0e5c5a); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 4px 16px rgb(0 0 0 / .25); pointer-events: none; transform: translateY(-50%) scale(.92); transition: transform .15s, background .15s; visibility: hidden; }
+  .swipepill.on { visibility: visible; }
+  .swipepill.go { background: var(--mango); color: var(--mango-fg); transform: translateY(-50%) scale(1); }
+  .swipepill[data-side="right"] { right: 12px; }
+  .swipepill[data-side="left"] { left: 12px; }
   .install { font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: var(--sea-fg); border: 1.5px solid currentColor; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
   .install:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   /* Shown on phones in place of opening Google Calendar, which can't add a calendar there */
@@ -1600,6 +1606,61 @@ window.HousingMap = (() => {
     nav.hidden = !nav.hidden
     sw.setAttribute('aria-expanded', !nav.hidden)
   }
+  // On a phone, a swipe sideways moves to the next or previous group's calendar (in the order of "All groups"),
+  // on the same tab. Next is the way the page reads: a swipe left in English, right in Hebrew. A pill at the edge
+  // names the calendar it goes to while the finger moves. Not from inside things that scroll sideways (the tabs,
+  // the chips, photos, maps) or from the screen's edges, where the phone has its own back gesture.
+  ;(() => {
+    const cals = [["Goa Community Events (Local)","goa-community-events-local.html"],["South Goa Events (International)","south-goa-events-international.html"]], here = cals.findIndex(([, h]) => h === "goa-community-events-local.html")
+    if (here < 0 || !matchMedia('(pointer: coarse)').matches) return
+    const rtl = document.documentElement.dir === 'rtl'
+    const target = (dx) => cals[(here + ((dx < 0) !== rtl ? 1 : -1) + cals.length) % cals.length]
+    const pill = document.createElement('div')
+    pill.className = 'swipepill'
+    pill.setAttribute('aria-hidden', 'true')
+    pill.dir = 'auto'
+    document.body.append(pill)
+    const sideways = (el) => {
+      for (; el && el !== document.body; el = el.parentElement) {
+        if (el.matches('input, textarea, select, .leaflet-container, .tabs, .chips')) return true
+        const o = getComputedStyle(el).overflowX
+        if ((o === 'auto' || o === 'scroll') && el.scrollWidth > el.clientWidth) return true
+      }
+    }
+    let x0, y0, t0, dx = 0, mode
+    addEventListener('touchstart', (e) => {
+      const t = e.touches[0]
+      mode = e.touches.length === 1 && t.clientX > 24 && t.clientX < innerWidth - 24 && !sideways(e.target) ? '' : 'no'
+      x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); dx = 0
+    }, { passive: true })
+    addEventListener('touchmove', (e) => {
+      if (mode === 'no') return
+      const t = e.touches[0]
+      dx = t.clientX - x0
+      const dy = t.clientY - y0
+      if (!mode) {
+        if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return
+        mode = Math.abs(dx) > Math.abs(dy) * 1.5 ? 'x' : 'no'
+        if (mode !== 'x') return
+      }
+      const go = Math.abs(dx) > 80
+      pill.textContent = (dx < 0 ? '← ' : '') + target(dx)[0] + (dx > 0 ? ' →' : '')
+      pill.dataset.side = dx < 0 ? 'right' : 'left'
+      pill.style.opacity = Math.min(1, Math.abs(dx) / 80)
+      pill.classList.toggle('go', go)
+      pill.classList.add('on')
+    }, { passive: true })
+    addEventListener('touchend', () => {
+      const go = mode === 'x' && (Math.abs(dx) > 80 || (Math.abs(dx) > 40 && Date.now() - t0 < 250))
+      if (mode === 'x') pill.classList.remove('on')
+      mode = 'no'
+      if (!go) return
+      const tab = document.querySelector('main')?.dataset.tab
+      location.href = encodeURI(target(dx)[1]) + (tab && tab !== 'calendar' ? '#' + tab : '')
+    })
+    addEventListener('touchcancel', () => { mode = 'no'; pill.classList.remove('on') })
+    addEventListener('pageshow', () => pill.classList.remove('on'))
+  })()
   // A shared question link (page.html#q-12): opens that question with its answer, highlighted, and scrolls it to
   // just below the sticky tabs. The tab is switched first: that redraws the list, which closes every question.
   // Scrolled again once the page has loaded, as the header photo and the rest can move it until then.

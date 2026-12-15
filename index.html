@@ -91,6 +91,12 @@
   .calendars a { color: var(--sea-fg); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 999px; background: rgb(255 255 255 / .12); }
   .calendars a:hover { background: rgb(255 255 255 / .2); }
   .calendars a[aria-current] { background: var(--mango); color: var(--mango-fg); }
+  /* Swiping sideways between calendars (phones): the name of the calendar the swipe goes to, at the screen's edge */
+  .swipepill { position: fixed; top: 50%; z-index: 50; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 10px 16px; border-radius: 999px; background: var(--sea, #0e5c5a); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 4px 16px rgb(0 0 0 / .25); pointer-events: none; transform: translateY(-50%) scale(.92); transition: transform .15s, background .15s; visibility: hidden; }
+  .swipepill.on { visibility: visible; }
+  .swipepill.go { background: var(--mango); color: var(--mango-fg); transform: translateY(-50%) scale(1); }
+  .swipepill[data-side="right"] { right: 12px; }
+  .swipepill[data-side="left"] { left: 12px; }
   .install { font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: var(--sea-fg); border: 1.5px solid currentColor; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
   .install:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   /* Shown on phones in place of opening Google Calendar, which can't add a calendar there */
