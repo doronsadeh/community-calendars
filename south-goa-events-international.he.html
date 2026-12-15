@@ -397,7 +397,7 @@
 </style>
 <script>window.goatcounter = { path: (p) => p.replace(/\.(en|he)\.html$/, '.html') }</script>
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<meta name="qa-version" content="73073c82a88d">
+<meta name="qa-version" content="e6a46fb7153c">
 <meta name="events-version" content="992ff0941781">
 <script>try { const s = sessionStorage.getItem('swipe-in'); if (s) { document.documentElement.dataset.swipeIn = s; addEventListener('DOMContentLoaded', () => setTimeout(() => { sessionStorage.removeItem('swipe-in'); delete document.documentElement.dataset.swipeIn }, 400)) } } catch {}</script>
 <link rel="alternate" hreflang="en" href="south-goa-events-international.html">
@@ -424,7 +424,7 @@
   <div class="hfoot">
   <button class="shareapp at-right" type="button" data-shareapp data-goatcounter-click="shareapp/south-goa-events-international.html" data-goatcounter-title="Share the site"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>שיתוף</span></button>
   <div class="visits" hidden><div class="stat-visits"><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div><div class="stat-installs" hidden><b></b><span></span></div></div></div>
-</div></header>
+</div><div class="ticker" role="region" aria-label="הנושאים שהכי מדברים עליהם בקבוצות"><div class="tview"><ul class="ttrack"><li><button type="button" class="tlink" data-date="8 בדצמ׳" data-sum="בשבוע האחרון הוכרזו כמה אירועי מוזיקה ב-The Mount בפאטנם, בהם Sufidelic וערב מזרחי עם הראל שחל ביום חמישי. גם Roots Train חזרו לעונה." data-tab="calendar" title="לפרטים · 7 הודעות של 5 אנשים"><span class="thl" dir="auto">סאונד סיסטם גדול ב-The Mount ובעונת המסיבות בקנקונה</span> <span class="tmeta">8 בדצמ׳ · 💬 7</span></button></li></ul></div></div></header>
 <div class="wrap">
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar">יומן</button><button role="tab" aria-selected="false" data-tab="questions">שאלות <span class="tn">(4)</span></button><button role="tab" aria-selected="false" data-tab="food">אוכל <span class="tn">(28)</span></button><button role="tab" aria-selected="false" data-tab="housing">מגורים <span class="tn">(5)</span></button><button role="tab" aria-selected="false" data-tab="market">יד שנייה <span class="tn">(16)</span></button></div>
   <main data-tab="calendar">
@@ -510,7 +510,7 @@
   
 </div>
 <dialog class="add-mobile" aria-labelledby="add-mobile-title"><h2 id="add-mobile-title">ההוספה אפשרית רק ממחשב</h2><p>גוגל מאפשרת להוסיף את היומן רק מדפדפן במחשב. פתחו את העמוד הזה במחשב והוסיפו אותו שם; אחרי זה הוא יופיע גם ביומן בטלפון, באותו חשבון גוגל.</p><form method="dialog"><button>הבנתי</button></form></dialog>
-
+<dialog class="add-mobile topicdlg" aria-labelledby="topicdlg-title"><p class="tdate"></p><h2 id="topicdlg-title" dir="auto"></h2><p class="tsum" dir="auto"></p><form method="dialog" class="tbtns"><button type="button" class="tgo" hidden></button><button class="tclose">סגירה</button></form></dialog>
 <footer dir="ltr"><div class="wrap">© 2026 <a href="https://doronsadeh.me/" target="_blank" rel="noopener">Doron Sadeh Consulting</a></div></footer>
 <script>// The housing map, shared by the viewer (served as /housing-map.js) and the public website (inlined by site.mjs).
 // Google Maps when a key is given (GOOGLE_MAPS_KEY), otherwise Leaflet with OpenStreetMap. Both offer the same calls:
@@ -900,6 +900,13 @@ window.HousingMap = (() => {
     track.addEventListener('click', (e) => {
       const b = e.target.closest('.tlink')
       if (!b) return
+      if (b.dataset.q != null) {
+        // An event: the Calendar tab's list, searched for it
+        input.value = '"' + b.dataset.q + '"'
+        document.querySelector('.tabs [data-tab="calendar"]').click()
+        scrollTo({ top: document.querySelector('.tabs').getBoundingClientRect().top + scrollY, behavior: 'smooth' })
+        return
+      }
       if (!b.dataset.faqs || !bar) {
         dlg.querySelector('.tdate').textContent = b.dataset.date
         dlg.querySelector('h2').textContent = b.querySelector('.thl').textContent
