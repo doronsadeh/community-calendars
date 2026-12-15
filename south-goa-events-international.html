@@ -104,6 +104,19 @@
   .swipepill[data-side="right"] { right: 12px; }
   .swipepill[data-side="left"] { left: 12px; }
   header { touch-action: pan-y; }
+  /* The hot-topics ticker at the bottom of the header (see news.mjs): the headlines run across in the page's reading
+     direction, pausing under the finger or the mouse; standing still, and scrollable, for people who turn motion off */
+  .ticker { position: relative; z-index: 1; display: flex; align-items: center; margin: 22px 0 -8px; background: rgb(0 0 0 / .28); border-block: 1px solid rgb(255 255 255 / .14); font-size: 14px; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .tlabel { flex: none; padding: 8px 12px; font-weight: 700; background: var(--mango); color: var(--mango-fg); white-space: nowrap; }
+  .tview { flex: 1; overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+  .ttrack { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: ticker var(--tdur, 40s) linear infinite; }
+  .ttrack li { padding: 8px 18px; white-space: nowrap; }
+  .ttrack li::before { content: "•"; margin-inline-end: 18px; opacity: .6; }
+  .tmeta { opacity: .75; font-size: 12px; }
+  .ticker:hover .ttrack, .ticker.paused .ttrack { animation-play-state: paused; }
+  @keyframes ticker { to { transform: translateX(var(--tshift, -50%)); } }
+  [dir="rtl"] .ttrack { --tshift: 50%; }
+  @media (prefers-reduced-motion: reduce) { .ttrack { animation: none; } .tview { overflow-x: auto; } }
   /* A calendar arrived at by a swipe slides in from the side the finger moved away from */
   html[data-swipe-in] body > header, html[data-swipe-in] body > .wrap, html[data-swipe-in] body > footer { animation: swipe-in .34s cubic-bezier(.2,.8,.2,1) both; }
   html[data-swipe-in="left"] { --swipe-from: -100%; }
@@ -374,7 +387,7 @@
 </style>
 <script>window.goatcounter = { path: (p) => p.replace(/\.(en|he)\.html$/, '.html') }</script>
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<meta name="qa-version" content="1ab7c5ddd9d7">
+<meta name="qa-version" content="3360ed5ee10b">
 <meta name="events-version" content="6549c51ac6d0">
 <script>try { const s = sessionStorage.getItem('swipe-in'); if (s) { document.documentElement.dataset.swipeIn = s; addEventListener('DOMContentLoaded', () => setTimeout(() => { sessionStorage.removeItem('swipe-in'); delete document.documentElement.dataset.swipeIn }, 400)) } } catch {}</script>
 <link rel="alternate" hreflang="he" href="south-goa-events-international.he.html">
@@ -846,6 +859,20 @@ window.HousingMap = (() => {
     nav.hidden = !nav.hidden
     sw.setAttribute('aria-expanded', !nav.hidden)
   }
+  // The ticker: its headlines twice in a row, so the loop has no gap, at an even reading speed; a tap pauses it
+  ;(() => {
+    const tk = document.querySelector('.ticker'), track = tk?.querySelector('.ttrack')
+    if (!track) return
+    const view = tk.querySelector('.tview')
+    // Short lists are repeated until one round is wider than the screen, then the whole round doubled
+    const one = track.innerHTML
+    while (track.scrollWidth < view.clientWidth * 1.2 && track.children.length < 40) track.insertAdjacentHTML('beforeend', one)
+    const round = track.scrollWidth
+    track.insertAdjacentHTML('beforeend', track.innerHTML)
+    for (const li of [...track.children].slice(track.children.length / 2)) li.setAttribute('aria-hidden', 'true')
+    track.style.setProperty('--tdur', Math.max(20, round / 45) + 's')
+    tk.addEventListener('click', () => tk.classList.toggle('paused'))
+  })()
   // On a phone, a swipe sideways on the header moves to the next or previous group's calendar (in the order of
   // "All groups"), on the same tab. Next is the way the page reads: a swipe left in English, right in Hebrew. The page
   // follows the finger, with a pill at the edge naming the calendar it goes to; let go past the mark (or with a quick
@@ -870,7 +897,7 @@ window.HousingMap = (() => {
     let x0, y0, t0, dx = 0, mode = 'no', busy
     head.addEventListener('touchstart', (e) => {
       const t = e.touches[0]
-      mode = !busy && e.touches.length === 1 && t.clientX > 24 && t.clientX < innerWidth - 24 && !e.target.closest('input, textarea, select') ? '' : 'no'
+      mode = !busy && e.touches.length === 1 && t.clientX > 24 && t.clientX < innerWidth - 24 && !e.target.closest('input, textarea, select, .ticker') ? '' : 'no'
       x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); dx = 0
     }, { passive: true })
     head.addEventListener('touchmove', (e) => {

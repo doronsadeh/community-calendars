@@ -98,6 +98,19 @@
   .swipepill[data-side="right"] { right: 12px; }
   .swipepill[data-side="left"] { left: 12px; }
   header { touch-action: pan-y; }
+  /* The hot-topics ticker at the bottom of the header (see news.mjs): the headlines run across in the page's reading
+     direction, pausing under the finger or the mouse; standing still, and scrollable, for people who turn motion off */
+  .ticker { position: relative; z-index: 1; display: flex; align-items: center; margin: 22px 0 -8px; background: rgb(0 0 0 / .28); border-block: 1px solid rgb(255 255 255 / .14); font-size: 14px; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .tlabel { flex: none; padding: 8px 12px; font-weight: 700; background: var(--mango); color: var(--mango-fg); white-space: nowrap; }
+  .tview { flex: 1; overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+  .ttrack { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: ticker var(--tdur, 40s) linear infinite; }
+  .ttrack li { padding: 8px 18px; white-space: nowrap; }
+  .ttrack li::before { content: "•"; margin-inline-end: 18px; opacity: .6; }
+  .tmeta { opacity: .75; font-size: 12px; }
+  .ticker:hover .ttrack, .ticker.paused .ttrack { animation-play-state: paused; }
+  @keyframes ticker { to { transform: translateX(var(--tshift, -50%)); } }
+  [dir="rtl"] .ttrack { --tshift: 50%; }
+  @media (prefers-reduced-motion: reduce) { .ttrack { animation: none; } .tview { overflow-x: auto; } }
   /* A calendar arrived at by a swipe slides in from the side the finger moved away from */
   html[data-swipe-in] body > header, html[data-swipe-in] body > .wrap, html[data-swipe-in] body > footer { animation: swipe-in .34s cubic-bezier(.2,.8,.2,1) both; }
   html[data-swipe-in="left"] { --swipe-from: -100%; }
