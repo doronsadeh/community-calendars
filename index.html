@@ -261,7 +261,14 @@
   main[data-tab="housing"] { padding-block: 0; }
   .housing { margin-top: 12px; }
   /* Market: things for sale and wanted, in two columns */
-  main:not([data-tab="market"]) ~ .market, main[data-tab="market"] .cal, main[data-tab="market"] aside { display: none; }
+  main:not([data-tab="market"]) ~ .market:not(.therapists), main[data-tab="market"] .cal, main[data-tab="market"] aside { display: none; }
+  /* Therapists: the market's paper cards (the section is also .market for their look), in a grid, on a light lilac */
+  main:not([data-tab="therapists"]) ~ .therapists, main[data-tab="therapists"] .cal, main[data-tab="therapists"] aside { display: none; }
+  main[data-tab="therapists"] { padding-block: 0; }
+  .market.therapists [data-mlist="therapy"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px 18px; padding-top: 12px; align-items: start; }
+  .therapists [data-mlist="therapy"] .hcard { background: rgba(190, 160, 235, .22); }
+  :root[data-theme="dark"] .therapists [data-mlist="therapy"] .hcard { background: rgba(180, 150, 235, .16); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .therapists [data-mlist="therapy"] .hcard { background: rgba(180, 150, 235, .16); } }
   main[data-tab="market"] { padding-block: 0; }
   .market { margin: 12px 0 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   .market > h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
@@ -392,10 +399,11 @@
   .index { padding-block: 26px 40px; display: grid; gap: 12px; max-width: 560px; }
   .index a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-decoration: none; font-weight: 500; }
   @media (max-width: 900px) {
-    /* All six tabs fit across a phone: equal widths, smaller text, the count under the name */
-    .tabs { gap: 4px; }
-    .tabs button { flex: 1 1 0; min-width: 0; padding: 7px 1px; font-size: clamp(10px, 3.2vw, 15px); line-height: 1.25; overflow-wrap: anywhere; }
-    .tabs .tn { display: block; font-size: .9em; opacity: .85; }
+    /* Up to seven tabs on a phone: each as wide as its name (never broken mid-word), wrapping onto a second row when
+       they don't fit, and the rows filled edge to edge */
+    .tabs { gap: 4px; flex-wrap: wrap; }
+    .tabs button { flex: 1 1 auto; min-width: 0; padding: 6px 10px; font-size: 14px; line-height: 1.25; }
+    .tabs .tn { font-size: .9em; opacity: .85; }
     .housing { padding: 12px; }
     .hbody { grid-template-columns: 1fr; grid-template-areas: "map" "offer" "ask"; }
     .mbody { grid-template-columns: 1fr; }
