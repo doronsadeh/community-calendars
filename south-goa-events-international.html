@@ -260,9 +260,6 @@
   .hwa:hover { background: #1fb457; }
   .leaflet-container a.hwa { color: #fff; }
   .hwa:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
-  .hshow { font: inherit; font-size: 12px; color: var(--sea); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; margin-top: 4px; cursor: pointer; }
-  .hshow:hover { border-color: var(--sea); }
-  .hshow:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .hoff { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .hwhen { font-size: 12px; color: var(--muted); margin-top: 4px; }
   /* The group an item came from; linked when it has an invite link */
@@ -299,9 +296,9 @@
   .pbody { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; padding-top: 10px; }
   .plist { max-height: min(64vh, 560px); overflow-y: auto; padding-inline-end: 4px; }
   .plist .pcount { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
-  .pcard .pname { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: inherit; text-align: start; cursor: pointer; }
-  .pcard .pname:hover { color: var(--sea); text-decoration: underline; }
-  .pcard .pname:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  .pcard .pname, .hname { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: inherit; text-align: start; cursor: pointer; }
+  .pcard .pname:hover, .hname:hover { color: var(--sea); text-decoration: underline; }
+  .pcard .pname:focus-visible, .hname:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .pcard .plinks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .pcard .plinks a { font-size: 13px; }
   .pcard .pmen { font-size: 12px; color: var(--muted); margin-top: 4px; }
@@ -355,7 +352,6 @@
     background: rgba(250, 226, 130, .62); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
   .market .hcard:nth-child(even)::before, .housing [data-list] .hcard:nth-child(even)::before { transform: rotate(1.5deg); inset-inline-start: calc(50% - 20px); }
   /* "Show on map" in the card's own ink, so it reads on the dark theme too (--sea stays dark there) */
-  .housing [data-list] .hshow { color: var(--fg); border-color: color-mix(in srgb, var(--fg) 35%, transparent); }
   .market .hkind, .housing [data-list] .hkind { display: inline-block; border: 1.5px solid var(--k); border-radius: 3px; padding: 0 6px; line-height: 18px; transform: rotate(-3deg); }
   .market .ht, .housing [data-list] .ht { font-family: var(--display); font-weight: 400; font-size: 18px; line-height: 1.3; margin-top: 6px; padding-bottom: 7px; margin-bottom: 7px;
     border-bottom: 2px solid color-mix(in srgb, var(--k) 50%, #fff); }
@@ -1264,15 +1260,19 @@ window.HousingMap = (() => {
   const hDay = new Intl.DateTimeFormat(document.documentElement.lang === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
   const hDate = (d) => hDay.format(new Date(d + 'T00:00:00Z'))
   const hPosted = new Intl.DateTimeFormat(document.documentElement.lang === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'short' })
-  // inList: a card in the lists, which says whether it's on the map (with a button to show it there)
+  // inList: a card in the lists. Its title, when it's on the map, centres the map on it and opens its popup; a card
+  // that isn't on the map says so
   function hCard(h, inList) {
     // Dates kept left to right so a Hebrew page doesn't flip the range
     const dates = h.from && h.to ? '⁦' + hDate(h.from) + ' – ' + hDate(h.to) + '⁩' : h.from ? "from" + ' ' + hDate(h.from) : h.to ? "until" + ' ' + hDate(h.to) : ''
     const beds = h.rooms && (h.rooms === 1 ? "1 bedroom" : "2 bedrooms".replace('2', h.rooms))
     const facts = [h.location && '📍 <span dir="auto">' + hEsc(h.location) + '</span>', h.price && '<b dir="auto">' + hEsc(h.price) + '</b>', dates && '📅 ' + dates, beds && '🛏 ' + beds].filter(Boolean)
-    return '<div class="hkind">' + hEsc(KINDS[h.kind + ' ' + h.term]) + '</div><div class="ht" dir="auto"' + trAlt(h, 'title') + '>' + hEsc(h.title) + '</div>'
+    const title = inList && h.lat != null
+      ? '<button type="button" class="ht hname" dir="auto" data-hmap="' + h.id + '"' + trAlt(h, 'title') + '>' + hEsc(h.title) + '</button>'
+      : '<div class="ht" dir="auto"' + trAlt(h, 'title') + '>' + hEsc(h.title) + '</div>'
+    return '<div class="hkind">' + hEsc(KINDS[h.kind + ' ' + h.term]) + '</div>' + title
       + (facts.length ? '<div class="hfacts">' + facts.join('') + '</div>' : '')
-      + (!inList ? '' : h.lat != null ? '<button class="hshow" type="button" data-hmap="' + h.id + '">📍 ' + "Show on the map" + '</button>' : '<div class="hoff">' + "Not on the map: no place given, or outside the area" + '</div>')
+      + (inList && h.lat == null ? '<div class="hoff">' + "Not on the map: no place given, or outside the area" + '</div>' : '')
       + (h.description ? '<div class="hd" dir="auto"' + trAlt(h, 'description') + '>' + hEsc(h.description) + '</div>' : '')
       + trBtn(h)
       + (h.phone ? '<a class="hwa" href="https://wa.me/' + encodeURIComponent(h.phone) + '" target="_blank" rel="noopener" data-goatcounter-click="whatsapp/' + hEsc(PAGE) + '" data-goatcounter-title="Housing WhatsApp">💬 ' + hEsc(WA[h.kind]) + '</a>' : '')
