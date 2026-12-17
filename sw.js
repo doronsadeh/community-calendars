@@ -1,8 +1,12 @@
 // Pages: network first, so they're always current, falling back to the last copy when offline.
 // Icons, fonts and header photos (named by their content): from the cache once fetched.
-const CACHE = 'community-calendars-v1'
+// Icons keep their names, so a new icon needs a new CACHE name; older caches are dropped on activation.
+const CACHE = 'community-calendars-v2'
 self.addEventListener('install', () => self.skipWaiting())
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()))
+self.addEventListener('activate', (e) => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k)
+  await self.clients.claim()
+})()))
 self.addEventListener('fetch', (e) => {
   const req = e.request
   if (req.method !== 'GET') return
