@@ -96,11 +96,10 @@
   .mwhy[hidden] { display: none; }
   header.photo .msum { background: rgb(0 0 0 / .3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   header.photo .msum:hover { background: rgb(0 0 0 / .42); }
-  /* The Claude budget gauge (budget.json, see BUDGET_JS), with the counters: after them in English, before them in
-     Hebrew (the counters' row is laid out left to right in both) */
+  /* The Claude budget gauge (budget.json, see BUDGET_JS), with the counters, right after app installs in both languages
+     (the counters' row is laid out left to right in both) */
   .visits .budget svg { display: block; width: clamp(66px, 11.5vw, 100px); height: auto; }
   header.photo .visits .budget svg { filter: drop-shadow(0 1px 6px rgb(0 0 0 / .55)); }
-  [dir=rtl] .visits .budget { order: -1; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
   .btn { display: inline-block; background: var(--mango); color: var(--mango-fg); font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px; }
   .links a:not(.btn) { color: var(--sea-fg); opacity: .9; }
