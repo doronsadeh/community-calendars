@@ -1818,7 +1818,7 @@ window.HousingMap = (() => {
     + '<g fill="none" stroke-width="10" stroke-linecap="round"><path d="M10 50 A40 40 0 0 1 90 50" stroke="currentColor" stroke-opacity=".2"/>' + fill + '</g>'
     + '<circle cx="' + x + '" cy="' + y + '" r="6.5" fill="hsl(' + hue + ' 75% 45%)" stroke="#fff" stroke-width="2.5"/>'
     + '<text x="50" y="53" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">' + pct + '%</text></svg>'
-})(b.pct, "AI budget used") + '<span>' + "AI budget used" + '</span>'
+})(b.pct, "AI budget used") + '<span dir="auto">' + "AI budget used" + '</span>'
     if (b.used != null) el.title = (function budgetTip(b, lang) {
   const usd = (n) => '$' + Math.round(n).toLocaleString('en')
   const since = b.since && new Intl.DateTimeFormat(lang === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'long' }).format(new Date(b.since + 'T12:00'))
