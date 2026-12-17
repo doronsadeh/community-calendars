@@ -102,6 +102,13 @@
   .mwhy[hidden] { display: none; }
   header.photo .msum { background: rgb(0 0 0 / .3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   header.photo .msum:hover { background: rgb(0 0 0 / .42); }
+  /* The Claude budget gauge (budget.json, see BUDGET_JS) */
+  .budget { display: flex; align-items: center; gap: 8px; width: max-content; margin-top: 12px; font-size: 13px; color: var(--sea-fg); }
+  header.photo .budget { padding: 2px 12px 2px 6px; border-radius: 14px; background: rgb(0 0 0 / .3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  [dir=rtl] header.photo .budget { padding: 2px 6px 2px 12px; }
+  .budget svg { display: block; flex: none; }
+  .budget span { opacity: .85; }
+  .budget[hidden] { display: none; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
   .btn { display: inline-block; background: var(--mango); color: var(--mango-fg); font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px; }
   .links a:not(.btn) { color: var(--sea-fg); opacity: .9; }
@@ -455,6 +462,7 @@
     <a href="https://calendar.google.com/calendar/ical/e3429a44832000840e35952eb18b9acbf8a3f70500e166b0247db109494955cc%40group.calendar.google.com/public/basic.ics" data-goatcounter-click="ical/goa-community-events-local.html" data-goatcounter-title="iCal link">Link for other calendar apps (iCal)</a>
     <button class="switch" type="button" aria-expanded="false" aria-controls="calendars">All groups ▾</button></div>
   <nav class="calendars" id="calendars" aria-label="All groups" hidden><a href="goa-community-events-local.html" dir="auto" aria-current="page">Goa Community Events (Local)</a><a href="south-goa-events-international.html" dir="auto">South Goa Events (International)</a></nav>
+  <div class="budget" hidden></div>
   <form class="topsearch" role="search" onsubmit="return false">
     <input type="search" placeholder="Search events, e.g. yoga or &quot;live music&quot;" aria-label="Search events, e.g. yoga or &quot;live music&quot;" autocomplete="off" enterkeyhint="search">
     <span class="count" aria-live="polite"></span>
@@ -1768,6 +1776,26 @@ window.HousingMap = (() => {
     })
     .catch(() => {})
   loadCounts()
+
+
+  fetch('budget.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((b) => {
+    if (!b || typeof b.pct !== 'number') return
+    const el = document.querySelector('.budget')
+    el.innerHTML = (function gaugeSvg(pct, label) {
+  const f = Math.min(Math.max(pct, 0), 100) / 100
+  const a = Math.PI * (1 - f)
+  const x = (50 + 40 * Math.cos(a)).toFixed(2), y = (50 - 40 * Math.sin(a)).toFixed(2)
+  const hue = Math.round(120 * (1 - f)) // 120 green, 60 yellow, 0 red
+  const fill = f > 0 ? '<path d="M10 50 A40 40 0 0 1 ' + x + ' ' + y + '" stroke="url(#bgauge)"/>' : ''
+  return '<svg viewBox="0 0 100 60" width="76" height="46" role="img" aria-label="' + label + ': ' + pct + '%">'
+    + '<defs><linearGradient id="bgauge" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="90" y2="0">'
+    + '<stop offset="0" stop-color="hsl(120 65% 40%)"/><stop offset=".5" stop-color="hsl(48 95% 50%)"/><stop offset="1" stop-color="hsl(0 78% 50%)"/></linearGradient></defs>'
+    + '<g fill="none" stroke-width="10" stroke-linecap="round"><path d="M10 50 A40 40 0 0 1 90 50" stroke="currentColor" stroke-opacity=".2"/>' + fill + '</g>'
+    + '<circle cx="' + x + '" cy="' + y + '" r="6.5" fill="hsl(' + hue + ' 75% 45%)" stroke="#fff" stroke-width="2.5"/>'
+    + '<text x="50" y="53" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">' + pct + '%</text></svg>'
+})(b.pct, "AI budget used") + '<span>' + "AI budget used" + '</span>'
+    el.hidden = false
+  }).catch(() => {})
 
   const RESULTS = ["0 results","1 result","2 results"]
 
