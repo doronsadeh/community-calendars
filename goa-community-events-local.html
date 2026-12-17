@@ -458,7 +458,7 @@
     <a href="https://calendar.google.com/calendar/ical/56cc9c9166e8c277b8a9162fb6ec0f6ea4ff59e015978b0f1293144fac04de13%40group.calendar.google.com/public/basic.ics" data-goatcounter-click="ical/goa-community-events-local.html" data-goatcounter-title="iCal link">קישור ליומנים אחרים (iCal)</a><button class="install" type="button" hidden>התקנה כאפליקציה</button>
     <button class="switch" type="button" aria-expanded="false" aria-controls="calendars">כל הקבוצות ▾</button></div>
   <nav class="calendars" id="calendars" aria-label="כל הקבוצות" hidden><a href="goa-community-events-local.html" dir="auto" aria-current="page">Goa Community Events (Local)</a><a href="south-goa-events-international.html" dir="auto">South Goa Events (International)</a></nav>
-  <p class="install-hint" hidden>באייפון: לחצו על כפתור השיתוף ואז על "הוספה למסך הבית".</p>
+  <p class="install-hint" hidden data-android="באנדרואיד: פתחו את התפריט ⋮ של Chrome ובחרו &quot;התקנת אפליקציה&quot; או &quot;הוספה למסך הבית&quot;. אם הדף נפתח מתוך וואטסאפ, בחרו קודם בתפריט &quot;פתיחה ב-Chrome&quot;. אם האפליקציה כבר מותקנת, היא נמצאת במסך הבית.">באייפון: לחצו על כפתור השיתוף ואז על "הוספה למסך הבית".</p>
   <form class="topsearch" role="search" onsubmit="return false">
     <input type="search" placeholder="חיפוש באירועים, למשל: יוגה או &quot;מעגל נשים&quot;" aria-label="חיפוש באירועים, למשל: יוגה או &quot;מעגל נשים&quot;" autocomplete="off" enterkeyhint="search">
     <span class="count" aria-live="polite"></span>
@@ -2672,8 +2672,12 @@ window.HousingMap = (() => {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone
   if (navigator.standalone) countInstall()
   if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) installBtn.hidden = false
+  // On Android the button shows too: Chrome offers installing only sometimes (not inside WhatsApp's browser, not when
+  // already installed, not before some use), and then the button says how to do it from Chrome's menu
+  const android = /android/i.test(navigator.userAgent)
+  if (android && !standalone) { installBtn.hidden = false; hint.textContent = hint.dataset.android }
   installBtn.onclick = async () => {
-    if (prompt) { prompt.prompt(); await prompt.userChoice; prompt = null; installBtn.hidden = true }
+    if (prompt) { prompt.prompt(); const { outcome } = await prompt.userChoice; prompt = null; if (outcome === 'accepted') installBtn.hidden = true }
     else hint.hidden = !hint.hidden
   }
 

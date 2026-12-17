@@ -433,7 +433,7 @@
 <body>
 <header><div class="wrap"><p class="eyebrow">Community events · אירועי הקהילה</p><h1>Community calendars</h1>
   <div class="links"><button class="install" type="button" hidden>Install as an app</button></div>
-  <p class="install-hint" hidden>On iPhone: tap the Share button, then "Add to Home Screen".</p></div></header>
+  <p class="install-hint" hidden data-android="On Android: open Chrome&#39;s ⋮ menu and choose &quot;Install app&quot; or &quot;Add to Home screen&quot;. If the page opened inside WhatsApp, first choose &quot;Open in Chrome&quot; from the menu. If the app is already installed, it&#39;s on your home screen.">On iPhone: tap the Share button, then "Add to Home Screen".</p></div></header>
 <div class="wrap"><nav class="index">
   <a href="goa-community-events-local.html" dir="auto">Goa Community Events (Local)</a>
   <a href="south-goa-events-international.html" dir="auto">South Goa Events (International)</a>
@@ -461,8 +461,12 @@
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone
   if (navigator.standalone) countInstall()
   if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) installBtn.hidden = false
+  // On Android the button shows too: Chrome offers installing only sometimes (not inside WhatsApp's browser, not when
+  // already installed, not before some use), and then the button says how to do it from Chrome's menu
+  const android = /android/i.test(navigator.userAgent)
+  if (android && !standalone) { installBtn.hidden = false; hint.textContent = hint.dataset.android }
   installBtn.onclick = async () => {
-    if (prompt) { prompt.prompt(); await prompt.userChoice; prompt = null; installBtn.hidden = true }
+    if (prompt) { prompt.prompt(); const { outcome } = await prompt.userChoice; prompt = null; if (outcome === 'accepted') installBtn.hidden = true }
     else hint.hidden = !hint.hidden
   }
 </script>
