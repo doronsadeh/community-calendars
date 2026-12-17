@@ -146,8 +146,6 @@
   html[data-swipe-in="right"] { --swipe-from: 100%; }
   @keyframes swipe-in { from { transform: translateX(var(--swipe-from)); opacity: .35; } to { transform: none; opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { html[data-swipe-in] body > * { animation: none; } }
-  .install { font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: var(--sea-fg); border: 1.5px solid currentColor; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
-  .install:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   /* Shown on phones in place of opening Google Calendar, which can't add a calendar there */
   .add-mobile { border: 0; border-radius: 16px; padding: 22px; width: min(92vw, 400px); background: var(--panel); color: var(--fg); box-shadow: 0 12px 40px rgb(0 0 0 / .3); }
   .add-mobile::backdrop { background: rgb(0 0 0 / .5); }
@@ -171,7 +169,8 @@
   .topicdlg .tdate { margin: 0 0 4px; font-size: 13px; opacity: .7; }
   .topicdlg .tbtns { display: flex; flex-wrap: wrap; gap: 8px; }
   .topicdlg .tclose { background: transparent; color: inherit; border: 1.5px solid currentColor; }
-  .install-hint { margin: 10px 0 0; font-size: 14px; background: rgb(255 255 255 / .12); border-radius: 10px; padding: 8px 12px; max-width: 640px; }
+  .installdlg .install-hint { font-size: 14px; background: rgb(127 127 127 / .14); border-radius: 10px; padding: 8px 12px; }
+  .installno { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; font-size: 14px; cursor: pointer; }
   .btn:focus-visible, .links a:focus-visible, .tabs button:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; padding-block: 22px 40px; align-items: start; }
   .cal { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
@@ -455,10 +454,9 @@
     <button type="button" class="msum" dir="rtl" aria-expanded="false" aria-controls="moodwhy" onclick="const w = document.getElementById('moodwhy'); w.hidden = !w.hidden; this.setAttribute('aria-expanded', String(!w.hidden))" data-goatcounter-click="mood/south-goa-events-international.html" data-goatcounter-title="Group mood"><span aria-hidden="true">🙂</span> מצב הרוח בקבוצות: <b>ידידותי</b> <span class="mchev" aria-hidden="true">▾</span></button>
     <div class="mwhy" id="moodwhy" dir="rtl" hidden><p dir="auto">הקבוצה מלאה בהזמנות לאירועים, שיעורים ומפגשי קהילה, עם קבלת פנים חמה ומעט שאלות ותשובות.</p><p class="mmeta">לפי 61 הודעות של 49 אנשים ב־24 השעות האחרונות</p></div></div></div>
   <div class="links"><a class="btn" data-add href="https://calendar.google.com/calendar/u/0?cid=M2I2Y2M2MjI0ODI0NDAyZjgwY2FkZDg4ZTBkZDE2MjBlNGM3MjAwMWYwMzY2ZDFkYjU1MDc0OGY0YjI2NWY3YkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener noreferrer" data-goatcounter-click="add/south-goa-events-international.html" data-goatcounter-title="Add to Google Calendar">הוספה ליומן גוגל</a>
-    <a href="https://calendar.google.com/calendar/ical/3b6cc6224824402f80cadd88e0dd1620e4c72001f0366d1db550748f4b265f7b%40group.calendar.google.com/public/basic.ics" data-goatcounter-click="ical/south-goa-events-international.html" data-goatcounter-title="iCal link">קישור ליומנים אחרים (iCal)</a><button class="install" type="button" hidden>התקנה כאפליקציה</button>
+    <a href="https://calendar.google.com/calendar/ical/3b6cc6224824402f80cadd88e0dd1620e4c72001f0366d1db550748f4b265f7b%40group.calendar.google.com/public/basic.ics" data-goatcounter-click="ical/south-goa-events-international.html" data-goatcounter-title="iCal link">קישור ליומנים אחרים (iCal)</a>
     <button class="switch" type="button" aria-expanded="false" aria-controls="calendars">כל הקבוצות ▾</button></div>
   <nav class="calendars" id="calendars" aria-label="כל הקבוצות" hidden><a href="goa-community-events-local.html" dir="auto">Goa Community Events (Local)</a><a href="south-goa-events-international.html" dir="auto" aria-current="page">South Goa Events (International)</a></nav>
-  <p class="install-hint" hidden data-android="באנדרואיד: פתחו את התפריט ⋮ של Chrome ובחרו &quot;התקנת אפליקציה&quot; או &quot;הוספה למסך הבית&quot;. אם הדף נפתח מתוך וואטסאפ, בחרו קודם בתפריט &quot;פתיחה ב-Chrome&quot;. אם האפליקציה כבר מותקנת, היא נמצאת במסך הבית.">באייפון: לחצו על כפתור השיתוף ואז על "הוספה למסך הבית".</p>
   <form class="topsearch" role="search" onsubmit="return false">
     <input type="search" placeholder="חיפוש באירועים, למשל: יוגה או &quot;מעגל נשים&quot;" aria-label="חיפוש באירועים, למשל: יוגה או &quot;מעגל נשים&quot;" autocomplete="off" enterkeyhint="search">
     <span class="count" aria-live="polite"></span>
@@ -558,6 +556,10 @@
   
 </div>
 <dialog class="add-mobile additem"></dialog>
+<dialog class="add-mobile installdlg" aria-labelledby="installdlg-title" data-open-chrome="פתיחה ב-Chrome להתקנה"><h2 id="installdlg-title">להתקין כאפליקציה?</h2><p>הלוח, השאלות, האוכל, המגורים והמטפלים ייפתחו ישר ממסך הבית, כמו אפליקציה, בלי לחפש את הקישור.</p>
+<p class="install-hint" hidden data-ios="באייפון אפל לא מאפשרת להתקין מכפתור באתר. זה לוקח שתי נגיעות: כפתור השיתוף (הריבוע עם החץ למעלה, בתחתית או בראש המסך), ואז &quot;הוספה למסך הבית&quot;." data-android="באנדרואיד: פתחו את התפריט ⋮ של Chrome ובחרו &quot;התקנת אפליקציה&quot; או &quot;הוספה למסך הבית&quot;. אם הדף נפתח מתוך וואטסאפ, בחרו קודם בתפריט &quot;פתיחה ב-Chrome&quot;. אם האפליקציה כבר מותקנת, היא נמצאת במסך הבית." data-other="בדפדפן הזה אי אפשר להתקין. פתחו את האתר ב-Chrome או Edge, או בטלפון."></p>
+<label class="installno"><input type="checkbox"> אל תציע לי יותר</label>
+<div class="abtns"><button type="button" class="installgo">התקנה כאפליקציה</button><button type="button" class="acancel installlater">לא עכשיו</button></div></dialog>
 <dialog class="add-mobile" aria-labelledby="add-mobile-title"><h2 id="add-mobile-title">ההוספה אפשרית רק ממחשב</h2><p>גוגל מאפשרת להוסיף את היומן רק מדפדפן במחשב. פתחו את העמוד הזה במחשב והוסיפו אותו שם; אחרי זה הוא יופיע גם ביומן בטלפון, באותו חשבון גוגל.</p><form method="dialog"><button>הבנתי</button></form></dialog>
 <dialog class="add-mobile topicdlg" aria-labelledby="topicdlg-title"><p class="tdate"></p><h2 id="topicdlg-title" dir="auto"></h2><p class="tsum" dir="auto"></p><form method="dialog" class="tbtns"><button type="button" class="tgo" hidden></button><button class="tclose">סגירה</button></form></dialog>
 <footer dir="ltr"><div class="wrap">© 2026 <a href="https://doronsadeh.me/" target="_blank" rel="noopener">Doron Sadeh Consulting</a></div></footer>
@@ -1648,33 +1650,55 @@ window.HousingMap = (() => {
 
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js')
-  const installBtn = document.querySelector('.install')
-  const hint = document.querySelector('.install-hint')
-  let prompt = null
-  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt = e; installBtn.hidden = false })
+  const installDlg = document.querySelector('.installdlg')
+  const hint = installDlg?.querySelector('.install-hint')
   const installPage = decodeURIComponent(location.pathname.split('/').pop()) || 'index.html'
+  const stored = (k) => { try { return localStorage.getItem(k) } catch { return null } }
+  const store = (k) => { try { localStorage.setItem(k, '1') } catch {} }
+  let prompt = null
   const countInstall = () => {
-    try {
-      if (localStorage.getItem('installed:' + installPage)) return
-      localStorage.setItem('installed:' + installPage, '1')
-    } catch {}
+    if (stored('installed:' + installPage)) return
+    store('installed:' + installPage)
     // The counter's script may still be loading
     const send = (tries) => window.goatcounter?.count
       ? window.goatcounter.count({ path: 'install/' + installPage, title: 'Installed as an app', event: true })
       : tries && setTimeout(send, 500, tries - 1)
     send(20)
   }
-  addEventListener('appinstalled', () => { installBtn.hidden = true; countInstall() })
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone
-  if (navigator.standalone) countInstall()
-  if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) installBtn.hidden = false
-  // On Android the button shows too: Chrome offers installing only sometimes (not inside WhatsApp's browser, not when
-  // already installed, not before some use), and then the button says how to do it from Chrome's menu
-  const android = /android/i.test(navigator.userAgent)
-  if (android && !standalone) { installBtn.hidden = false; hint.textContent = hint.dataset.android }
-  installBtn.onclick = async () => {
-    if (prompt) { prompt.prompt(); const { outcome } = await prompt.userChoice; prompt = null; if (outcome === 'accepted') installBtn.hidden = true }
-    else hint.hidden = !hint.hidden
+  if (standalone) countInstall()
+  const ua = navigator.userAgent
+  const ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)
+  const android = /android/i.test(ua)
+  // An app's own browser on Android (WhatsApp, Instagram, Facebook): a WebView, which can't install
+  const inApp = android && /; wv[)]|FBAN|FBAV|Instagram|WhatsApp/i.test(ua)
+  const offer = () => {
+    if (!installDlg?.showModal || installDlg.open || standalone || stored('installed:' + installPage) || stored('noInstallOffer')) return
+    if (document.querySelector('dialog[open]')) return setTimeout(offer, 3000) // another popup is open: after it
+    hint.hidden = true
+    installDlg.showModal()
+  }
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt = e; offer() })
+  addEventListener('appinstalled', () => { installDlg?.open && installDlg.close(); countInstall() })
+  if (ios || inApp) setTimeout(offer, 1500)
+  if (inApp && installDlg) installDlg.querySelector('.installgo').textContent = installDlg.dataset.openChrome
+  if (installDlg) {
+    // Closing in any way (the buttons, Esc, Back) keeps "Don't offer again" if ticked
+    installDlg.addEventListener('close', () => { if (installDlg.querySelector('.installno input').checked) store('noInstallOffer') })
+    installDlg.querySelector('.installlater').onclick = () => installDlg.close()
+    installDlg.querySelector('.installgo').onclick = async () => {
+      if (prompt) {
+        const p = prompt
+        prompt = null
+        installDlg.close()
+        p.prompt()
+        return
+      }
+      // Chrome opens this page, and installs it from there
+      if (inApp) return void (location.href = 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end')
+      hint.textContent = ios ? hint.dataset.ios : hint.dataset.other
+      hint.hidden = false
+    }
   }
 
 
