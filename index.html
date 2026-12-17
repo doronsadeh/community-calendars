@@ -96,13 +96,11 @@
   .mwhy[hidden] { display: none; }
   header.photo .msum { background: rgb(0 0 0 / .3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   header.photo .msum:hover { background: rgb(0 0 0 / .42); }
-  /* The Claude budget gauge (budget.json, see BUDGET_JS) */
-  .budget { display: flex; align-items: center; gap: 8px; width: max-content; margin-top: 12px; font-size: 13px; color: var(--sea-fg); }
-  header.photo .budget { padding: 2px 12px 2px 6px; border-radius: 14px; background: rgb(0 0 0 / .3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-  [dir=rtl] header.photo .budget { padding: 2px 6px 2px 12px; }
-  .budget svg { display: block; flex: none; }
-  .budget span { opacity: .85; }
-  .budget[hidden] { display: none; }
+  /* The Claude budget gauge (budget.json, see BUDGET_JS), with the counters: after them in English, before them in
+     Hebrew (the counters' row is laid out left to right in both) */
+  .visits .budget svg { display: block; width: clamp(66px, 11.5vw, 100px); height: auto; }
+  header.photo .visits .budget svg { filter: drop-shadow(0 1px 6px rgb(0 0 0 / .55)); }
+  [dir=rtl] .visits .budget { order: -1; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
   .btn { display: inline-block; background: var(--mango); color: var(--mango-fg); font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px; }
   .links a:not(.btn) { color: var(--sea-fg); opacity: .9; }
