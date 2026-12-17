@@ -221,8 +221,8 @@
   .note { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
   /* Housing: a map of the listings with a place in the area between two lists: places offered on the page's start side
      (right in Hebrew, left in English), places wanted on its end side. On phones the map comes first, then the lists */
-  .housing { margin-bottom: 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-  .housing > h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .housing, .places { margin-bottom: 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .housing > h2, .places > h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
   /* Filters above the map: dates, area, bedrooms */
   .hfilters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0 0 12px; font-size: 13px; }
   .hf { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -270,6 +270,9 @@
   .tabs button { flex: 0 1 200px; font: inherit; font-weight: 500; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
   .tabs button:hover { border-color: var(--sea); }
   .tabs button[aria-selected="true"] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
+  .tabs { flex-wrap: wrap; }
+  .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding-inline: 12px; }
+  .tabs .ti { width: 18px; height: 18px; flex: none; }
   main { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
   main[data-tab="calendar"] aside, main[data-tab="questions"] .cal { display: none; }
   main:not([data-tab="housing"]) + .housing, main[data-tab="housing"] .cal, main[data-tab="housing"] aside { display: none; }
@@ -282,13 +285,25 @@
   main[data-tab="therapists"] { padding-block: 0; }
   .market.therapists [data-mlist="therapy"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px 18px; padding-top: 12px; align-items: start; }
   .therapists [data-mlist="therapy"] .hcard { background: rgba(190, 160, 235, .22); }
-  /* Drivers: the same cards and grid, on a light amber */
+  /* Places: a map of what people mentioned, with the matching places listed beside it */
+  main:not([data-tab="places"]) ~ .places, main[data-tab="places"] .cal, main[data-tab="places"] aside { display: none; }
+  main[data-tab="places"] { padding-block: 0; }
+  .places { margin-top: 12px; }
+  .places .chips .hdot { margin-inline-end: 5px; vertical-align: -1px; }
+  .pbody { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; padding-top: 10px; }
+  .plist { max-height: min(64vh, 560px); overflow-y: auto; padding-inline-end: 4px; }
+  .plist .pcount { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+  .pcard .plinks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .pcard .plinks a { font-size: 13px; }
+  .pcard .pmen { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  @media (max-width: 900px) { .pbody { grid-template-columns: 1fr; } .plist { max-height: none; } }
+  /* Drivers: the same cards and grid, on a light gray */
   main:not([data-tab="drivers"]) ~ .drivers, main[data-tab="drivers"] .cal, main[data-tab="drivers"] aside { display: none; }
   main[data-tab="drivers"] { padding-block: 0; }
   .market.drivers [data-mlist="drivers"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px 18px; padding-top: 12px; align-items: start; }
-  .drivers [data-mlist="drivers"] .hcard { background: rgba(245, 190, 90, .2); }
-  :root[data-theme="dark"] .drivers [data-mlist="drivers"] .hcard { background: rgba(245, 190, 90, .13); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .drivers [data-mlist="drivers"] .hcard { background: rgba(245, 190, 90, .13); } }
+  .drivers [data-mlist="drivers"] .hcard { background: rgba(120, 120, 120, .12); }
+  :root[data-theme="dark"] .drivers [data-mlist="drivers"] .hcard { background: rgba(200, 200, 200, .1); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .drivers [data-mlist="drivers"] .hcard { background: rgba(200, 200, 200, .1); } }
   .trecs { margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: rgb(255 200 60 / .16); font-size: 14px; }
   .trecs q { display: block; margin-top: 6px; font-style: italic; }
   :root[data-theme="dark"] .therapists [data-mlist="therapy"] .hcard { background: rgba(180, 150, 235, .16); }
@@ -428,6 +443,8 @@
     .tabs { gap: 4px; flex-wrap: wrap; }
     .tabs button { flex: 1 1 auto; min-width: 0; padding: 6px 10px; font-size: 14px; line-height: 1.25; }
     .tabs .tn { font-size: .9em; opacity: .85; }
+    .tabs button { gap: 4px; }
+    .tabs .ti { width: 15px; height: 15px; }
     .housing { padding: 12px; }
     .hbody { grid-template-columns: 1fr; grid-template-areas: "map" "offer" "ask"; }
     .mbody { grid-template-columns: 1fr; }
