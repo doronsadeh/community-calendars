@@ -293,6 +293,9 @@
   .pbody { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; padding-top: 10px; }
   .plist { max-height: min(64vh, 560px); overflow-y: auto; padding-inline-end: 4px; }
   .plist .pcount { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+  .pcard .pname { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: inherit; text-align: start; cursor: pointer; }
+  .pcard .pname:hover { color: var(--sea); text-decoration: underline; }
+  .pcard .pname:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .pcard .plinks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .pcard .plinks a { font-size: 13px; }
   .pcard .pmen { font-size: 12px; color: var(--muted); margin-top: 4px; }
