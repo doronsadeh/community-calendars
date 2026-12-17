@@ -518,7 +518,7 @@
     </aside>
   </main>
   <section class="housing" aria-label="Sublets and rentals">
-      <h2>Sublets and rentals <span class="hkey"><i class="hdot" style="--k:#0e8a5f"></i>Offered (16)</span><span class="hkey"><i class="hdot" style="--k:#d9480f"></i>Looking for (26)</span><button class="addbtn" type="button" data-add="housing">＋ Post a place or a search</button></h2>
+      <h2>Sublets and rentals <span class="hkey"><i class="hdot" style="--k:#0e8a5f"></i>Offered (16)</span><span class="hkey"><i class="hdot" style="--k:#d9480f"></i>Looking for (26)</span><button class="addbtn" type="button" data-additem="housing">＋ Post a place or a search</button></h2>
       <div class="hfilters" role="group" aria-label="Dates, Area, Bedrooms">
         <span class="hf"><span class="label">📅 Dates:</span><input type="date" data-hf="from" aria-label="From" title="From"><span aria-hidden="true">–</span><input type="date" data-hf="to" aria-label="Until" title="Until"></span>
         <label class="hf"><span class="label">📍 Area:</span><select data-hf="area"><option value="">All</option><option value="Patnem">Patnem (6)</option><option value="Rajbag">Rajbag (3)</option><option value="Colomb">Colomb (2)</option><option value="Palolem">Palolem (2)</option><option value="Arambol">Arambol (1)</option></select></label>
@@ -533,7 +533,7 @@
       <p class="note">Collected automatically from messages in the WhatsApp groups, without names or exact addresses. The WhatsApp button opens a chat with whoever posted it. Shows listings whose start date hasn't come yet, and those with no start date from the last month. Places on the map are approximate.</p>
     </section>
   <section class="market" aria-label="For sale and wanted">
-      <h2>For sale and wanted<button class="addbtn" type="button" data-add="market">＋ Post an ad</button></h2>
+      <h2>For sale and wanted<button class="addbtn" type="button" data-additem="market">＋ Post an ad</button></h2>
       <div class="mcats chips"><button class="chip" type="button" aria-pressed="true" data-mcat="">All</button><button class="chip" type="button" aria-pressed="false" data-mcat="vehicles">Vehicles</button><button class="chip" type="button" aria-pressed="false" data-mcat="electronics">Electronics</button><button class="chip" type="button" aria-pressed="false" data-mcat="furniture">Furniture</button><button class="chip" type="button" aria-pressed="false" data-mcat="home">Home & kitchen</button><button class="chip" type="button" aria-pressed="false" data-mcat="clothing">Clothing</button><button class="chip" type="button" aria-pressed="false" data-mcat="kids">Kids & baby</button><button class="chip" type="button" aria-pressed="false" data-mcat="sports">Sports & outdoor</button><button class="chip" type="button" aria-pressed="false" data-mcat="other">Other</button></div>
       <div class="mbody">
         <section><h3><i class="hdot" style="--k:#0e8a5f"></i>For sale (34)</h3><div data-mlist="sell"></div></section>
@@ -542,13 +542,13 @@
       <p class="note">Collected automatically from messages in the WhatsApp groups, without names or addresses. The WhatsApp button opens a chat with whoever posted it. Shows items posted in the last month; some may already be sold.</p>
     </section>
   <section class="market therapists" aria-label="Therapists and healers in the community">
-      <h2>Therapists and healers in the community<button class="addbtn" type="button" data-add="therapists">＋ Add a therapist</button></h2>
+      <h2>Therapists and healers in the community<button class="addbtn" type="button" data-additem="therapists">＋ Add a therapist</button></h2>
       <div class="mcats chips"><button class="chip" type="button" aria-pressed="true" data-tcat="">All</button><button class="chip" type="button" aria-pressed="false" data-tcat="massage">Massage</button><button class="chip" type="button" aria-pressed="false" data-tcat="bodywork">Bodywork</button><button class="chip" type="button" aria-pressed="false" data-tcat="energy">Energy & healing</button><button class="chip" type="button" aria-pressed="false" data-tcat="emotional">Therapy & coaching</button><button class="chip" type="button" aria-pressed="false" data-tcat="medicine">Complementary medicine</button><button class="chip" type="button" aria-pressed="false" data-tcat="other">Other</button><button class="chip" type="button" aria-pressed="false" data-tonline>💻 Online too</button></div>
       <div data-mlist="therapy"></div>
       <p class="note">Collected automatically from messages in the WhatsApp groups: practitioners who offered sessions in the area’s groups in the last two months, the most recommended and then the most recent first, without exact addresses. The WhatsApp button opens a chat with the number in the ad, or with whoever posted it. Offers are not checked: ask about experience and training before booking.</p>
     </section>
   <section class="food" aria-label="Community food: cooks, bakers, restaurants and cafés">
-      <h2>Community food: cooks, bakers, restaurants and cafés<button class="addbtn" type="button" data-add="food">＋ Add food</button></h2>
+      <h2>Community food: cooks, bakers, restaurants and cafés<button class="addbtn" type="button" data-additem="food">＋ Add food</button></h2>
       <p class="frecent"></p>
       <div class="mcats chips"><button class="chip" type="button" aria-pressed="true" data-fcat="">All</button><button class="chip" type="button" aria-pressed="false" data-fcat="bread">Bread and challah</button><button class="chip" type="button" aria-pressed="false" data-fcat="cakes">Cakes and sweets</button><button class="chip" type="button" aria-pressed="false" data-fcat="meals">Meals</button><button class="chip" type="button" aria-pressed="false" data-fcat="snacks">Snacks and spreads</button><button class="chip" type="button" aria-pressed="false" data-fcat="drinks">Drinks</button><button class="chip" type="button" aria-pressed="false" data-fcat="produce">Eggs, produce, dairy</button></div>
       <div class="mcats chips" role="group" aria-label="Diet"><span class="label">Diet:</span><button class="chip" type="button" aria-pressed="true" data-fdiet="">All</button><button class="chip" type="button" aria-pressed="false" data-fdiet="vegan">Vegan</button><button class="chip" type="button" aria-pressed="false" data-fdiet="gluten_free">Gluten-free</button></div>
@@ -1430,7 +1430,7 @@ window.HousingMap = (() => {
         }
       }
     }
-    for (const b of document.querySelectorAll('[data-add]')) b.onclick = () => open(b.dataset.add)
+    for (const b of document.querySelectorAll('[data-additem]')) b.onclick = () => open(b.dataset.additem)
   }
 
 
