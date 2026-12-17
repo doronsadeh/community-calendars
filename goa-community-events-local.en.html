@@ -2676,7 +2676,9 @@ window.HousingMap = (() => {
   // An app's own browser on Android (WhatsApp, Instagram, Facebook): a WebView, which can't install
   const inApp = android && /; wv[)]|FBAN|FBAV|Instagram|WhatsApp/i.test(ua)
   const offer = () => {
-    if (!installDlg?.showModal || installDlg.open || standalone || stored('installed:' + installPage) || stored('noInstallOffer')) return
+    // Not "installed:" (kept for counting): after an uninstall it would stay and the offer never come back. Chrome and
+    // Edge only say they can install when it isn't installed; on iPhone the home screen app keeps its own storage anyway
+    if (!installDlg?.showModal || installDlg.open || standalone || stored('noInstallOffer')) return
     if (document.querySelector('dialog[open]')) return setTimeout(offer, 3000) // another popup is open: after it
     hint.hidden = true
     installDlg.showModal()
