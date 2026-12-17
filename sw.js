@@ -1,5 +1,5 @@
 // Pages: network first, so they're always current, falling back to the last copy when offline.
-// Icons and fonts: from the cache once fetched.
+// Icons, fonts and header photos (named by their content): from the cache once fetched.
 const CACHE = 'community-calendars-v1'
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()))
@@ -7,7 +7,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request
   if (req.method !== 'GET') return
   const url = new URL(req.url)
-  const fixed = url.pathname.includes('/icons/') || url.host.endsWith('fonts.googleapis.com') || url.host.endsWith('fonts.gstatic.com')
+  const fixed = url.pathname.includes('/icons/') || url.pathname.includes('/headers/') || url.host.endsWith('fonts.googleapis.com') || url.host.endsWith('fonts.gstatic.com')
   if (url.origin !== location.origin && !fixed) return
   e.respondWith((async () => {
     const cache = await caches.open(CACHE)

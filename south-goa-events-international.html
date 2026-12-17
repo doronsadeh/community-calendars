@@ -18,6 +18,8 @@
 <meta property="og:url" content="https://doronsadeh.github.io/community-calendars/south-goa-events-international.html">
 <meta property="og:image" content="https://doronsadeh.github.io/community-calendars/icons/icon-512.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="headers/default-1cb6ac0f8e.webp" media="(min-width: 901px)" fetchpriority="high">
+<link rel="preload" as="image" href="headers/default-s-7e2fabb359.webp" media="(max-width: 900px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;600&display=swap">
@@ -44,7 +46,10 @@
   .wrap { max-width: 1280px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
   header { background: var(--sea); color: var(--sea-fg); padding-block: 26px 30px; position: relative; overflow: hidden; }
   /* A photo of the place behind the header (see headerPhoto), darkened so the white text and the counts read on it */
-  header.photo { background: linear-gradient(to bottom, rgb(6 30 29 / .58), rgb(6 30 29 / .5) 45%, rgb(6 30 29 / .74)), var(--photo) center 60% / cover no-repeat, var(--sea); }
+  /* The photo for the screen (a wide strip on desktop, a square on phones; both preloaded in the head), over a tiny
+     blurred copy that's in the page itself, so something shows at once */
+  header.photo { --photo: var(--photo-l); background: linear-gradient(to bottom, rgb(6 30 29 / .58), rgb(6 30 29 / .5) 45%, rgb(6 30 29 / .74)), var(--photo) center 60% / cover no-repeat, var(--lqip) center 60% / cover no-repeat, var(--sea); }
+  @media (max-width: 900px) { header.photo { --photo: var(--photo-s); } }
   header.photo h1, header.photo .eyebrow, header.photo .visits { text-shadow: 0 1px 8px rgb(0 0 0 / .55); }
   header::after { content: ""; position: absolute; inset: auto 0 0; height: 14px;
     background: radial-gradient(14px 8px at 14px 14px, var(--bg) 98%, transparent) 0 0 / 28px 14px repeat-x; }
@@ -473,7 +478,7 @@
 </script>
 </head>
 <body>
-<header class="photo" style="--photo:url('headers/default.webp')"><div class="wrap">
+<header class="photo" style="--photo-l:url('headers/default-1cb6ac0f8e.webp');--photo-s:url('headers/default-s-7e2fabb359.webp');--lqip:url('data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAAAQBgCdASogABgAPxFwr1AsJiQisAgBgCIJQBYeNYrZmSGjH5GvMGi8B9YxCdCgFQWRbTcPSpGzYIAAzXRvN1JWALbbhwYMtGy2e3X4v6wh7baeHI4ptM33hoDm36fsaJB3xutgpvchz60wc6+fsoHMILHN6lOFpteHkSzXc9LTv+k9diEAGSpVqv9i8z+whqaerkTdWqXjTpGgS0PXLkebRoQKtAphTTMPBAFAo056zF+YHGz8K6dVFd2Rqbmubd/PP7ftL70gXweQWk1WGw/s0s4AAA==')"><div class="wrap">
   <p class="eyebrow">Community events calendar</p>
   <div class="langswitch at-left" role="group" aria-label="Language"><a href="south-goa-events-international.he.html" lang="he" hreflang="he" data-lang="he" data-goatcounter-click="lang/south-goa-events-international.html" data-goatcounter-title="Switch to Hebrew">עברית</a><span aria-current="true" lang="en">English</span></div>
   <h1 dir="auto">South Goa Events (International)</h1>
