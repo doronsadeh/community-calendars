@@ -153,16 +153,17 @@
   .add-mobile::backdrop { background: rgb(0 0 0 / .5); }
   .addbtn { margin-inline-start: 12px; vertical-align: middle; font: inherit; font-size: 14px; font-weight: 600; background: var(--mango); color: var(--mango-fg); border: 0; border-radius: 999px; padding: 5px 14px; cursor: pointer; }
   .additem { width: min(94vw, 560px); max-height: 90vh; overflow-y: auto; }
-  .afields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin: 12px 0; }
-  .afields label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+  .afields { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; margin: 12px 0; }
+  .afields label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; min-width: 0; }
   .afields label.wide { grid-column: 1 / -1; }
   .afields label.check { flex-direction: row; align-items: center; grid-column: 1 / -1; }
-  .afields input:not([type=checkbox]), .afields select, .afields textarea { font: inherit; font-weight: 400; font-size: 15px; padding: 7px 9px; border: 1px solid rgb(127 127 127 / .45); border-radius: 8px; background: var(--bg, #fff); color: inherit; }
-  .afields .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .afields input:not([type=checkbox]), .afields select, .afields textarea { font: inherit; font-weight: 400; font-size: 15px; padding: 7px 9px; border: 1px solid rgb(127 127 127 / .45); border-radius: 8px; background: var(--bg, #fff); color: inherit; box-sizing: border-box; width: 100%; min-width: 0; }
+  /* The spam trap is hidden in place: an offset like left: -9999px is scrollable in Hebrew (RTL) and made the form 10,000px wide */
+  .afields input.hp { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; clip-path: inset(50%); pointer-events: none; }
   .aerr { color: #c92a2a; margin: 0 0 8px; min-height: 1em; }
   .abtns { display: flex; gap: 8px; }
   .abtns .acancel { background: transparent; color: inherit; border: 1px solid rgb(127 127 127 / .45); }
-  @media (max-width: 520px) { .afields { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .afields { grid-template-columns: minmax(0, 1fr); } }
   .add-mobile h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
   .add-mobile p { margin: 0 0 18px; line-height: 1.5; }
   .add-mobile button { font: inherit; font-weight: 600; background: var(--mango); color: var(--mango-fg); border: 0; border-radius: 999px; padding: 8px 20px; cursor: pointer; }
