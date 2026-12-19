@@ -1967,6 +1967,7 @@
         <div class="chips fspresets"><button class="chip" type="button" data-fspreset>ארוחת ערב טבעונית</button><button class="chip" type="button" data-fspreset>צהריים זול ומהיר</button><button class="chip" type="button" data-fspreset>משהו מתוק לקינוח</button><button class="chip" type="button" data-fspreset>ארוחת בוקר בריאה</button><button class="chip" type="button" data-fspreset>אוכל ביתי עם משלוח</button><button class="chip" type="button" data-fspreset>ללא גלוטן</button></div>
         <p class="fsstatus" role="status" hidden></p>
       </form>
+      <dialog class="add-mobile fsnone" aria-labelledby="fsnone-title"><h2 id="fsnone-title">🍽️ לא נמצאה התאמה</h2><p>לא מצאנו מקום שמתאים טוב ל: <b class="fsnone-q" dir="auto"></b></p><p>נסו לנסח אחרת, או לבקש משהו כללי יותר.</p><form method="dialog"><button>הבנתי</button></form></dialog>
       <div class="mcats chips"><button class="chip" type="button" aria-pressed="true" data-fcat="">הכול</button><button class="chip" type="button" aria-pressed="false" data-fcat="bread">לחם וחלות</button><button class="chip" type="button" aria-pressed="false" data-fcat="cakes">עוגות ומתוקים</button><button class="chip" type="button" aria-pressed="false" data-fcat="meals">ארוחות</button><button class="chip" type="button" aria-pressed="false" data-fcat="snacks">חטיפים וממרחים</button><button class="chip" type="button" aria-pressed="false" data-fcat="drinks">משקאות</button><button class="chip" type="button" aria-pressed="false" data-fcat="produce">ביצים, תוצרת וחלב</button></div>
       <div class="mcats chips" role="group" aria-label="תזונה"><span class="label">תזונה:</span><button class="chip" type="button" aria-pressed="true" data-fdiet="">הכול</button><button class="chip" type="button" aria-pressed="false" data-fdiet="vegan">טבעוני</button><button class="chip" type="button" aria-pressed="false" data-fdiet="gluten_free">ללא גלוטן</button></div>
       <div class="fgrid"></div>
@@ -3632,7 +3633,7 @@ var Matching = (() => {
     }
     const fs = fsec.querySelector('.fsuggest')
     const fsStatus = fs?.querySelector('.fsstatus')
-    const FS = {"title":"הצעה איפה לאכול","ph":"מה בא לך? למשל: ארוחת ערב טבעונית עם משלוח","go":"הציעו לי","thinking":"מחפשים מה מתאים…","none":"לא מצאנו משהו שמתאים טוב. נסו במילים אחרות.","fail":"לא הצלחנו כרגע. נסו שוב עוד מעט.","for":"הצעות ל:","all":"הצגת הכול","presets":["ארוחת ערב טבעונית","צהריים זול ומהיר","משהו מתוק לקינוח","ארוחת בוקר בריאה","אוכל ביתי עם משלוח","ללא גלוטן"]}
+    const FS = {"title":"הצעה איפה לאכול","ph":"מה בא לך? למשל: ארוחת ערב טבעונית עם משלוח","go":"הציעו לי","thinking":"מחפשים מה מתאים…","none":"לא מצאנו משהו שמתאים טוב. נסו במילים אחרות.","noneTitle":"לא נמצאה התאמה","noneFor":"לא מצאנו מקום שמתאים טוב ל:","noneTry":"נסו לנסח אחרת, או לבקש משהו כללי יותר.","fail":"לא הצלחנו כרגע. נסו שוב עוד מעט.","for":"הצעות ל:","all":"הצגת הכול","presets":["ארוחת ערב טבעונית","צהריים זול ומהיר","משהו מתוק לקינוח","ארוחת בוקר בריאה","אוכל ביתי עם משלוח","ללא גלוטן"]}
     const fsSay = (html) => { fsStatus.hidden = !html; fsStatus.innerHTML = html || '' }
     const fsOff = () => { if (!fPick) return; fPick = null; fsSay(''); fsOn(); draw() }
     // The Suggest button coloured while it works and while its suggestions are shown
@@ -3651,7 +3652,12 @@ var Matching = (() => {
           const res = await fetch("https://grom.tail08781e.ts.net/food/suggest", { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify({ calendar: 1, q }) })
           const picks = res.ok ? (await res.json()).picks : null
           if (!picks) throw new Error(res.status)
-          if (!picks.length) { fPick = null; fsOn(); draw(); fsSay(fEsc(FS.none)) } else {
+          if (!picks.length) {
+            // Nothing fits: say so in a popup, and leave the list as it is
+            fPick = null; fsOn(); draw(); fsSay('')
+            const dlg = fsec.querySelector('.fsnone')
+            if (dlg?.showModal) { dlg.querySelector('.fsnone-q').textContent = q; dlg.showModal() } else fsSay(fEsc(FS.none))
+          } else {
             fPick = { q, picks }
             fsOn()
             draw()

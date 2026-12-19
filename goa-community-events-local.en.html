@@ -1968,6 +1968,7 @@ The simplest is to go to the app <a href="https://tinyurl.com/3k3r88dt" target="
         <div class="chips fspresets"><button class="chip" type="button" data-fspreset>Vegan dinner</button><button class="chip" type="button" data-fspreset>Cheap, quick lunch</button><button class="chip" type="button" data-fspreset>Something sweet for dessert</button><button class="chip" type="button" data-fspreset>Healthy breakfast</button><button class="chip" type="button" data-fspreset>Home cooking with delivery</button><button class="chip" type="button" data-fspreset>Gluten-free</button></div>
         <p class="fsstatus" role="status" hidden></p>
       </form>
+      <dialog class="add-mobile fsnone" aria-labelledby="fsnone-title"><h2 id="fsnone-title">🍽️ No match found</h2><p>No place fits this well: <b class="fsnone-q" dir="auto"></b></p><p>Try other words, or ask for something broader.</p><form method="dialog"><button>Got it</button></form></dialog>
       <div class="mcats chips"><button class="chip" type="button" aria-pressed="true" data-fcat="">All</button><button class="chip" type="button" aria-pressed="false" data-fcat="bread">Bread and challah</button><button class="chip" type="button" aria-pressed="false" data-fcat="cakes">Cakes and sweets</button><button class="chip" type="button" aria-pressed="false" data-fcat="meals">Meals</button><button class="chip" type="button" aria-pressed="false" data-fcat="snacks">Snacks and spreads</button><button class="chip" type="button" aria-pressed="false" data-fcat="drinks">Drinks</button><button class="chip" type="button" aria-pressed="false" data-fcat="produce">Eggs, produce, dairy</button></div>
       <div class="mcats chips" role="group" aria-label="Diet"><span class="label">Diet:</span><button class="chip" type="button" aria-pressed="true" data-fdiet="">All</button><button class="chip" type="button" aria-pressed="false" data-fdiet="vegan">Vegan</button><button class="chip" type="button" aria-pressed="false" data-fdiet="gluten_free">Gluten-free</button></div>
       <div class="fgrid"></div>
@@ -3633,7 +3634,7 @@ var Matching = (() => {
     }
     const fs = fsec.querySelector('.fsuggest')
     const fsStatus = fs?.querySelector('.fsstatus')
-    const FS = {"title":"Suggest where to eat","ph":"What do you feel like? e.g. a vegan dinner with delivery","go":"Suggest","thinking":"Looking for what fits…","none":"Nothing fits well. Try other words.","fail":"Couldn’t do it right now. Try again soon.","for":"Suggestions for:","all":"Show all","presets":["Vegan dinner","Cheap, quick lunch","Something sweet for dessert","Healthy breakfast","Home cooking with delivery","Gluten-free"]}
+    const FS = {"title":"Suggest where to eat","ph":"What do you feel like? e.g. a vegan dinner with delivery","go":"Suggest","thinking":"Looking for what fits…","none":"Nothing fits well. Try other words.","noneTitle":"No match found","noneFor":"No place fits this well:","noneTry":"Try other words, or ask for something broader.","fail":"Couldn’t do it right now. Try again soon.","for":"Suggestions for:","all":"Show all","presets":["Vegan dinner","Cheap, quick lunch","Something sweet for dessert","Healthy breakfast","Home cooking with delivery","Gluten-free"]}
     const fsSay = (html) => { fsStatus.hidden = !html; fsStatus.innerHTML = html || '' }
     const fsOff = () => { if (!fPick) return; fPick = null; fsSay(''); fsOn(); draw() }
     // The Suggest button coloured while it works and while its suggestions are shown
@@ -3652,7 +3653,12 @@ var Matching = (() => {
           const res = await fetch("https://grom.tail08781e.ts.net/food/suggest", { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify({ calendar: 1, q }) })
           const picks = res.ok ? (await res.json()).picks : null
           if (!picks) throw new Error(res.status)
-          if (!picks.length) { fPick = null; fsOn(); draw(); fsSay(fEsc(FS.none)) } else {
+          if (!picks.length) {
+            // Nothing fits: say so in a popup, and leave the list as it is
+            fPick = null; fsOn(); draw(); fsSay('')
+            const dlg = fsec.querySelector('.fsnone')
+            if (dlg?.showModal) { dlg.querySelector('.fsnone-q').textContent = q; dlg.showModal() } else fsSay(fEsc(FS.none))
+          } else {
             fPick = { q, picks }
             fsOn()
             draw()
