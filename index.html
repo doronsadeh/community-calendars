@@ -535,6 +535,13 @@
   .fspresets { margin-top: 8px; }
   .fsstatus { margin: 8px 0 0; font-size: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .fsstatus[hidden] { display: none; }
+  .fsuggest.soon { position: relative; cursor: not-allowed; }
+  .fsuggest.soon > * { opacity: .5; filter: grayscale(1); pointer-events: none; }
+  .fsuggest.soon .fslabel { opacity: 1; filter: none; }
+  .fssoon { font-size: 12px; font-weight: 700; background: var(--mango); color: var(--mango-fg); border-radius: 999px; padding: 1px 8px; margin-inline-start: 6px; vertical-align: middle; }
+  .fsuggest.soon::after { content: attr(data-soon); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(.9); background: var(--sea); color: var(--sea-fg); font-weight: 700; padding: 6px 14px; border-radius: 999px; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .5); opacity: 0; transition: opacity .15s, transform .15s; pointer-events: none; white-space: nowrap; }
+  .fsuggest.soon:hover::after, .fsuggest.soon:focus-visible::after { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .fsuggest.soon:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .fspin { width: 18px; height: 18px; flex: none; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--sea) 20%, transparent); border-top-color: var(--mango); animation: fspin .8s linear infinite; }
   @keyframes fspin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .fspin { animation-duration: 2.4s; } }

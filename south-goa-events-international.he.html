@@ -542,6 +542,13 @@
   .fspresets { margin-top: 8px; }
   .fsstatus { margin: 8px 0 0; font-size: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .fsstatus[hidden] { display: none; }
+  .fsuggest.soon { position: relative; cursor: not-allowed; }
+  .fsuggest.soon > * { opacity: .5; filter: grayscale(1); pointer-events: none; }
+  .fsuggest.soon .fslabel { opacity: 1; filter: none; }
+  .fssoon { font-size: 12px; font-weight: 700; background: var(--mango); color: var(--mango-fg); border-radius: 999px; padding: 1px 8px; margin-inline-start: 6px; vertical-align: middle; }
+  .fsuggest.soon::after { content: attr(data-soon); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(.9); background: var(--sea); color: var(--sea-fg); font-weight: 700; padding: 6px 14px; border-radius: 999px; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .5); opacity: 0; transition: opacity .15s, transform .15s; pointer-events: none; white-space: nowrap; }
+  .fsuggest.soon:hover::after, .fsuggest.soon:focus-visible::after { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .fsuggest.soon:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .fspin { width: 18px; height: 18px; flex: none; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--sea) 20%, transparent); border-top-color: var(--mango); animation: fspin .8s linear infinite; }
   @keyframes fspin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .fspin { animation-duration: 2.4s; } }
@@ -764,12 +771,13 @@
   <section class="food" aria-label="אוכל בקהילה: מבשלים, אופים, מסעדות ובתי קפה">
       <h2>אוכל בקהילה: מבשלים, אופים, מסעדות ובתי קפה<button class="addbtn" type="button" data-additem="food">＋ הוספת אוכל</button></h2>
       <p class="frecent"></p>
-      <form class="fsuggest">
-        <label class="fslabel" for="fsq">🍽️ הצעה איפה לאכול</label>
-        <div class="fsrow"><input id="fsq" type="text" maxlength="200" autocomplete="off" enterkeyhint="search" dir="auto" placeholder="מה בא לך? למשל: ארוחת ערב טבעונית עם משלוח"><button type="submit" class="fsgo" aria-pressed="false">✨ הציעו לי</button></div>
-        <div class="chips fspresets"><button class="chip" type="button" data-fspreset>ארוחת ערב טבעונית</button><button class="chip" type="button" data-fspreset>צהריים זול ומהיר</button><button class="chip" type="button" data-fspreset>משהו מתוק לקינוח</button><button class="chip" type="button" data-fspreset>ארוחת בוקר בריאה</button><button class="chip" type="button" data-fspreset>אוכל ביתי עם משלוח</button><button class="chip" type="button" data-fspreset>ללא גלוטן</button></div>
+      <form class="fsuggest soon" aria-disabled="true" data-soon="⏳ בקרוב" title="בקרוב" tabindex="0" role="button" aria-label="הצעה איפה לאכול: בקרוב">
+        <label class="fslabel" for="fsq">🍽️ הצעה איפה לאכול <span class="fssoon">בקרוב</span></label>
+        <div class="fsrow"><input id="fsq" type="text" maxlength="200" autocomplete="off" enterkeyhint="search" dir="auto" placeholder="מה בא לך? למשל: ארוחת ערב טבעונית עם משלוח" readonly tabindex="-1"><button type="submit" class="fsgo" aria-pressed="false" tabindex="-1">✨ הציעו לי</button></div>
+        <div class="chips fspresets"><button class="chip" type="button" data-fspreset tabindex="-1">ארוחת ערב טבעונית</button><button class="chip" type="button" data-fspreset tabindex="-1">צהריים זול ומהיר</button><button class="chip" type="button" data-fspreset tabindex="-1">משהו מתוק לקינוח</button><button class="chip" type="button" data-fspreset tabindex="-1">ארוחת בוקר בריאה</button><button class="chip" type="button" data-fspreset tabindex="-1">אוכל ביתי עם משלוח</button><button class="chip" type="button" data-fspreset tabindex="-1">ללא גלוטן</button></div>
         <p class="fsstatus" role="status" hidden></p>
       </form>
+      <dialog class="add-mobile fssoondlg" aria-labelledby="fssoon-title"><h2 id="fssoon-title">⏳ בקרוב</h2><p>הצעות חכמות איפה לאכול יגיעו בקרוב. בינתיים אפשר לחפש בתיבת החיפוש למעלה, או לסנן לפי סוג אוכל ותזונה.</p><form method="dialog"><button>הבנתי</button></form></dialog>
       <dialog class="add-mobile fsnone" aria-labelledby="fsnone-title"><h2 id="fsnone-title">🍽️ לא נמצאה התאמה</h2><p>לא מצאנו מקום שמתאים טוב ל: <b class="fsnone-q" dir="auto"></b></p><p>נסו לנסח אחרת, או לבקש משהו כללי יותר.</p><form method="dialog"><button>הבנתי</button></form></dialog>
       <div class="mcats chips"><button class="chip" type="button" aria-pressed="true" data-fcat="">הכול</button><button class="chip" type="button" aria-pressed="false" data-fcat="bread">לחם וחלות</button><button class="chip" type="button" aria-pressed="false" data-fcat="cakes">עוגות ומתוקים</button><button class="chip" type="button" aria-pressed="false" data-fcat="meals">ארוחות</button><button class="chip" type="button" aria-pressed="false" data-fcat="snacks">חטיפים וממרחים</button><button class="chip" type="button" aria-pressed="false" data-fcat="drinks">משקאות</button><button class="chip" type="button" aria-pressed="false" data-fcat="produce">ביצים, תוצרת וחלב</button></div>
       <div class="mcats chips" role="group" aria-label="תזונה"><span class="label">תזונה:</span><button class="chip" type="button" aria-pressed="true" data-fdiet="">הכול</button><button class="chip" type="button" aria-pressed="false" data-fdiet="vegan">טבעוני</button><button class="chip" type="button" aria-pressed="false" data-fdiet="gluten_free">ללא גלוטן</button></div>
@@ -2426,13 +2434,20 @@ var Matching = (() => {
     }
     const fs = fsec.querySelector('.fsuggest')
     const fsStatus = fs?.querySelector('.fsstatus')
-    const FS = {"title":"הצעה איפה לאכול","ph":"מה בא לך? למשל: ארוחת ערב טבעונית עם משלוח","go":"הציעו לי","thinking":"מחפשים מה מתאים…","none":"לא מצאנו משהו שמתאים טוב. נסו במילים אחרות.","noneTitle":"לא נמצאה התאמה","noneFor":"לא מצאנו מקום שמתאים טוב ל:","noneTry":"נסו לנסח אחרת, או לבקש משהו כללי יותר.","fail":"לא הצלחנו כרגע. נסו שוב עוד מעט.","for":"הצעות ל:","all":"הצגת הכול","presets":["ארוחת ערב טבעונית","צהריים זול ומהיר","משהו מתוק לקינוח","ארוחת בוקר בריאה","אוכל ביתי עם משלוח","ללא גלוטן"]}
+    const FS = {"title":"הצעה איפה לאכול","ph":"מה בא לך? למשל: ארוחת ערב טבעונית עם משלוח","go":"הציעו לי","thinking":"מחפשים מה מתאים…","none":"לא מצאנו משהו שמתאים טוב. נסו במילים אחרות.","soon":"בקרוב","soonText":"הצעות חכמות איפה לאכול יגיעו בקרוב. בינתיים אפשר לחפש בתיבת החיפוש למעלה, או לסנן לפי סוג אוכל ותזונה.","noneTitle":"לא נמצאה התאמה","noneFor":"לא מצאנו מקום שמתאים טוב ל:","noneTry":"נסו לנסח אחרת, או לבקש משהו כללי יותר.","fail":"לא הצלחנו כרגע. נסו שוב עוד מעט.","for":"הצעות ל:","all":"הצגת הכול","presets":["ארוחת ערב טבעונית","צהריים זול ומהיר","משהו מתוק לקינוח","ארוחת בוקר בריאה","אוכל ביתי עם משלוח","ללא גלוטן"]}
     const fsSay = (html) => { fsStatus.hidden = !html; fsStatus.innerHTML = html || '' }
     const fsOff = () => { if (!fPick) return; fPick = null; fsSay(''); fsOn(); draw() }
     // The Suggest button coloured while it works and while its suggestions are shown
     const fsOn = () => fs?.querySelector('.fsgo').setAttribute('aria-pressed', String(!!fPick))
     SEARCH.food = (ts) => { fTerms = ts; if (ts.length) { fPick = null; if (fs) { fsSay(''); fsOn() } } return draw() }
-    if (fs) {
+    // Not open yet ("Coming soon"): greyed out, and a tap or Enter on it says so
+    if (fs?.classList.contains('soon')) {
+      const dlg = fsec.querySelector('.fssoondlg')
+      const soon = (e) => { e.preventDefault(); document.activeElement?.blur?.(); dlg?.showModal ? dlg.showModal() : alert(FS.soon) }
+      fs.addEventListener('click', soon)
+      fs.addEventListener('submit', soon)
+      fs.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') soon(e) })
+    } else if (fs) {
       const input = fs.querySelector('input'), go = fs.querySelector('.fsgo')
       fs.addEventListener('submit', async (e) => {
         e.preventDefault()

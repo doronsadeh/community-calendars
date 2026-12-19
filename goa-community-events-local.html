@@ -542,6 +542,13 @@
   .fspresets { margin-top: 8px; }
   .fsstatus { margin: 8px 0 0; font-size: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .fsstatus[hidden] { display: none; }
+  .fsuggest.soon { position: relative; cursor: not-allowed; }
+  .fsuggest.soon > * { opacity: .5; filter: grayscale(1); pointer-events: none; }
+  .fsuggest.soon .fslabel { opacity: 1; filter: none; }
+  .fssoon { font-size: 12px; font-weight: 700; background: var(--mango); color: var(--mango-fg); border-radius: 999px; padding: 1px 8px; margin-inline-start: 6px; vertical-align: middle; }
+  .fsuggest.soon::after { content: attr(data-soon); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(.9); background: var(--sea); color: var(--sea-fg); font-weight: 700; padding: 6px 14px; border-radius: 999px; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .5); opacity: 0; transition: opacity .15s, transform .15s; pointer-events: none; white-space: nowrap; }
+  .fsuggest.soon:hover::after, .fsuggest.soon:focus-visible::after { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .fsuggest.soon:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .fspin { width: 18px; height: 18px; flex: none; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--sea) 20%, transparent); border-top-color: var(--mango); animation: fspin .8s linear infinite; }
   @keyframes fspin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .fspin { animation-duration: 2.4s; } }
@@ -614,7 +621,7 @@
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) gcEvent('open/app/' + GC_PAGE, 'Opened in the app')
 </script>
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<meta name="qa-version" content="8f71d0bb1c03">
+<meta name="qa-version" content="29b6233df7ee">
 <meta name="events-version" content="bde5616f1ef2">
 <script>try { const s = sessionStorage.getItem('swipe-in'); if (s) { document.documentElement.dataset.swipeIn = s; addEventListener('DOMContentLoaded', () => setTimeout(() => { sessionStorage.removeItem('swipe-in'); delete document.documentElement.dataset.swipeIn }, 400)) } } catch {}</script>
 <link rel="alternate" hreflang="en" href="goa-community-events-local.en.html">
@@ -654,7 +661,7 @@
       <div class="evlist" hidden></div>
     </div>
     <aside aria-label="השאלות הנפוצות">
-      <div class="chips"><button class="chip" aria-pressed="true" data-cat="">הכול</button><button class="chip" aria-pressed="false" data-cat="אוכל">אוכל</button><button class="chip" aria-pressed="false" data-cat="שירותים">שירותים</button><button class="chip" aria-pressed="false" data-cat="אירועים">אירועים</button><button class="chip" aria-pressed="false" data-cat="קניות">קניות</button><button class="chip" aria-pressed="false" data-cat="תחבורה">תחבורה</button><button class="chip" aria-pressed="false" data-cat="מקומות">מקומות</button><button class="chip" aria-pressed="false" data-cat="Community">Community</button><button class="chip" aria-pressed="false" data-cat="פעילויות">פעילויות</button><button class="chip" aria-pressed="false" data-cat="Animals">Animals</button><button class="chip" aria-pressed="false" data-cat="ילדים">ילדים</button></div>
+      <div class="chips"><button class="chip" aria-pressed="true" data-cat="">הכול</button><button class="chip" aria-pressed="false" data-cat="אוכל">אוכל</button><button class="chip" aria-pressed="false" data-cat="אירועים">אירועים</button><button class="chip" aria-pressed="false" data-cat="שירותים">שירותים</button><button class="chip" aria-pressed="false" data-cat="קניות">קניות</button><button class="chip" aria-pressed="false" data-cat="תחבורה">תחבורה</button><button class="chip" aria-pressed="false" data-cat="מקומות">מקומות</button><button class="chip" aria-pressed="false" data-cat="Community">Community</button><button class="chip" aria-pressed="false" data-cat="פעילויות">פעילויות</button><button class="chip" aria-pressed="false" data-cat="Animals">Animals</button><button class="chip" aria-pressed="false" data-cat="ילדים">ילדים</button></div>
       <p class="qrecent">נוספו לאחרונה: <a href="#q-186" dir="auto" data-qgo>איך אפשר להזמין מהקאו קורנר (Cow Corner) או ליצור איתם קשר, למשל לאיסוף עצמי?</a> · <a href="#q-185" dir="auto" data-qgo>איפה אפשר למצוא קבוצת ווטסאפ לאזור קראבי בתאילנד?</a> · <a href="#q-184" dir="auto" data-qgo>האם המוקד הרפואי בצאודי פתוח 24/7 ועד איזו שעה הוא פתוח?</a></p>
       <div class="topicbar" hidden><span>שאלות על: <b dir="auto"></b></span><button type="button" class="chip" data-cleartopic>✕ כל השאלות</button></div>
       <div class="scroll">
@@ -664,6 +671,14 @@
       <p class="answer" dir="auto">הומלץ על Mango Tree באגאטור, עם הפיש אנד צ&#39;יפס שתואר כטעים ביותר בהודו. סיוון שלחה קישור לאינסטגרם של kulfi_shivani. מירב הפנתה לקבוצת &quot;הפודיז&quot; להמלצות על מסעדות ודאבות, שבה מוצמדת מפת גוגל עם מקומות מומלצים (הקישור לקבוצה נמצא בקבוצה, אפשר לשאול שם). בנוסף, מיכל המליצה על Nireas בפאלולים (השואל כבר הכיר את המקום וחיפש משהו נוסף). מיכל גם שיתפה קישור ללוח של הקהילה עם מקומות לאכול או להזמין מהם, מדורג לפי המלצות הקהילה: <a href="https://doronsadeh.github.io/community-calendars/goa-community-events-israel.html." target="_blank" rel="noopener noreferrer">https://doronsadeh.github.io/community-calendars/goa-community-events-israel.html.</a> ג&#39;ונתן המליץ גם על Cuba בפאלולים (אוכל מקומי, לא קובני). ג&#39;ונתן זק הציע להעדיף מסעדות עם שלט שאינו בעברית, והזכיר את CUBA (אוכל הודי מעולה) ואת Nirass שאנשים מאוד אוהבים. shani Bar Ness המליצה על אודופי לאוכל הודי ודגים, ועל ארט ריזורט. לגבי הקאו קורנר: ג&#39;ונתן זק אמר שהם עושים הכל טעים והיה סומך עליהם בהכל, אבל לא ניסה שם אוכל הודי. גולש אחר הזמין משלוח מקאו קורנר, והצ&#39;יקן מסאלה שלהם היה הכי טעים שאכל באזור עד כה; המנה לא צילמה טוב, גם במקום וגם במשלוח, אבל הטעם מעולה.</p>
       <div class="src">👥 מהקבוצה <a href="https://chat.whatsapp.com/HKqb0QRu17qFqOSV4A1kmv" target="_blank" rel="noopener" dir="auto" title="פתיחת הקבוצה בוואטסאפ או הצטרפות אליה" data-goatcounter-click="group/goa-community-events-local.html" data-goatcounter-title="Group link">הקהילה! חיים בדרום גואה❤</a>, <a href="https://chat.whatsapp.com/BCxVxvyCifSINIEi5RabcF" target="_blank" rel="noopener" dir="auto" title="פתיחת הקבוצה בוואטסאפ או הצטרפות אליה" data-goatcounter-click="group/goa-community-events-local.html" data-goatcounter-title="Group link">פודיז דרום גואה - המלצות על כל מה שטעים</a></div>
       <div class="meta">נשאלה 5 פעמים · אוכל · עודכנה 15 בדצמ׳ 2026<button class="share" type="button" data-share data-goatcounter-click="share/goa-community-events-local.html" data-goatcounter-title="Copy question link">🔗 העתקת קישור</button></div>
+      
+    </details>
+    <details id="q-6" data-cat="אירועים" data-asked="4">
+      <summary><span dir="auto">איפה אפשר למצוא את הקישור ליומן האירועים של הקבוצות בגואה?</span></summary>
+      <p class="answer" dir="auto">הקישורים: להוספה ליומן גוגל שלכם <a href="https://tinyurl.com/goa-events" target="_blank" rel="noopener noreferrer">https://tinyurl.com/goa-events</a> ולצפייה בלבד <a href="https://tinyurl.com/goa-events-view" target="_blank" rel="noopener noreferrer">https://tinyurl.com/goa-events-view</a> . יש יומן נפרד לכל קבוצת קבוצות. יש שני יומני גוגל שאפשר להוסיף, אחד של הקבוצות הבינלאומיות ואחד של הישראלים. 
+הכי פשוט לגלוש לאפליקציה <a href="https://tinyurl.com/3k3r88dt" target="_blank" rel="noopener noreferrer">https://tinyurl.com/3k3r88dt</a> שממנה אפשר להתקין את היומן, ולא רק (לוח שאלות, יד שניה, חיפוש מגורים וכו&#39;). בנוסף, דורון סדה שיתף קישור לאתר שמרכז אירועים, שאלות, מגורים (דירות וסאבלט), יד שנייה ואוכל מקבוצות הקהילה בגואה: <a href="https://doronsadeh.github.io/community-calendars/goa-community-events-local.html" target="_blank" rel="noopener noreferrer">https://doronsadeh.github.io/community-calendars/goa-community-events-local.html</a></p>
+      <div class="src">👥 מהקבוצה <a href="https://chat.whatsapp.com/L32a0OvI3Zy0q2QsAxZN1m" target="_blank" rel="noopener" dir="auto" title="פתיחת הקבוצה בוואטסאפ או הצטרפות אליה" data-goatcounter-click="group/goa-community-events-local.html" data-goatcounter-title="Group link">דירות וסאבלטים דרום גואה</a>, <a href="https://chat.whatsapp.com/HKqb0QRu17qFqOSV4A1kmv" target="_blank" rel="noopener" dir="auto" title="פתיחת הקבוצה בוואטסאפ או הצטרפות אליה" data-goatcounter-click="group/goa-community-events-local.html" data-goatcounter-title="Group link">הקהילה! חיים בדרום גואה❤</a></div>
+      <div class="meta">נשאלה 4 פעמים · אירועים · עודכנה 19 בדצמ׳ 2026<button class="share" type="button" data-share data-goatcounter-click="share/goa-community-events-local.html" data-goatcounter-title="Copy question link">🔗 העתקת קישור</button></div>
       
     </details>
     <details id="q-98" data-cat="שירותים" data-asked="3">
@@ -685,14 +700,6 @@
       <p class="answer" dir="auto">הוצעו כמה מקומות: Cow Corner (לפי מה ששמעו, לא נבדק), Kanvas בפאלולים, ו-Nest שם יש סטייק טוב (גם בלי שומן, ואפשר לבקש משהו אחר). ג&#39;ונתן כתב שיש שם רק חזיר ועוף, אבל לא ברור לאיזה מקום התכוון. על Nest בדרום פאלולים: הסטייק טוב אבל רזה ונטול שומן, ואפשר לנסות לבקש משהו אחר. להגעה נכנסים בדרך שיוצאת מאזור ה-9pm והמנדלה עד האזור שמקביל לים, ובפנייה שם יש מסאג&#39; וחניה ומשם נכנסים ישר ל-Nest. גם בקאלה בהייה (Kala Bhaiya) יש או היה סטייק (גליה הצמחונית שמעה המלצות, וכדאי לבדוק שהוא עדיין בתפריט). אביב אישר שיש שם, אבל לטעמו הוא פחות מעניין מזה של Nest. לפי OM, Kanvas ונאדה ברהמה הם אותו מקום עם אותם בעלים ואותו תפריט, כך ש-Kanvas אינו מקום נוסף באמת. לגבי קבב או בשר פרה באזור פאלולים: אביב ענה שיש סטייק ופילה, ורוזי הוסיפה שגם מוטון ובאפלו זורמים. לא ננקב שם של מסעדה. בנוסף, מקום מומלץ לבשר נמצא באגונדה (לא בפאלולים), ומומלץ ללכת בימי ראשון. בפאלולים יש את בלה, עם סטייק פילה חביב.</p>
       <div class="src">👥 מהקבוצה <a href="https://chat.whatsapp.com/HKqb0QRu17qFqOSV4A1kmv" target="_blank" rel="noopener" dir="auto" title="פתיחת הקבוצה בוואטסאפ או הצטרפות אליה" data-goatcounter-click="group/goa-community-events-local.html" data-goatcounter-title="Group link">הקהילה! חיים בדרום גואה❤</a>, <a href="https://chat.whatsapp.com/BCxVxvyCifSINIEi5RabcF" target="_blank" rel="noopener" dir="auto" title="פתיחת הקבוצה בוואטסאפ או הצטרפות אליה" data-goatcounter-click="group/goa-community-events-local.html" data-goatcounter-title="Group link">פודיז דרום גואה - המלצות על כל מה שטעים</a></div>
       <div class="meta">נשאלה 3 פעמים · אוכל · עודכנה 15 בדצמ׳ 2026<button class="share" type="button" data-share data-goatcounter-click="share/goa-community-events-local.html" data-goatcounter-title="Copy question link">🔗 העתקת קישור</button></div>
-      
-    </details>
-    <details id="q-6" data-cat="אירועים" data-asked="3">
-      <summary><span dir="auto">איפה אפשר למצוא את הקישור ליומן האירועים של הקבוצות בגואה?</span></summary>
-      <p class="answer" dir="auto">הקישורים: להוספה ליומן גוגל שלכם <a href="https://tinyurl.com/goa-events" target="_blank" rel="noopener noreferrer">https://tinyurl.com/goa-events</a> ולצפייה בלבד <a href="https://tinyurl.com/goa-events-view" target="_blank" rel="noopener noreferrer">https://tinyurl.com/goa-events-view</a> . יש יומן נפרד לכל קבוצת קבוצות. יש שני יומני גוגל שאפשר להוסיף, אחד של הקבוצות הבינלאומיות ואחד של הישראלים. 
-הכי פשוט לגלוש לאפליקציה <a href="https://tinyurl.com/3k3r88dt" target="_blank" rel="noopener noreferrer">https://tinyurl.com/3k3r88dt</a> שממנה אפשר להתקין את היומן, ולא רק (לוח שאלות, יד שניה, חיפוש מגורים וכו&#39;)</p>
-      <div class="src">👥 מהקבוצה <a href="https://chat.whatsapp.com/HKqb0QRu17qFqOSV4A1kmv" target="_blank" rel="noopener" dir="auto" title="פתיחת הקבוצה בוואטסאפ או הצטרפות אליה" data-goatcounter-click="group/goa-community-events-local.html" data-goatcounter-title="Group link">הקהילה! חיים בדרום גואה❤</a></div>
-      <div class="meta">נשאלה 3 פעמים · אירועים · עודכנה 15 בדצמ׳ 2026<button class="share" type="button" data-share data-goatcounter-click="share/goa-community-events-local.html" data-goatcounter-title="Copy question link">🔗 העתקת קישור</button></div>
       
     </details>
     <details id="q-183" data-cat="קניות" data-asked="2">
@@ -1961,12 +1968,13 @@
   <section class="food" aria-label="אוכל בקהילה: מבשלים, אופים, מסעדות ובתי קפה">
       <h2>אוכל בקהילה: מבשלים, אופים, מסעדות ובתי קפה<button class="addbtn" type="button" data-additem="food">＋ הוספת אוכל</button></h2>
       <p class="frecent"></p>
-      <form class="fsuggest">
-        <label class="fslabel" for="fsq">🍽️ הצעה איפה לאכול</label>
-        <div class="fsrow"><input id="fsq" type="text" maxlength="200" autocomplete="off" enterkeyhint="search" dir="auto" placeholder="מה בא לך? למשל: ארוחת ערב טבעונית עם משלוח"><button type="submit" class="fsgo" aria-pressed="false">✨ הציעו לי</button></div>
-        <div class="chips fspresets"><button class="chip" type="button" data-fspreset>ארוחת ערב טבעונית</button><button class="chip" type="button" data-fspreset>צהריים זול ומהיר</button><button class="chip" type="button" data-fspreset>משהו מתוק לקינוח</button><button class="chip" type="button" data-fspreset>ארוחת בוקר בריאה</button><button class="chip" type="button" data-fspreset>אוכל ביתי עם משלוח</button><button class="chip" type="button" data-fspreset>ללא גלוטן</button></div>
+      <form class="fsuggest soon" aria-disabled="true" data-soon="⏳ בקרוב" title="בקרוב" tabindex="0" role="button" aria-label="הצעה איפה לאכול: בקרוב">
+        <label class="fslabel" for="fsq">🍽️ הצעה איפה לאכול <span class="fssoon">בקרוב</span></label>
+        <div class="fsrow"><input id="fsq" type="text" maxlength="200" autocomplete="off" enterkeyhint="search" dir="auto" placeholder="מה בא לך? למשל: ארוחת ערב טבעונית עם משלוח" readonly tabindex="-1"><button type="submit" class="fsgo" aria-pressed="false" tabindex="-1">✨ הציעו לי</button></div>
+        <div class="chips fspresets"><button class="chip" type="button" data-fspreset tabindex="-1">ארוחת ערב טבעונית</button><button class="chip" type="button" data-fspreset tabindex="-1">צהריים זול ומהיר</button><button class="chip" type="button" data-fspreset tabindex="-1">משהו מתוק לקינוח</button><button class="chip" type="button" data-fspreset tabindex="-1">ארוחת בוקר בריאה</button><button class="chip" type="button" data-fspreset tabindex="-1">אוכל ביתי עם משלוח</button><button class="chip" type="button" data-fspreset tabindex="-1">ללא גלוטן</button></div>
         <p class="fsstatus" role="status" hidden></p>
       </form>
+      <dialog class="add-mobile fssoondlg" aria-labelledby="fssoon-title"><h2 id="fssoon-title">⏳ בקרוב</h2><p>הצעות חכמות איפה לאכול יגיעו בקרוב. בינתיים אפשר לחפש בתיבת החיפוש למעלה, או לסנן לפי סוג אוכל ותזונה.</p><form method="dialog"><button>הבנתי</button></form></dialog>
       <dialog class="add-mobile fsnone" aria-labelledby="fsnone-title"><h2 id="fsnone-title">🍽️ לא נמצאה התאמה</h2><p>לא מצאנו מקום שמתאים טוב ל: <b class="fsnone-q" dir="auto"></b></p><p>נסו לנסח אחרת, או לבקש משהו כללי יותר.</p><form method="dialog"><button>הבנתי</button></form></dialog>
       <div class="mcats chips"><button class="chip" type="button" aria-pressed="true" data-fcat="">הכול</button><button class="chip" type="button" aria-pressed="false" data-fcat="bread">לחם וחלות</button><button class="chip" type="button" aria-pressed="false" data-fcat="cakes">עוגות ומתוקים</button><button class="chip" type="button" aria-pressed="false" data-fcat="meals">ארוחות</button><button class="chip" type="button" aria-pressed="false" data-fcat="snacks">חטיפים וממרחים</button><button class="chip" type="button" aria-pressed="false" data-fcat="drinks">משקאות</button><button class="chip" type="button" aria-pressed="false" data-fcat="produce">ביצים, תוצרת וחלב</button></div>
       <div class="mcats chips" role="group" aria-label="תזונה"><span class="label">תזונה:</span><button class="chip" type="button" aria-pressed="true" data-fdiet="">הכול</button><button class="chip" type="button" aria-pressed="false" data-fdiet="vegan">טבעוני</button><button class="chip" type="button" aria-pressed="false" data-fdiet="gluten_free">ללא גלוטן</button></div>
@@ -3633,13 +3641,20 @@ var Matching = (() => {
     }
     const fs = fsec.querySelector('.fsuggest')
     const fsStatus = fs?.querySelector('.fsstatus')
-    const FS = {"title":"הצעה איפה לאכול","ph":"מה בא לך? למשל: ארוחת ערב טבעונית עם משלוח","go":"הציעו לי","thinking":"מחפשים מה מתאים…","none":"לא מצאנו משהו שמתאים טוב. נסו במילים אחרות.","noneTitle":"לא נמצאה התאמה","noneFor":"לא מצאנו מקום שמתאים טוב ל:","noneTry":"נסו לנסח אחרת, או לבקש משהו כללי יותר.","fail":"לא הצלחנו כרגע. נסו שוב עוד מעט.","for":"הצעות ל:","all":"הצגת הכול","presets":["ארוחת ערב טבעונית","צהריים זול ומהיר","משהו מתוק לקינוח","ארוחת בוקר בריאה","אוכל ביתי עם משלוח","ללא גלוטן"]}
+    const FS = {"title":"הצעה איפה לאכול","ph":"מה בא לך? למשל: ארוחת ערב טבעונית עם משלוח","go":"הציעו לי","thinking":"מחפשים מה מתאים…","none":"לא מצאנו משהו שמתאים טוב. נסו במילים אחרות.","soon":"בקרוב","soonText":"הצעות חכמות איפה לאכול יגיעו בקרוב. בינתיים אפשר לחפש בתיבת החיפוש למעלה, או לסנן לפי סוג אוכל ותזונה.","noneTitle":"לא נמצאה התאמה","noneFor":"לא מצאנו מקום שמתאים טוב ל:","noneTry":"נסו לנסח אחרת, או לבקש משהו כללי יותר.","fail":"לא הצלחנו כרגע. נסו שוב עוד מעט.","for":"הצעות ל:","all":"הצגת הכול","presets":["ארוחת ערב טבעונית","צהריים זול ומהיר","משהו מתוק לקינוח","ארוחת בוקר בריאה","אוכל ביתי עם משלוח","ללא גלוטן"]}
     const fsSay = (html) => { fsStatus.hidden = !html; fsStatus.innerHTML = html || '' }
     const fsOff = () => { if (!fPick) return; fPick = null; fsSay(''); fsOn(); draw() }
     // The Suggest button coloured while it works and while its suggestions are shown
     const fsOn = () => fs?.querySelector('.fsgo').setAttribute('aria-pressed', String(!!fPick))
     SEARCH.food = (ts) => { fTerms = ts; if (ts.length) { fPick = null; if (fs) { fsSay(''); fsOn() } } return draw() }
-    if (fs) {
+    // Not open yet ("Coming soon"): greyed out, and a tap or Enter on it says so
+    if (fs?.classList.contains('soon')) {
+      const dlg = fsec.querySelector('.fssoondlg')
+      const soon = (e) => { e.preventDefault(); document.activeElement?.blur?.(); dlg?.showModal ? dlg.showModal() : alert(FS.soon) }
+      fs.addEventListener('click', soon)
+      fs.addEventListener('submit', soon)
+      fs.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') soon(e) })
+    } else if (fs) {
       const input = fs.querySelector('input'), go = fs.querySelector('.fsgo')
       fs.addEventListener('submit', async (e) => {
         e.preventDefault()
