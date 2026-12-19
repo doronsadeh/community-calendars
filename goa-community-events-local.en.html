@@ -1965,7 +1965,8 @@ The simplest is to go to the app <a href="https://tinyurl.com/3k3r88dt" target="
 <script>// The housing map, shared by the viewer (served as /housing-map.js) and the public website (inlined by site.mjs).
 // Google Maps when a key is given (GOOGLE_MAPS_KEY), otherwise Leaflet with OpenStreetMap. Both offer the same calls:
 //   const map = await HousingMap.create(element, { key, lang, center: { lat, lng } })
-//   map.set([{ id, lat, lng, color, opacity, title, html }])  draws the markers (an open popup stays open)
+//   map.set([{ id, lat, lng, color, opacity, title, html, person }])  draws the markers (an open popup stays open;
+//     person: a person figure in that colour, for where you are, instead of a dot)
 //   map.fit([{ lat, lng }], maxZoom)   map.show(id, zoom)  centres on a marker (zoomed in to zoom) and opens it
 //   map.close()   map.resize()
 //   map.onPick((lat, lng) => …)  calls back with the spot tapped   map.pin({ lat, lng })  one movable pin there
@@ -1986,6 +1987,12 @@ window.HousingMap = (() => {
     script.onerror = () => { delete loading[src]; reject(new Error("The map couldn't be loaded")) }
     document.head.append(script)
   }))
+
+  // A person figure in a colour, for "where you are" (an SVG image, 28 x 36)
+  const personSvg = (color) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="36" viewBox="0 0 28 36">'
+    + '<g stroke="#fff" stroke-width="2" fill="' + color + '"><circle cx="14" cy="8" r="6"/>'
+    + '<path d="M5 34v-12a9 9 0 0 1 18 0v12z"/></g></svg>')
 
   async function googleMap(el, { key, lang, center }) {
     if (!window.google?.maps?.importLibrary) {
@@ -2017,7 +2024,9 @@ window.HousingMap = (() => {
         for (const it of items) {
           const marker = new Marker({
             map, position: { lat: it.lat, lng: it.lng }, title: it.title,
-            icon: { path: SymbolPath.CIRCLE, scale: 8, fillColor: it.color, fillOpacity: it.opacity ?? 0.95, strokeColor: '#fff', strokeWeight: 2 },
+            icon: it.person ? { url: personSvg(it.color), anchor: new google.maps.Point(14, 34) }
+              : { path: SymbolPath.CIRCLE, scale: 8, fillColor: it.color, fillOpacity: it.opacity ?? 0.95, strokeColor: '#fff', strokeWeight: 2 },
+            zIndex: it.person ? 1000 : undefined,
           })
           marker.addListener('click', () => open(it.id))
           markers.set(it.id, { marker, html: it.html })
@@ -2073,7 +2082,8 @@ window.HousingMap = (() => {
         markers.clear()
         openId = null
         for (const it of items) {
-          const m = L.circleMarker([it.lat, it.lng], { radius: 8, weight: 2, color: '#fff', fillColor: it.color, fillOpacity: it.opacity ?? 0.95 })
+          const m = (it.person ? L.marker([it.lat, it.lng], { icon: L.icon({ iconUrl: personSvg(it.color), iconSize: [28, 36], iconAnchor: [14, 34], popupAnchor: [0, -30] }), zIndexOffset: 1000 })
+            : L.circleMarker([it.lat, it.lng], { radius: 8, weight: 2, color: '#fff', fillColor: it.color, fillOpacity: it.opacity ?? 0.95 }))
             .bindPopup(it.html, { maxWidth: 320 }).bindTooltip(it.title.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), { direction: 'top', offset: [0, -6] })
           m.on('popupopen', () => { openId = it.id })
           m.on('popupclose', () => { if (openId === it.id) openId = null })
@@ -3110,7 +3120,7 @@ window.HousingMap = (() => {
         // Further than a claim reaches (or the phone not located yet): directions there in Google Maps
         : (here ? '<small>' + gEsc(fill(G.away, { d: dist(meters(here, d)) })) + '</small><br>' : '')
           + navBtn(d)) + '</div>' }))
-      .concat(here ? [{ id: 'me', lat: here.lat, lng: here.lng, color: '#1c64c8', title: '📍', html: (() => { const n = shown().filter((d) => near(d) && isOpen(d) && !gotWeek(d.key)).length
+      .concat(here ? [{ id: 'me', lat: here.lat, lng: here.lng, color: '#1c64c8', person: true, title: G.youHere, html: (() => { const n = shown().filter((d) => near(d) && isOpen(d) && !gotWeek(d.key)).length
         return '<div class="hpop" dir="auto"><b>📍 ' + gEsc(G.youHere) + '</b><br><small>' + gEsc(n > 1 ? fill(G.nearHere.n, { n }) : G.nearHere[n]) + '</small></div>' })() }] : [])
     const drawAll = () => { drawMe(); drawList(); drawSets(); if (gmap) gmap.set(gMarkers()) }
     // Centring the map on the phone, showing 5 km around it; the list then follows the map (onMove)
