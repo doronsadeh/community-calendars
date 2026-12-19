@@ -360,6 +360,7 @@
   .game h3 { margin: 22px 0 6px; }
   .gset h4 { margin: 14px 0 8px; font-size: 15px; }
   .gcrowns { margin: 0 0 8px; font-weight: 600; }
+  .glist .grow { cursor: pointer; }
   .gtop { list-style: none; margin: 8px 0; padding: 0; max-width: 520px; }
   .gtop li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; }
   .gtop li:nth-child(odd) { background: color-mix(in srgb, var(--sea) 6%, transparent); }
@@ -1936,7 +1937,8 @@ The simplest is to go to the app <a href="https://tinyurl.com/3k3r88dt" target="
 // Google Maps when a key is given (GOOGLE_MAPS_KEY), otherwise Leaflet with OpenStreetMap. Both offer the same calls:
 //   const map = await HousingMap.create(element, { key, lang, center: { lat, lng } })
 //   map.set([{ id, lat, lng, color, opacity, title, html }])  draws the markers (an open popup stays open)
-//   map.fit([{ lat, lng }], maxZoom)   map.show(id)   map.close()   map.resize()
+//   map.fit([{ lat, lng }], maxZoom)   map.show(id, zoom)  centres on a marker (zoomed in to zoom) and opens it
+//   map.close()   map.resize()
 //   map.onPick((lat, lng) => …)  calls back with the spot tapped   map.pin({ lat, lng })  one movable pin there
 //   map.onMove(() => …)  calls back once the map stops moving   map.bounds()  what's in view: { n, s, e, w }
 window.HousingMap = (() => {
@@ -2001,11 +2003,11 @@ window.HousingMap = (() => {
         map.fitBounds(bounds, 48)
         event.addListenerOnce(map, 'idle', () => { if (map.getZoom() > maxZoom) map.setZoom(maxZoom) })
       },
-      show(id) {
+      show(id, zoom = 14) {
         const m = markers.get(id)
         if (!m) return false
         map.setCenter(m.marker.getPosition())
-        if (map.getZoom() < 14) map.setZoom(14)
+        if (map.getZoom() < zoom) map.setZoom(zoom)
         open(id)
         return true
       },
@@ -2054,10 +2056,10 @@ window.HousingMap = (() => {
       fit(points, maxZoom) {
         if (points.length) map.fitBounds(L.latLngBounds(points.map((p) => [p.lat, p.lng])).pad(0.2), { maxZoom })
       },
-      show(id) {
+      show(id, zoom = 14) {
         const m = markers.get(id)
         if (!m) return false
-        map.setView(m.getLatLng(), Math.max(map.getZoom(), 14))
+        map.setView(m.getLatLng(), Math.max(map.getZoom(), zoom))
         m.openPopup()
         return true
       },
@@ -2110,7 +2112,7 @@ window.HousingMap = (() => {
       return {
         set(items) { last.items = spread(items); impl.set(last.items) },
         fit(points, maxZoom) { last.fit = [points, maxZoom]; impl.fit(points, maxZoom) },
-        show: (id) => impl.show(id),
+        show: (id, zoom) => impl.show(id, zoom),
         close: () => impl.close(),
         resize: () => impl.resize(),
         onPick(cb) { last.pick = cb; impl.onPick(cb) },
@@ -3043,7 +3045,7 @@ window.HousingMap = (() => {
         .map((d) => ({ d, m: from ? meters(from, d) : null }))
         .sort((a, b) => (isOpen(b.d) && b.d.kind === 'event') - (isOpen(a.d) && a.d.kind === 'event') || (from ? a.m - b.m : (a.d.kind === 'event') - (b.d.kind === 'event') || (a.d.opens ?? 0) - (b.d.opens ?? 0)
           || (G.areas[a.d.area] || '').localeCompare(G.areas[b.d.area] || '') || a.d.name.localeCompare(b.d.name)))
-      gsec.querySelector('.glist').innerHTML = list.map(({ d, m }) => '<div class="grow' + (d.kind === 'event' ? ' gev' : '') + '" style="--k:' + G_COLORS[d.type] + '"><span class="gemo" aria-hidden="true">' + G_EMOJI[d.type] + '</span>'
+      gsec.querySelector('.glist').innerHTML = list.map(({ d, m }) => '<div class="grow' + (d.kind === 'event' ? ' gev' : '') + '" data-gkey="' + d.key + '" style="--k:' + G_COLORS[d.type] + '"><span class="gemo" aria-hidden="true">' + G_EMOJI[d.type] + '</span>'
         + '<div class="gname"><b dir="auto">' + gEsc(d.name) + '</b><small>' + gEsc(G.areas[d.area] || '') + (m != null && here ? ' · ' + gEsc(fill(G.away, { d: dist(m) })) : '')
         + (d.kind === 'event' ? ' · ' + gEsc(isOpen(d) ? G.openNow : fill(G.opensAt, { t: gWhen.format(new Date(d.opens * 1000)) })) : '') + '</small></div>'
         + (gotWeek(d.key) ? '<span class="ggot">' + gEsc(d.kind === 'event' ? G.gotEvent : G.got) + '</span>' : isOpen(d) ? '<button type="button" class="gbtn" data-gclaim="' + d.key + '">' + gEsc(G.collect) + '</button>' : '') + '</div>').join('')
@@ -3186,6 +3188,16 @@ window.HousingMap = (() => {
       }
     }
     gsec.addEventListener('click', (e) => { const b = e.target.closest('[data-gclaim]'); if (b) collect(b.dataset.gclaim) })
+    // Tapping a treasure in the list (not its Collect button): the map centres and zooms in on it, opening a place's
+    // pin; an event has none, so the map just centres on its venue
+    gsec.querySelector('.glist').addEventListener('click', (e) => {
+      const row = e.target.closest('[data-gkey]')
+      if (!row || e.target.closest('button') || !gmap) return
+      const d = DROPS.find((x) => x.key === row.dataset.gkey)
+      if (!d) return
+      if (d.kind === 'event' || !gmap.show(d.key, 17)) gmap.fit([{ lat: d.lat, lng: d.lng }], 17)
+      gsec.querySelector('.hmap').scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    })
     SEARCH.game = (ts) => { gTerms = ts; if (gmap) gmap.set(gMarkers()); return drawList() }
     drawAll()
     new IntersectionObserver((entries, obs) => { if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); gDraw() } }, { rootMargin: '200px' }).observe(gsec.querySelector('.hmap'))
