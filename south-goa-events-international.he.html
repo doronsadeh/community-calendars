@@ -701,6 +701,7 @@
         <span class="hf"><span class="label">📅 תאריכים:</span><input type="date" data-hf="from" aria-label="מתאריך" title="מתאריך"><span aria-hidden="true">–</span><input type="date" data-hf="to" aria-label="עד תאריך" title="עד תאריך"></span>
         <label class="hf"><span class="label">📍 אזור:</span><select data-hf="area"><option value="">הכול</option><option value="Patnem">פאטנם (7)</option><option value="Palolem">פאלולים (3)</option><option value="Rajbag">ראג&#39;באג (3)</option><option value="Agonda">אגונדה (1)</option><option value="Chaudi">צאודי (1)</option><option value="Colomb">קולומב (1)</option></select></label>
         <span class="hf" role="group" aria-label="חדרי שינה"><span class="label">🛏 חדרי שינה:</span><button class="tchip" type="button" aria-pressed="true" data-hrooms="">הכול</button><button class="tchip" type="button" aria-pressed="false" data-hrooms="1">1</button><button class="tchip" type="button" aria-pressed="false" data-hrooms="2">2</button><button class="tchip" type="button" aria-pressed="false" data-hrooms="3">3+</button></span>
+        <button class="tchip" type="button" aria-pressed="false" data-honly hidden>🤝 רק עם התאמות</button>
         <button class="hclear" type="button" hidden>הצגת הכול</button>
       </div>
       <div class="hbody">
@@ -1600,8 +1601,10 @@ var Matching = (() => {
     let hTerms = [] // the search
     // The filters. Dates: listings available (or wanted) at some point between them; one with no dates always matches.
     // Area: listings in that area. Rooms: that many bedrooms ('3': 3 or more); listings that don't say are left out.
-    const hf = { from: '', to: '', area: '', rooms: '' }
-    const filtered = () => !!(hf.from || hf.to || hf.area || hf.rooms)
+    // Only matches: listings, on both sides, that have a match (the ones with a matches button)
+    const hf = { from: '', to: '', area: '', rooms: '', only: false }
+    const filtered = () => !!(hf.from || hf.to || hf.area || hf.rooms || hf.only)
+    const withMatch = new Set(HOUSING.filter((h) => (!h.to || h.to >= hToday) && hMatches(h).length).map((h) => h.id))
     const drawLists = () => {
       for (const kind of ['offer', 'ask']) {
         const el = hsec.querySelector('[data-list=' + kind + ']')
@@ -1619,7 +1622,7 @@ var Matching = (() => {
     }
     const markers = () => (hFocus ? HOUSING.filter((h) => h.id === hFocus.id || hFocus.ids.includes(h.id)) : hVisible).filter((h) => h.lat != null).map((h) => ({ id: h.id, lat: h.lat, lng: h.lng, color: COLORS[h.kind], title: h.title, html: '<div class="hpop" data-tr dir="auto">' + hCard(h) + '</div>' }))
     const matches = (h) => (!hf.to || !h.from || h.from <= hf.to) && (!hf.from || !h.to || h.to >= hf.from)
-      && (!hf.area || h.area === hf.area)
+      && (!hf.area || h.area === hf.area) && (!hf.only || withMatch.has(h.id))
       && (!hf.rooms || (h.rooms != null && (hf.rooms === '3' ? h.rooms >= 3 : h.rooms === Number(hf.rooms))))
       && (!hTerms.length || hit(hTerms, [h.title, h.description, ...Object.values(h.orig || {}), h.location, h.areaHe, h.area, h.price, KINDS[h.kind + ' ' + h.term]].join(' ')))
     const apply = () => {
@@ -1642,11 +1645,16 @@ var Matching = (() => {
     const roomChips = [...hsec.querySelectorAll('[data-hrooms]')]
     const setRooms = (r) => { hf.rooms = r; for (const c of roomChips) c.setAttribute('aria-pressed', String(c.dataset.hrooms === r)) }
     for (const c of roomChips) c.addEventListener('click', () => { setRooms(c.dataset.hrooms); apply() })
+    const onlyChip = hsec.querySelector('[data-honly]')
+    const setOnly = (on) => { hf.only = on; onlyChip.setAttribute('aria-pressed', String(on)) }
+    onlyChip.hidden = !withMatch.size
+    onlyChip.addEventListener('click', () => { setOnly(!hf.only); apply() })
     hsec.querySelector('.hclear').addEventListener('click', () => {
       hf.from = hf.to = fromEl.value = toEl.value = hf.area = ''
       toEl.min = today
       if (areaEl) areaEl.value = ''
       setRooms('')
+      setOnly(false)
       apply()
     })
     let map = null // the map (Google Maps or OpenStreetMap, see public/housing-map.js), made when it first comes into view
