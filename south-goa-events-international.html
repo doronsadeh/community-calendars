@@ -1890,6 +1890,8 @@ window.HousingMap = (() => {
       }).join('')
     }
     let gmap = null
+    // Directions to a treasure in Google Maps
+    const navBtn = (d) => '<a class="gbtn gnav" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + d.lat + ',' + d.lng + '">🧭 ' + gEsc(G.navigate) + '</a>'
     // Near enough to collect (within a claim's reach of the phone's last position)
     const near = (d) => !!here && meters(here, d) <= CLAIM_M + Math.min(here.accuracy || 0, SLACK_M)
     // Pins for places only: events are in the list
@@ -1899,7 +1901,7 @@ window.HousingMap = (() => {
         : near(d) ? '<button type="button" class="gbtn" data-gclaim="' + d.key + '">' + gEsc(G.collect) + '</button>'
         // Further than a claim reaches (or the phone not located yet): directions there in Google Maps
         : (here ? '<small>' + gEsc(fill(G.away, { d: dist(meters(here, d)) })) + '</small><br>' : '')
-          + '<a class="gbtn gnav" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + d.lat + ',' + d.lng + '">🧭 ' + gEsc(G.navigate) + '</a>') + '</div>' }))
+          + navBtn(d)) + '</div>' }))
       .concat(here ? [{ id: 'me', lat: here.lat, lng: here.lng, color: '#1c64c8', title: '📍', html: '<div class="hpop">📍</div>' }] : [])
     const drawAll = () => { drawMe(); drawList(); drawSets(); if (gmap) gmap.set(gMarkers()) }
     // Centring the map on the phone, showing 5 km around it; the list then follows the map (onMove)
@@ -1990,7 +1992,7 @@ window.HousingMap = (() => {
       try { await where() } catch (e) { return say('<p>' + gEsc(errText(e)) + '</p>') }
       drawAll()
       const m = meters(here, d)
-      if (m > CLAIM_M + Math.min(here.accuracy || 0, SLACK_M)) return say('<p>' + gEsc(fill(G.err['too far'], { d: dist(m) })) + '</p>')
+      if (m > CLAIM_M + Math.min(here.accuracy || 0, SLACK_M)) return say('<p>' + gEsc(fill(G.err['too far'], { d: dist(m) })) + '</p><p class="gbtns">' + navBtn(d) + '</p>')
       dlg.innerHTML = '<form class="gask" method="dialog">' + gCard(d, false) + '<p><b>' + gEsc(fill(d.kind === 'event' ? G.askEvent : G.ask, { name: d.name })) + '</b></p>'
         + '<p class="gbtns"><button type="button" class="gbtn" data-gans="open">' + gEsc(d.kind === 'event' ? G.openEvent : G.open) + '</button><button type="button" class="chip" data-gans="closed">' + gEsc(d.kind === 'event' ? G.closedEvent : G.closed) + '</button><button type="button" class="chip" data-gans="changed">' + gEsc(G.changed) + '</button></p>'
         + '<div class="gnote" hidden><textarea rows="3" maxlength="500" placeholder="' + gEsc(G.notePh) + '"></textarea><p class="gbtns"><button type="button" class="gbtn" data-gans="changed" data-gsend>' + gEsc(G.send) + '</button></p></div>'
