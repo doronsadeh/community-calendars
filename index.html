@@ -207,6 +207,15 @@
   aside { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
   aside h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
   .topsearch { margin-top: 16px; max-width: 640px; position: relative; }
+  /* The treasure game's button: just above the search bar, at its far end; its tab is left out of the row */
+  .gemrow { max-width: 640px; display: flex; justify-content: flex-end; margin-top: 14px; }
+  .gemrow + .topsearch { margin-top: 8px; }
+  .gembtn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 700; color: var(--sea-fg); cursor: pointer;
+    background: linear-gradient(135deg, rgb(120 200 255 / .35), rgb(190 120 255 / .35)); border: 1.5px solid rgb(255 255 255 / .6); border-radius: 999px; padding: 5px 14px;
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: 0 0 12px rgb(160 200 255 / .45); }
+  .gembtn span { font-size: 17px; filter: drop-shadow(0 0 4px rgb(160 220 255 / .9)); }
+  .gembtn[aria-pressed="true"] { background: rgb(255 255 255 / .9); color: var(--sea); }
+  .tabs [data-tab="game"] { display: none; }
   .topsearch input { width: 100%; font: inherit; padding: 12px 16px; padding-inline-end: 96px; border: 0; border-radius: 12px; background: var(--panel); color: var(--fg); box-shadow: 0 2px 10px rgb(0 0 0 / .15); }
   .topsearch input:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .topsearch .count { position: absolute; inset-inline-end: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--muted); pointer-events: none; }
@@ -348,6 +357,9 @@
   .gcard .gsub { font-size: 11px; opacity: .9; }
   .gcard .grar { margin-top: auto; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; background: rgb(0 0 0 / .25); border-radius: 999px; padding: 1px 8px; }
   .gcard.gno { filter: grayscale(1); opacity: .45; }
+  .gcard.grare { box-shadow: 0 2px 10px rgb(201 138 0 / .55), inset 0 0 0 3px #ffd75e; }
+  .gcard.grare .grar { background: #ffd75e; color: #5a3d00; font-weight: 700; }
+  .grow.gev { background: color-mix(in srgb, #ffd75e 18%, var(--bg)); }
   .gdlg { width: min(92vw, 380px); border: 0; border-radius: 16px; padding: 18px; text-align: center; background: var(--panel); color: var(--fg); }
   .gdlg::backdrop { background: rgb(0 0 0 / .5); }
   .gdlg .gcard { width: 150px; min-height: 200px; margin: 0 auto 10px; }
