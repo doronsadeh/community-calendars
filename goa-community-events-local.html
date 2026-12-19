@@ -169,6 +169,11 @@
   /* The spam trap is hidden in place: an offset like left: -9999px is scrollable in Hebrew (RTL) and made the form 10,000px wide */
   .afields input.hp { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; clip-path: inset(50%); pointer-events: none; }
   .aerr { color: #c92a2a; margin: 0 0 8px; min-height: 1em; }
+  .afields .awide { grid-column: 1 / -1; min-width: 0; }
+  .apickbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -4px; }
+  .apickbtns .apick, .apickbtns .afind { font: inherit; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid rgb(127 127 127 / .45); background: transparent; color: inherit; cursor: pointer; text-decoration: none; }
+  .apickbox .sub { margin: 0 0 6px; font-size: 13px; }
+  .apickmap { height: 300px; border-radius: 10px; overflow: hidden; }
   .abtns { display: flex; gap: 8px; }
   .abtns .acancel { background: transparent; color: inherit; border: 1px solid rgb(127 127 127 / .45); }
   @media (max-width: 520px) { .afields { grid-template-columns: minmax(0, 1fr); } }
@@ -1828,6 +1833,7 @@
 //   const map = await HousingMap.create(element, { key, lang, center: { lat, lng } })
 //   map.set([{ id, lat, lng, color, opacity, title, html }])  draws the markers (an open popup stays open)
 //   map.fit([{ lat, lng }], maxZoom)   map.show(id)   map.close()   map.resize()
+//   map.onPick((lat, lng) => …)  calls back with the spot tapped   map.pin({ lat, lng })  one movable pin there
 window.HousingMap = (() => {
   const loading = {}
   const load = (src, css) => (loading[src] ??= new Promise((resolve, reject) => {
@@ -1859,7 +1865,7 @@ window.HousingMap = (() => {
     const map = new GoogleMap(el, { center, zoom: 11, mapTypeControl: false, streetViewControl: false, gestureHandling: 'cooperative', clickableIcons: false })
     const info = new InfoWindow({ maxWidth: 320 })
     const markers = new Map()
-    let openId = null
+    let openId = null, pinned = null
     info.addListener('closeclick', () => { openId = null })
     const open = (id) => {
       const m = markers.get(id)
@@ -1900,6 +1906,13 @@ window.HousingMap = (() => {
       },
       close() { info.close(); openId = null },
       resize() {}, // Google maps follow their element's size themselves
+      onPick(cb) { map.addListener('click', (e) => cb(e.latLng.lat(), e.latLng.lng())) },
+      pin(p) {
+        pinned ??= new Marker({ map })
+        pinned.setPosition(p)
+        map.panTo(p)
+        if (map.getZoom() < 15) map.setZoom(15)
+      },
     }
   }
 
@@ -1909,7 +1922,7 @@ window.HousingMap = (() => {
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map)
     const layer = L.layerGroup().addTo(map)
     const markers = new Map()
-    let openId = null
+    let openId = null, pinned = null
     return {
       set(items) {
         const keep = openId
@@ -1938,6 +1951,12 @@ window.HousingMap = (() => {
       },
       close() { map.closePopup() },
       resize() { map.invalidateSize() },
+      onPick(cb) { map.on('click', (e) => cb(e.latlng.lat, e.latlng.lng)) },
+      pin(p) {
+        if (pinned) pinned.setLatLng(p)
+        else pinned = L.marker(p).addTo(map)
+        map.setView(p, Math.max(map.getZoom(), 15))
+      },
     }
   }
 
@@ -1957,7 +1976,7 @@ window.HousingMap = (() => {
     // If Google rejects the key (wrong, restricted to other sites, or billing off) it calls gm_authFailure; the map then
     // switches to OpenStreetMap with the same markers, so visitors never see Google's error page
     async create(el, opts) {
-      let last = { items: null, fit: null }
+      let last = { items: null, fit: null, pick: null, pin: null }
       const make = (key) => (key ? googleMap(el, opts) : leafletMap(el, opts))
       let impl = await make(opts.key)
       if (opts.key) {
@@ -1969,6 +1988,8 @@ window.HousingMap = (() => {
           impl = await make(null)
           if (last.items) impl.set(last.items)
           if (last.fit) impl.fit(...last.fit)
+          if (last.pick) impl.onPick(last.pick)
+          if (last.pin) impl.pin(last.pin)
         }
       }
       return {
@@ -1977,6 +1998,8 @@ window.HousingMap = (() => {
         show: (id) => impl.show(id),
         close: () => impl.close(),
         resize: () => impl.resize(),
+        onPick(cb) { last.pick = cb; impl.onPick(cb) },
+        pin(p) { last.pin = p; impl.pin(p) },
       }
     },
   }
@@ -2578,7 +2601,7 @@ window.HousingMap = (() => {
 
 
   const MARKET = JSON.parse(document.getElementById('market-data').textContent)
-  const msec = document.querySelector('.market:not(.therapists)')
+  const msec = document.querySelector('.market:not(.therapists):not(.drivers)')
   if (msec) {
     const M_CATS = {"vehicles":"רכב ודו-גלגלי","electronics":"אלקטרוניקה","furniture":"רהיטים","home":"בית ומטבח","clothing":"ביגוד","kids":"ילדים ותינוקות","sports":"ספורט ופנאי","other":"שונות"}, M_WA = {"sell":"וואטסאפ למוכר","buy":"וואטסאפ למחפש"}, M_KIND = { sell: "למכירה", buy: "מחפשים" }
     const M_COLORS = { sell: '#0e8a5f', buy: '#d9480f' }
@@ -2777,7 +2800,7 @@ window.HousingMap = (() => {
 
   const addDlg = document.querySelector('dialog.additem')
   if (addDlg) {
-    const A = {"add":{"housing":"פרסום דירה או חיפוש","market":"פרסום מודעה","therapists":"הוספת מטפל/ת","food":"הוספת אוכל","places":"הוספת מקום","drivers":"המלצה על נהג"},"title":{"housing":"פרסום במגורים","market":"פרסום ביד שנייה","therapists":"הוספת מטפל או מטפלת","food":"הוספת אוכל","places":"הוספת מקום למפה","drivers":"המלצה על נהג או השכרה"},"introDrivers":"נהג, ריקשה או השכרת קטנועים ורכבים שנסעתם איתם והייתם ממליצים. ההמלצה תופיע באתר אחרי שמנהל/ת יאשרו אותה, בלי השם שלכם. כפתור הוואטסאפ יוביל למספר של הנהג.","intro":"המודעה תופיע באתר אחרי שמנהל/ת יאשרו אותה. מספר הוואטסאפ ישמש לכפתור \"וואטסאפ\" במודעה.","introPlaces":"המקום יופיע על המפה אחרי שמנהל/ת יאשרו אותו, בדיוק איפה שהקישור למפות גוגל מראה. בגוגל מפות: פתחו את המקום, \"שיתוף\" ו\"העתקת קישור\".","kind":{"housing":{"offer":"מציעים מקום","ask":"מחפשים מקום"},"market":{"sell":"מוכרים","buy":"מחפשים לקנות"}},"term":{"sublet":"סאבלט","rental":"השכרה"},"f":{"kind":"סוג","term":"סאבלט או השכרה","category":"קטגוריה","title":"כותרת","description":"פרטים","menu":"מה מציעים (תפריט, גדלים, מחירים)","name":"שם המטפל/ת","cook":"שם המבשל/ת או העסק","location":"איפה (כפר או חוף, בלי כתובת מדויקת)","price":"מחיר","date_from":"מתאריך","date_to":"עד תאריך","bedrooms":"חדרי שינה","online":"אפשר גם אונליין","delivery":"משלוח או איסוף","phone":"מספר וואטסאפ (עם קידומת מדינה)","photos":"תמונות (עד 4)","place_category":"סוג המקום","place_name":"שם המקום","place_location":"איפה (כפר, חוף או ציון דרך)","place_description":"מה יש שם, שעות, טיפים","map":"קישור למקום במפות גוגל","place_phone":"הטלפון של המקום (לא חובה)","driver_category":"סוג","driver_name":"שם הנהג או העסק","driver_phone":"מספר הוואטסאפ של הנהג (עם קידומת מדינה)","driver_location":"איפה עובד (כפרים, חופים)","driver_price":"מחירים (למשל משדה התעופה לפלולם ₹2,500)","driver_description":"למה אתם ממליצים"},"send":"שליחה לאישור","cancel":"ביטול","sending":"שולח…","done":"תודה! המודעה תופיע באתר אחרי אישור.","close":"סגירה","err":{"map":"לא הצלחנו לקרוא את הקישור למפה. בגוגל מפות פתחו את המקום, \"שיתוף\" ו\"העתקת קישור\", והדביקו אותו כאן.","phone":"מספר הוואטסאפ לא נראה תקין.","missing":"חסרים פרטים.","too many":"נשלחו יותר מדי מודעות. נסו שוב בעוד שעה.","photo":"אחת התמונות לא נקראה.","":"השליחה לא הצליחה. נסו שוב מאוחר יותר."}}, CATS = {"market":{"vehicles":"רכב ודו-גלגלי","electronics":"אלקטרוניקה","furniture":"רהיטים","home":"בית ומטבח","clothing":"ביגוד","kids":"ילדים ותינוקות","sports":"ספורט ופנאי","other":"שונות"},"therapists":{"massage":"עיסוי","bodywork":"טיפולי גוף","energy":"אנרגיה וריפוי","emotional":"טיפול רגשי ואימון","medicine":"רפואה משלימה","other":"אחר"},"food":{"bread":"לחם וחלות","cakes":"עוגות ומתוקים","meals":"ארוחות","snacks":"חטיפים וממרחים","drinks":"משקאות","produce":"ביצים, תוצרת וחלב","other":"אחר"},"places":{"atm":"כספומטים והמרה","shop":"חנויות","food":"מסעדות ובתי קפה","pharmacy":"בתי מרקחת","health":"מרפאות ורופאים","beach":"חופים וטבע","wellness":"יוגה וספא","activity":"פעילויות","service":"שירותים","transport":"תחבורה ודלק","other":"אחר"},"drivers":{"taxi":"מונית","rickshaw":"ריקשה","minibus":"מיניבוס","transfer":"הסעות לשדה התעופה","scooter_rental":"השכרת קטנועים","car_rental":"השכרת רכב","other":"אחר"}}
+    const A = {"add":{"housing":"פרסום דירה או חיפוש","market":"פרסום מודעה","therapists":"הוספת מטפל/ת","food":"הוספת אוכל","places":"הוספת מקום","drivers":"המלצה על נהג"},"title":{"housing":"פרסום במגורים","market":"פרסום ביד שנייה","therapists":"הוספת מטפל או מטפלת","food":"הוספת אוכל","places":"הוספת מקום למפה","drivers":"המלצה על נהג או השכרה"},"introDrivers":"נהג, ריקשה או השכרת קטנועים ורכבים שנסעתם איתם והייתם ממליצים. ההמלצה תופיע באתר אחרי שמנהל/ת יאשרו אותה, בלי השם שלכם. כפתור הוואטסאפ יוביל למספר של הנהג.","intro":"המודעה תופיע באתר אחרי שמנהל/ת יאשרו אותה. מספר הוואטסאפ ישמש לכפתור \"וואטסאפ\" במודעה.","introPlaces":"המקום יופיע על המפה אחרי שמנהל/ת יאשרו אותו, בדיוק איפה שהקישור למפות גוגל מראה. אפשר לסמן אותו על המפה כאן, או בגוגל מפות: לפתוח את המקום, \"שיתוף\" ו\"העתקת קישור\".","pick":{"open":"📍 סימון על המפה","close":"סגירת המפה","find":"🔎 חיפוש בגוגל מפות","hint":"הקישו על המפה במקום המדויק. אפשר להזיז את הסימון בהקשה נוספת."},"kind":{"housing":{"offer":"מציעים מקום","ask":"מחפשים מקום"},"market":{"sell":"מוכרים","buy":"מחפשים לקנות"}},"term":{"sublet":"סאבלט","rental":"השכרה"},"f":{"kind":"סוג","term":"סאבלט או השכרה","category":"קטגוריה","title":"כותרת","description":"פרטים","menu":"מה מציעים (תפריט, גדלים, מחירים)","name":"שם המטפל/ת","cook":"שם המבשל/ת או העסק","location":"איפה (כפר או חוף, בלי כתובת מדויקת)","price":"מחיר","date_from":"מתאריך","date_to":"עד תאריך","bedrooms":"חדרי שינה","online":"אפשר גם אונליין","delivery":"משלוח או איסוף","phone":"מספר וואטסאפ (עם קידומת מדינה)","photos":"תמונות (עד 4)","place_category":"סוג המקום","place_name":"שם המקום","place_location":"איפה (כפר, חוף או ציון דרך)","place_description":"מה יש שם, שעות, טיפים","map":"קישור למקום במפות גוגל","place_phone":"הטלפון של המקום (לא חובה)","driver_category":"סוג","driver_name":"שם הנהג או העסק","driver_phone":"מספר הוואטסאפ של הנהג (עם קידומת מדינה)","driver_location":"איפה עובד (כפרים, חופים)","driver_price":"מחירים (למשל משדה התעופה לפלולם ₹2,500)","driver_description":"למה אתם ממליצים"},"send":"שליחה לאישור","cancel":"ביטול","sending":"שולח…","done":"תודה! המודעה תופיע באתר אחרי אישור.","close":"סגירה","err":{"map":"לא הצלחנו לקרוא את הקישור למפה. סמנו את המקום ב\"סימון על המפה\", או בגוגל מפות פתחו את המקום, \"שיתוף\" ו\"העתקת קישור\", והדביקו אותו כאן.","phone":"מספר הוואטסאפ לא נראה תקין.","missing":"חסרים פרטים.","too many":"נשלחו יותר מדי מודעות. נסו שוב בעוד שעה.","photo":"אחת התמונות לא נקראה.","":"השליחה לא הצליחה. נסו שוב מאוחר יותר."}}, CATS = {"market":{"vehicles":"רכב ודו-גלגלי","electronics":"אלקטרוניקה","furniture":"רהיטים","home":"בית ומטבח","clothing":"ביגוד","kids":"ילדים ותינוקות","sports":"ספורט ופנאי","other":"שונות"},"therapists":{"massage":"עיסוי","bodywork":"טיפולי גוף","energy":"אנרגיה וריפוי","emotional":"טיפול רגשי ואימון","medicine":"רפואה משלימה","other":"אחר"},"food":{"bread":"לחם וחלות","cakes":"עוגות ומתוקים","meals":"ארוחות","snacks":"חטיפים וממרחים","drinks":"משקאות","produce":"ביצים, תוצרת וחלב","other":"אחר"},"places":{"atm":"כספומטים והמרה","shop":"חנויות","food":"מסעדות ובתי קפה","pharmacy":"בתי מרקחת","health":"מרפאות ורופאים","beach":"חופים וטבע","wellness":"יוגה וספא","activity":"פעילויות","service":"שירותים","transport":"תחבורה ודלק","other":"אחר"},"drivers":{"taxi":"מונית","rickshaw":"ריקשה","minibus":"מיניבוס","transfer":"הסעות לשדה התעופה","scooter_rental":"השכרת קטנועים","car_rental":"השכרת רכב","other":"אחר"}}
     const FIELDS = {
       housing: ['kind', 'term', 'title', 'description', 'location', 'price', 'date_from', 'date_to', 'bedrooms', 'phone'],
       market: ['kind', 'category', 'title', 'description', 'location', 'price', 'phone'],
@@ -2798,7 +2821,10 @@ window.HousingMap = (() => {
       if (f === 'category') return '<label>' + label + '<select name="category">' + opts(CATS[tab]) + '</select></label>'
       if (f === 'description' || f === 'menu') return '<label class="wide">' + label + '<textarea name="description" rows="4" maxlength="2000" dir="auto"></textarea></label>'
       if (f === 'online') return '<label class="check"><input type="checkbox" name="online"> ' + aEsc(A.f.online) + '</label>'
+      // The link can also be made by tapping a map here (see pickOnMap), or found by searching Google Maps for the name
       if (f === 'map') return '<label class="wide">' + label + '<input type="url" name="map" dir="ltr" maxlength="2000" placeholder="https://maps.app.goo.gl/…"' + req + '></label>'
+        + '<div class="awide apickbtns"><button type="button" class="apick" aria-expanded="false">' + aEsc(A.pick.open) + '</button><a class="afind" href="https://www.google.com/maps" target="_blank" rel="noopener">' + aEsc(A.pick.find) + '</a></div>'
+        + '<div class="awide apickbox" hidden><p class="sub">' + aEsc(A.pick.hint) + '</p><div class="apickmap"></div></div>'
       if (f === 'photos') return '<label class="wide">' + label + '<input type="file" name="photos" accept="image/*" multiple></label>'
       if (f === 'date_from' || f === 'date_to') return '<label>' + label + '<input type="date" name="' + f + '"></label>'
       if (f === 'bedrooms') return '<label>' + label + '<input type="number" name="bedrooms" min="1" max="19"></label>'
@@ -2819,6 +2845,47 @@ window.HousingMap = (() => {
       img.onerror = () => fail(new Error('photo'))
       img.src = URL.createObjectURL(file)
     })
+    // The place's map link made by tapping a map (Google Maps, or OpenStreetMap without a key): it opens where the link
+    // already points, else around the calendar's area, and each tap moves the pin and writes a link to that spot
+    const PICK_CENTER = {"lat":15.012796,"lng":74.0219498}
+    const PICK_KEY = "AIzaSyCn-eRjjvOhbivqJ_WVASkxCZwohKcTxbw"
+    const pickOnMap = (form) => {
+      const btn = form.querySelector('.apick'), box = form.querySelector('.apickbox'), input = form.querySelector('input[name=map]')
+      let map = null
+      // A link this form wrote, or one pasted with coordinates in it
+      const spot = () => {
+        const m = input.value.match(/[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/) || input.value.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || input.value.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)
+        return m && { lat: Number(m[1]), lng: Number(m[2]) }
+      }
+      btn.onclick = async () => {
+        const opening = box.hidden
+        box.hidden = !opening
+        btn.textContent = opening ? A.pick.close : A.pick.open
+        btn.setAttribute('aria-expanded', String(opening))
+        if (!opening) return
+        if (map) { map.resize(); return }
+        map = false
+        const el = box.querySelector('.apickmap')
+        try {
+          const at = spot()
+          map = await HousingMap.create(el, { key: PICK_KEY, lang: document.documentElement.lang === 'he' ? 'iw' : 'en', center: at || PICK_CENTER })
+          if (at) map.pin(at)
+          map.onPick((lat, lng) => {
+            map.pin({ lat, lng })
+            input.value = 'https://www.google.com/maps?q=' + lat.toFixed(6) + ',' + lng.toFixed(6)
+            input.dispatchEvent(new Event('input', { bubbles: true }))
+          })
+        } catch {
+          map = null
+          el.innerHTML = '<p class="empty">' + "לא הצלחנו לטעון את המפה." + '</p>'
+        }
+      }
+      // Google Maps searched for the name and place typed so far, to copy the place's own link from there
+      form.querySelector('.afind').onclick = (e) => {
+        const q = [form.querySelector('input[name=name]')?.value, form.querySelector('input[name=location]')?.value].map((v) => (v || '').trim()).filter(Boolean)
+        e.currentTarget.href = q.length ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([...q, 'Goa'].join(', ')) : 'https://www.google.com/maps'
+      }
+    }
     let tab = ''
     const open = (which) => {
       tab = which
@@ -2828,6 +2895,7 @@ window.HousingMap = (() => {
         + '<div class="abtns"><button type="submit" class="asend">' + aEsc(A.send) + '</button><button type="button" class="acancel">' + aEsc(A.cancel) + '</button></div></form>'
       addDlg.showModal()
       addDlg.querySelector('.acancel').onclick = () => addDlg.close()
+      if (addDlg.querySelector('.apick')) pickOnMap(addDlg.querySelector('form'))
       addDlg.querySelector('form').onsubmit = async (e) => {
         e.preventDefault()
         const form = e.target, btn = form.querySelector('.asend'), err = form.querySelector('.aerr')
