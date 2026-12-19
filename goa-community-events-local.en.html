@@ -294,18 +294,13 @@
   .hwa:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .hoff { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .hmbtn { font: inherit; font-size: 13px; font-weight: 600; margin-top: 6px; color: var(--fg, var(--text)); background: rgba(255, 255, 255, .55); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
-  .hmbtn[aria-expanded="true"] { background: var(--sea); border-color: var(--sea); color: #fff; }
-  .hmatches { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-  .hmhead { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; }
-  .hmhead.strong { color: #0e8a5f; }
-  .hmrow { display: block; text-decoration: none; color: inherit; background: rgba(255, 255, 255, .7); border-inline-start: 4px solid var(--k); border-radius: 8px; padding: 6px 8px; font-size: 13px; }
-  :root[data-theme="dark"] .hmrow, :root[data-theme="dark"] .hmbtn:not([aria-expanded="true"]) { background: rgba(0, 0, 0, .25); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hmrow, :root:not([data-theme="light"]) .hmbtn:not([aria-expanded="true"]) { background: rgba(0, 0, 0, .25); } }
-  .hmrow b { display: block; font-weight: 600; }
-  .hmwhys { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 2px; }
-  .hmwhy { font-size: 12px; color: #0e8a5f; }
-  .hmwhy.part { color: #b26a00; }
-  .hmnone { font-size: 13px; color: var(--muted); margin: 0; }
+  .hmbtn[aria-pressed="true"] { background: #f2b705; border-color: #c99600; color: #2d2a24; box-shadow: 0 0 0 3px rgba(242, 183, 5, .35); }
+  :root[data-theme="dark"] .hmbtn:not([aria-pressed="true"]) { background: rgba(0, 0, 0, .25); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hmbtn:not([aria-pressed="true"]) { background: rgba(0, 0, 0, .25); } }
+  .hcard.hdim { opacity: .38; filter: grayscale(1); }
+  .hmbanner { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 13px; background: rgba(242, 183, 5, .18); border: 1px solid rgba(242, 183, 5, .6); border-radius: 10px; padding: 6px 10px; margin-bottom: 12px; }
+  .hmbanner span { flex: 1; min-width: 0; }
+  .hmbanner button { font: inherit; font-weight: 600; color: var(--sea); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
   .hwhen { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
   /* The group an item came from; linked when it has an invite link */
   .src { font-size: 12px; color: var(--muted); margin-top: 4px; }
@@ -2250,6 +2245,15 @@ window.HousingMap = (() => {
   // A card's share button (its link: page.html#h-14, see openShared), and how each tab brings one of its cards into
   // view (OPEN.h for housing and so on): a card the search or the tab's chips hide is shown by clearing them
   const shareBtn = (id) => '<button class="share" type="button" data-share="' + id + '" data-goatcounter-click="share/' + GC_PAGE + '" data-goatcounter-title="Copy card link">🔗 ' + "Share" + '</button>'
+  // Matches on: the other list's matches (their banner) brought into view when off screen (on a phone the lists are one
+  // above the other); off: back to the card they were for
+  const matchScroll = (sec, back) => {
+    const el = back || sec.querySelector('.hmbanner')
+    if (!el) return
+    el.style.scrollMarginTop = (document.querySelector('.tabs')?.offsetHeight ?? 0) + 12 + 'px'
+    const r = el.getBoundingClientRect()
+    if (r.top < (document.querySelector('.tabs')?.offsetHeight ?? 0) || r.bottom > innerHeight) el.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  }
   const OPEN = {}
   const openCard = (id, reset) => {
     let el = document.getElementById(id)
@@ -2588,14 +2592,6 @@ window.HousingMap = (() => {
     requestAnimationFrame(place)
     if (document.readyState !== 'complete') addEventListener('load', () => { if (d.isConnected && (d.open ?? true)) place() }, { once: true })
   }
-  // A link to another card on the page (a housing listing's matches): opened the same way as a shared link
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[data-cardgo]')
-    if (!a) return
-    e.preventDefault()
-    history.replaceState(null, '', a.getAttribute('href'))
-    openShared()
-  })
   document.querySelector('.qrecent')?.addEventListener('click', (e) => {
     const a = e.target.closest('[data-qgo]')
     if (!a) return
@@ -2727,11 +2723,9 @@ window.HousingMap = (() => {
   const hPosted = new Intl.DateTimeFormat(document.documentElement.lang === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'short' })
   // inList: a card in the lists. Its title, when it's on the map, centres the map on it and opens its popup; a card
   // that isn't on the map says so
-  // Matches: listings of the other kind (offers for an ask, asks for an offer) that fit it. Three points are weighed:
-  // the dates (an offer covering the whole stay fits, one covering part of it partly), the area (the same area, or one
-  // next to it, fits; elsewhere in the south partly; another region doesn't match) and the bedrooms (enough fits, fewer
-  // partly; a short sublet against a rental with no dates, partly). A point either listing doesn't give is left out. Strong: two points or more fit and none only partly; good:
-  // at least one fits and one at most is partly. Listings with dates that don't overlap, or that are over, never match.
+  // Matches: listings of the other kind (offers for an ask, asks for an offer) that fit it all the way: the offer
+  // covers every day of the stay, it's in the same area or one next to it, and it has enough bedrooms (when both say).
+  // Listings without dates or an area to compare, or that are over, never match.
   const H_REGION = { Patnem: 'south', Colomb: 'south', Palolem: 'south', Rajbag: 'south', Agonda: 'south', Chaudi: 'south', Arambol: 'north', Kochi: 'kochi' }
   const H_NEXT = [['Patnem', 'Colomb'], ['Patnem', 'Palolem'], ['Colomb', 'Palolem']]
   const hRegion = (h) => H_REGION[h.area] || (/ישראל|israel/i.test(h.location || '') ? 'israel' : null)
@@ -2751,25 +2745,17 @@ window.HousingMap = (() => {
     if (a.area && b.area && a.area === b.area || hIn(a, b) || hIn(b, a) || H_NEXT.some(([x, y]) => a.area === x && b.area === y || a.area === y && b.area === x)) pts.area = 2
     else if (ra && rb) { if (ra !== rb) return null; pts.area = 1 }
     if (ask.rooms && offer.rooms) pts.rooms = offer.rooms >= ask.rooms ? 2 : 1
-    const fit = Object.values(pts).filter((v) => v === 2).length, part = Object.values(pts).filter((v) => v === 1).length
-    if (fit >= 2 && !part) return { level: 'strong', pts, fit }
-    if (fit >= 1 && part <= 1) return { level: 'good', pts, fit }
-    return null
+    return pts.dates === 2 && pts.area === 2 && (pts.rooms ?? 2) === 2 ? pts : null
   }
-  const H_MATCH = {"btn":{"ask":"Offers that fit","offer":"People looking for this"},"strong":"Strong matches","good":"Good matches","none":"No listings fit right now.","dates":{"1":"dates partly","2":"dates fit"},"area":{"1":"nearby area","2":"same area"},"rooms":{"1":"fewer bedrooms","2":"enough bedrooms"}}
-  const hMatches = (h) => HOUSING.filter((o) => o.kind !== h.kind && (!o.to || o.to >= hToday))
-    .map((o) => ({ o, m: hFit(h, o) })).filter((x) => x.m)
-    .sort((x, y) => (x.m.level === 'strong' ? 0 : 1) - (y.m.level === 'strong' ? 0 : 1) || y.m.fit - x.m.fit || y.o.posted - x.o.posted)
-  const hMatchList = (h) => {
-    const all = hMatches(h)
-    if (!all.length) return '<p class="hmnone">' + hEsc(H_MATCH.none) + '</p>'
-    const why = (m) => ['dates', 'area', 'rooms'].filter((k) => m.pts[k]).map((k) => '<span class="hmwhy' + (m.pts[k] === 2 ? '' : ' part') + '">' + (m.pts[k] === 2 ? '✓ ' : '~ ') + hEsc(H_MATCH[k][m.pts[k]]) + '</span>').join('')
-    return ['strong', 'good'].map((lv) => {
-      const some = all.filter((x) => x.m.level === lv)
-      return some.length ? '<div class="hmhead ' + lv + '">' + hEsc(H_MATCH[lv]) + ' (' + some.length + ')</div>' + some.map(({ o, m }) =>
-        '<a class="hmrow" href="#h-' + o.id + '" data-cardgo style="--k:' + COLORS[o.kind] + '"><b dir="auto">' + hEsc(o.title) + '</b><span class="hmwhys">' + why(m) + '</span></a>').join('') : ''
-    }).join('')
-  }
+  const MATCH = {"one":"1 match found","n":"{n} matches found","only":"Only the matches for:","all":"Show all"}
+  const hMatches = (h) => HOUSING.filter((o) => o.kind !== h.kind && (!o.to || o.to >= hToday) && hFit(h, o))
+    .sort((x, y) => (y.rooms != null) - (x.rooms != null) || y.posted - x.posted)
+  // The matches button (pressed: its listing's matches are what the other list shows)
+  const matchBtn = (attr, id, n, on, gc) => n ? '<button type="button" class="hmbtn" ' + attr + '="' + id + '" aria-pressed="' + on + '" data-goatcounter-click="' + gc + '/' + GC_PAGE + '" data-goatcounter-title="Matches">🤝 '
+    + hEsc(n === 1 ? MATCH.one : MATCH.n.replace('{n}', n)) + '</button>' : ''
+  // Above the other list while it shows only one listing's matches
+  const matchBanner = (title, off) => '<div class="hmbanner"><span>🤝 ' + hEsc(MATCH.only) + ' <b dir="auto">' + hEsc(title) + '</b></span><button type="button" ' + off + '>' + hEsc(MATCH.all) + '</button></div>'
+  let hFocus = null // { id, kind, title, ids }: a listing whose matches only are shown
   function hCard(h, inList) {
     // Dates kept left to right so a Hebrew page doesn't flip the range
     const dates = h.from && h.to ? '⁦' + hDate(h.from) + ' – ' + hDate(h.to) + '⁩' : h.from ? "from" + ' ' + hDate(h.from) : h.to ? "until" + ' ' + hDate(h.to) : ''
@@ -2785,8 +2771,7 @@ window.HousingMap = (() => {
       + trBtn(h)
       + (h.phone ? '<a class="hwa" href="https://wa.me/' + encodeURIComponent(h.phone) + '" target="_blank" rel="noopener" data-goatcounter-click="whatsapp/housing/' + GC_PAGE + '" data-goatcounter-title="Housing WhatsApp">💬 ' + hEsc(WA[h.kind]) + '</a>' : '')
       + srcLine([h.group])
-      + (inList && (!h.to || h.to >= hToday) ? (() => { const n = hMatches(h).length
-          return n ? '<button type="button" class="hmbtn" data-hmatch="' + h.id + '" aria-expanded="false" data-goatcounter-click="housing-matches/' + GC_PAGE + '" data-goatcounter-title="Housing matches">🤝 ' + hEsc(H_MATCH.btn[h.kind]) + ' (' + n + ')</button><div class="hmatches" hidden></div>' : '' })() : '')
+      + (inList && (!h.to || h.to >= hToday) ? matchBtn('data-hmatch', h.id, hMatches(h).length, hFocus?.id === h.id, 'housing-matches') : '')
       + '<div class="hwhen">' + "Posted" + ' ' + hPosted.format(new Date(h.posted * 1000)) + shareBtn('h-' + h.id) + '</div>'
   }
   if (hsec) {
@@ -2798,13 +2783,20 @@ window.HousingMap = (() => {
     const filtered = () => !!(hf.from || hf.to || hf.area || hf.rooms)
     const drawLists = () => {
       for (const kind of ['offer', 'ask']) {
-        // Every listing of this kind, those on the map first
+        const el = hsec.querySelector('[data-list=' + kind + ']')
+        // The other side of a listing whose matches are on: those matches only
+        if (hFocus && kind !== hFocus.kind) {
+          el.innerHTML = matchBanner(hFocus.title, 'data-hmatchoff') + HOUSING.filter((h) => hFocus.ids.includes(h.id)).sort((a, b) => hFocus.ids.indexOf(a.id) - hFocus.ids.indexOf(b.id))
+            .map((h) => '<div class="hcard" id="h-' + h.id + '" data-tr style="--k:' + COLORS[kind] + '">' + hCard(h, true) + '</div>').join('')
+          continue
+        }
+        // Every listing of this kind, those on the map first (the others greyed while one's matches are on)
         const all = hVisible.filter((h) => h.kind === kind).sort((a, b) => (b.lat != null) - (a.lat != null))
-        hsec.querySelector('[data-list=' + kind + ']').innerHTML = all.map((h) => '<div class="hcard" id="h-' + h.id + '" data-tr style="--k:' + COLORS[kind] + '">' + hCard(h, true) + '</div>').join('')
+        el.innerHTML = all.map((h) => '<div class="hcard' + (hFocus && h.id !== hFocus.id ? ' hdim' : '') + '" id="h-' + h.id + '" data-tr style="--k:' + COLORS[kind] + '">' + hCard(h, true) + '</div>').join('')
           || '<p class="sub">' + (filtered() ? "No listings match the filters." : "None.") + '</p>'
       }
     }
-    const markers = () => hVisible.filter((h) => h.lat != null).map((h) => ({ id: h.id, lat: h.lat, lng: h.lng, color: COLORS[h.kind], title: h.title, html: '<div class="hpop" data-tr dir="auto">' + hCard(h) + '</div>' }))
+    const markers = () => (hFocus ? HOUSING.filter((h) => h.id === hFocus.id || hFocus.ids.includes(h.id)) : hVisible).filter((h) => h.lat != null).map((h) => ({ id: h.id, lat: h.lat, lng: h.lng, color: COLORS[h.kind], title: h.title, html: '<div class="hpop" data-tr dir="auto">' + hCard(h) + '</div>' }))
     const matches = (h) => (!hf.to || !h.from || h.from <= hf.to) && (!hf.from || !h.to || h.to >= hf.from)
       && (!hf.area || h.area === hf.area)
       && (!hf.rooms || (h.rooms != null && (hf.rooms === '3' ? h.rooms >= 3 : h.rooms === Number(hf.rooms))))
@@ -2844,14 +2836,17 @@ window.HousingMap = (() => {
       if (map.show(id)) hsec.querySelector('.hmap').scrollIntoView({ block: 'nearest', behavior: 'smooth' }) // replaced if Google falls back
     }
     hsec.addEventListener('click', (e) => { const b = e.target.closest('[data-hmap]'); if (b) showOnMap(Number(b.dataset.hmap)) })
-    // A listing's matches open (and close) under it
+    // A listing's matches button: the other list shows its matches only, and the rest of its own list is greyed; again
+    // (or Show all) puts everything back
     hsec.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-hmatch]')
+      const b = e.target.closest('[data-hmatch], [data-hmatchoff]')
       if (!b) return
-      const box = b.nextElementSibling, open = box.hidden
-      if (open) box.innerHTML = hMatchList(HOUSING.find((h) => h.id === Number(b.dataset.hmatch)))
-      box.hidden = !open
-      b.setAttribute('aria-expanded', String(open))
+      const h = b.dataset.hmatch && HOUSING.find((x) => x.id === Number(b.dataset.hmatch))
+      const was = hFocus?.id
+      hFocus = h && hFocus?.id !== h.id ? { id: h.id, kind: h.kind, title: h.title, ids: hMatches(h).map((o) => o.id) } : null
+      drawLists()
+      if (map) { map.close(); map.set(markers()) }
+      matchScroll(hsec, hFocus ? null : document.getElementById('h-' + was))
     })
     const drawMap = async () => {
       if (map !== null) return map && map.resize() // false: still being made
@@ -2882,22 +2877,19 @@ window.HousingMap = (() => {
     const M_WA_TEXT = "Hi, I saw your post on the community website: ", M_PAGE = decodeURIComponent(location.pathname.split('/').pop())
     const mEsc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
     const mPosted = new Intl.DateTimeFormat(document.documentElement.lang === 'he' ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'short' })
-    const mCard = (i) => '<div class="hcard" id="m-' + i.id + '" data-tr style="--k:' + M_COLORS[i.kind] + '"><span class="hkind">' + mEsc(M_KIND[i.kind]) + '</span><span class="mcat">' + mEsc(M_CATS[i.category] || '') + '</span>'
+    const mCard = (i, dim) => '<div class="hcard' + (dim ? ' hdim' : '') + '" id="m-' + i.id + '" data-tr style="--k:' + M_COLORS[i.kind] + '"><span class="hkind">' + mEsc(M_KIND[i.kind]) + '</span><span class="mcat">' + mEsc(M_CATS[i.category] || '') + '</span>'
       + '<div class="ht" dir="auto"' + trAlt(i, 'title') + '>' + mEsc(i.title) + '</div>'
       + ((i.price || i.location) ? '<div class="hfacts">' + (i.price ? '<b dir="auto">' + mEsc(i.price) + '</b>' : '') + (i.location ? '<span>📍 <span dir="auto">' + mEsc(i.location) + '</span></span>' : '') + '</div>' : '')
       + (i.description ? '<div class="hd" dir="auto"' + trAlt(i, 'description') + '>' + mEsc(i.description) + '</div>' : '')
       + trBtn(i)
       + (i.phone ? '<a class="hwa" href="https://wa.me/' + encodeURIComponent(i.phone) + '" target="_blank" rel="noopener" data-goatcounter-click="whatsapp/market/' + GC_PAGE + '" data-goatcounter-title="Market WhatsApp">💬 ' + mEsc(M_WA[i.kind]) + '</a>' : '')
-      + (() => { const n = mMatches(i).length
-          return n ? '<button type="button" class="hmbtn" data-mmatch="' + i.id + '" aria-expanded="false" data-goatcounter-click="market-matches/' + GC_PAGE + '" data-goatcounter-title="Market matches">🤝 ' + mEsc(M_MATCH.btn[i.kind]) + ' (' + n + ')</button><div class="hmatches" hidden></div>' : '' })()
+      + mMatchBtn(i)
       + srcLine([i.group])
       + '<div class="hwhen">' + "Posted" + ' ' + mPosted.format(new Date(i.posted * 1000)) + shareBtn('m-' + i.id) + '</div></div>'
-    // Matches: ads of the other kind (things offered for a wanted ad, wanted ads for one offered) about the same thing.
-    // Compared on the words of the titles as shown on this page (translated into its language), less the words every
-    // ad has (looking for, to borrow…); two words are one when one starts with the other (helmet / helmets). Strong:
-    // a word of both titles, and the same category; good: a word of both titles in another category, or in the same
-    // category a word of one title in the other's description.
-    const M_MATCH = {"btn":{"buy":"Offers that fit","sell":"People looking for this"},"strong":"Strong matches","good":"Good matches","sameCat":"same category"}
+    // Matches: ads of the other kind (things offered for a wanted ad, wanted ads for one offered) about the same thing:
+    // in the same category, with a word of both titles as shown on this page (translated into its language), less the
+    // words every ad has (looking for, to borrow…); two words are one when one starts with the other (helmet / helmets).
+    const MATCH = {"one":"1 match found","n":"{n} matches found","only":"Only the matches for:","all":"Show all"}
     const M_STOP = new Set(('מחפשת מחפש מחפשים מחפשות להשאלה להשאיל לשאול שאלה למכירה מוכרת מוכר מוכרים חדש חדשה חדשים חדשות לגמרי לחלוטין של עם על את בגדי '
       + 'ילד ילדה ילדים לילד לילדה לילדים בן בת בני מידה ארוך ארוכה ארוכים ארוכות נייד ניידת ניידים מישהו מישהי למישהו יש אשמח שנה שנים חודש חודשים גיל לגילאי זוג סט יד שנייה שניה במצב מצב טוב מעולה מתאים מתאימה עבור קטן קטנה גדול גדולה '
       + 'looking for borrow buy sell sale selling wanted need new brand second hand with and the for set size available item items good condition kids kid child children small big large one two three used long portable from age ages year years old month months made only very please anyone someone have has like just').split(' '))
@@ -2913,41 +2905,40 @@ window.HousingMap = (() => {
     // The word (as written in the first ad) both have
     const mShared = (as, bs) => as.find((a) => bs.some((b) => mSame(a.f, b.f)))?.w
     const mMatches = (i) => {
-      const it = mWords(i.title), id = mWords(i.description)
-      return MARKET.filter((o) => o.kind !== i.kind).map((o) => {
-        const ot = mWords(o.title), same = o.category === i.category
-        const w = mShared(it, ot)
-        if (w) return { o, level: same ? 'strong' : 'good', word: w, same }
-        const d = same && (mShared(it, mWords(o.description)) || mShared(ot, id))
-        return d ? { o, level: 'good', word: d, same } : null
-      }).filter(Boolean).sort((x, y) => (x.level === 'strong' ? 0 : 1) - (y.level === 'strong' ? 0 : 1) || y.o.posted - x.o.posted)
+      const it = mWords(i.title)
+      return MARKET.filter((o) => o.kind !== i.kind && o.category === i.category && mShared(it, mWords(o.title))).sort((x, y) => y.posted - x.posted)
     }
-    const mMatchList = (i) => {
-      const all = mMatches(i)
-      return ['strong', 'good'].map((lv) => {
-        const some = all.filter((x) => x.level === lv)
-        return some.length ? '<div class="hmhead ' + lv + '">' + mEsc(M_MATCH[lv]) + ' (' + some.length + ')</div>' + some.map((x) =>
-          '<a class="hmrow" href="#m-' + x.o.id + '" data-cardgo style="--k:' + M_COLORS[x.o.kind] + '"><b dir="auto">' + mEsc(x.o.title) + '</b><span class="hmwhys">'
-          + '<span class="hmwhy">✓ <span dir="auto">' + mEsc(x.word) + '</span></span>'
-          + '<span class="hmwhy' + (x.same ? '' : ' part') + '">' + (x.same ? '✓ ' : '~ ') + mEsc(x.same ? M_MATCH.sameCat : M_CATS[x.o.category] || '') + '</span></span></a>').join('') : ''
-      }).join('')
-    }
+    let mFocus = null // { id, kind, title, ids }: an ad whose matches only are shown
+    const mMatchBtn = (i) => { const n = mMatches(i).length
+      return n ? '<button type="button" class="hmbtn" data-mmatch="' + i.id + '" aria-pressed="' + (mFocus?.id === i.id) + '" data-goatcounter-click="market-matches/' + GC_PAGE + '" data-goatcounter-title="Matches">🤝 '
+        + mEsc(n === 1 ? MATCH.one : MATCH.n.replace('{n}', n)) + '</button>' : '' }
+    // Its matches button: the other list shows its matches only, and the rest of its own list is greyed; again (or
+    // Show all) puts everything back
     msec.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-mmatch]')
+      const b = e.target.closest('[data-mmatch], [data-mmatchoff]')
       if (!b) return
-      const box = b.nextElementSibling, open = box.hidden
-      if (open) box.innerHTML = mMatchList(MARKET.find((i) => i.id === Number(b.dataset.mmatch)))
-      box.hidden = !open
-      b.setAttribute('aria-expanded', String(open))
+      const i = b.dataset.mmatch && MARKET.find((x) => x.id === Number(b.dataset.mmatch))
+      const was = mFocus?.id
+      mFocus = i && mFocus?.id !== i.id ? { id: i.id, kind: i.kind, title: i.title, ids: mMatches(i).map((o) => o.id) } : null
+      draw()
+      matchScroll(msec, mFocus ? null : document.getElementById('m-' + was))
     })
     let cat = '', mTerms = []
     const draw = () => {
       let n = 0
       for (const kind of ['sell', 'buy']) {
+        const el = msec.querySelector('[data-mlist=' + kind + ']')
+        // The other side of an ad whose matches are on: those matches only
+        if (mFocus && kind !== mFocus.kind) {
+          const items = MARKET.filter((i) => mFocus.ids.includes(i.id))
+          n += items.length
+          el.innerHTML = '<div class="hmbanner"><span>🤝 ' + mEsc(MATCH.only) + ' <b dir="auto">' + mEsc(mFocus.title) + '</b></span><button type="button" data-mmatchoff>' + mEsc(MATCH.all) + '</button></div>' + items.map((i) => mCard(i)).join('')
+          continue
+        }
         const items = MARKET.filter((i) => i.kind === kind && (!cat || i.category === cat)
           && (!mTerms.length || hit(mTerms, [i.title, i.description, ...Object.values(i.orig || {}), i.location, i.price, M_CATS[i.category]].join(' '))))
         n += items.length
-        msec.querySelector('[data-mlist=' + kind + ']').innerHTML = items.map(mCard).join('') || '<p class="sub">' + "None." + '</p>'
+        el.innerHTML = items.map((i) => mCard(i, mFocus && i.id !== mFocus.id)).join('') || '<p class="sub">' + "None." + '</p>'
       }
       return n
     }
