@@ -757,7 +757,14 @@
   <section class="food" aria-label="Community food: cooks, bakers, restaurants and cafés">
       <h2>Community food: cooks, bakers, restaurants and cafés</h2>
       <p class="frecent"></p>
-      
+      <form class="fsuggest soon" aria-disabled="true" data-soon="⏳ Coming soon" title="Coming soon" tabindex="0" role="button" aria-label="Suggest where to eat: Coming soon">
+        <label class="fslabel" for="fsq">🍽️ Suggest where to eat <span class="fssoon">Coming soon</span></label>
+        <div class="fsrow"><input id="fsq" type="text" maxlength="200" autocomplete="off" enterkeyhint="search" dir="auto" placeholder="What do you feel like? e.g. a vegan dinner with delivery" readonly tabindex="-1"><button type="submit" class="fsgo" aria-pressed="false" tabindex="-1">✨ Suggest</button></div>
+        <div class="chips fspresets"><button class="chip" type="button" data-fspreset tabindex="-1">Vegan dinner</button><button class="chip" type="button" data-fspreset tabindex="-1">Cheap, quick lunch</button><button class="chip" type="button" data-fspreset tabindex="-1">Something sweet for dessert</button><button class="chip" type="button" data-fspreset tabindex="-1">Healthy breakfast</button><button class="chip" type="button" data-fspreset tabindex="-1">Home cooking with delivery</button><button class="chip" type="button" data-fspreset tabindex="-1">Gluten-free</button></div>
+        <p class="fsstatus" role="status" hidden></p>
+      </form>
+      <dialog class="add-mobile fssoondlg" aria-labelledby="fssoon-title"><h2 id="fssoon-title">⏳ Coming soon</h2><p>Smart suggestions of where to eat are coming soon. Meanwhile, use the search box above, or filter by kind of food and diet.</p><form method="dialog"><button>Got it</button></form></dialog>
+      <dialog class="add-mobile fsnone" aria-labelledby="fsnone-title"><h2 id="fsnone-title">🍽️ No match found</h2><p>No place fits this well: <b class="fsnone-q" dir="auto"></b></p><p>Try other words, or ask for something broader.</p><form method="dialog"><button>Got it</button></form></dialog>
       <div class="mcats chips"><button class="chip" type="button" aria-pressed="true" data-fcat="">All</button><button class="chip" type="button" aria-pressed="false" data-fcat="bread">Bread and challah</button><button class="chip" type="button" aria-pressed="false" data-fcat="cakes">Cakes and sweets</button><button class="chip" type="button" aria-pressed="false" data-fcat="meals">Meals</button><button class="chip" type="button" aria-pressed="false" data-fcat="snacks">Snacks and spreads</button><button class="chip" type="button" aria-pressed="false" data-fcat="drinks">Drinks</button><button class="chip" type="button" aria-pressed="false" data-fcat="produce">Eggs, produce, dairy</button></div>
       <div class="mcats chips" role="group" aria-label="Diet"><span class="label">Diet:</span><button class="chip" type="button" aria-pressed="true" data-fdiet="">All</button><button class="chip" type="button" aria-pressed="false" data-fdiet="vegan">Vegan</button><button class="chip" type="button" aria-pressed="false" data-fdiet="gluten_free">Gluten-free</button></div>
       <div class="fgrid"></div>

@@ -757,7 +757,14 @@
   <section class="food" aria-label="אוכל בקהילה: מבשלים, אופים, מסעדות ובתי קפה">
       <h2>אוכל בקהילה: מבשלים, אופים, מסעדות ובתי קפה</h2>
       <p class="frecent"></p>
-      
+      <form class="fsuggest soon" aria-disabled="true" data-soon="⏳ בקרוב" title="בקרוב" tabindex="0" role="button" aria-label="הצעה איפה לאכול: בקרוב">
+        <label class="fslabel" for="fsq">🍽️ הצעה איפה לאכול <span class="fssoon">בקרוב</span></label>
+        <div class="fsrow"><input id="fsq" type="text" maxlength="200" autocomplete="off" enterkeyhint="search" dir="auto" placeholder="מה בא לך? למשל: ארוחת ערב טבעונית עם משלוח" readonly tabindex="-1"><button type="submit" class="fsgo" aria-pressed="false" tabindex="-1">✨ הציעו לי</button></div>
+        <div class="chips fspresets"><button class="chip" type="button" data-fspreset tabindex="-1">ארוחת ערב טבעונית</button><button class="chip" type="button" data-fspreset tabindex="-1">צהריים זול ומהיר</button><button class="chip" type="button" data-fspreset tabindex="-1">משהו מתוק לקינוח</button><button class="chip" type="button" data-fspreset tabindex="-1">ארוחת בוקר בריאה</button><button class="chip" type="button" data-fspreset tabindex="-1">אוכל ביתי עם משלוח</button><button class="chip" type="button" data-fspreset tabindex="-1">ללא גלוטן</button></div>
+        <p class="fsstatus" role="status" hidden></p>
+      </form>
+      <dialog class="add-mobile fssoondlg" aria-labelledby="fssoon-title"><h2 id="fssoon-title">⏳ בקרוב</h2><p>הצעות חכמות איפה לאכול יגיעו בקרוב. בינתיים אפשר לחפש בתיבת החיפוש למעלה, או לסנן לפי סוג אוכל ותזונה.</p><form method="dialog"><button>הבנתי</button></form></dialog>
+      <dialog class="add-mobile fsnone" aria-labelledby="fsnone-title"><h2 id="fsnone-title">🍽️ לא נמצאה התאמה</h2><p>לא מצאנו מקום שמתאים טוב ל: <b class="fsnone-q" dir="auto"></b></p><p>נסו לנסח אחרת, או לבקש משהו כללי יותר.</p><form method="dialog"><button>הבנתי</button></form></dialog>
       <div class="mcats chips"><button class="chip" type="button" aria-pressed="true" data-fcat="">הכול</button><button class="chip" type="button" aria-pressed="false" data-fcat="bread">לחם וחלות</button><button class="chip" type="button" aria-pressed="false" data-fcat="cakes">עוגות ומתוקים</button><button class="chip" type="button" aria-pressed="false" data-fcat="meals">ארוחות</button><button class="chip" type="button" aria-pressed="false" data-fcat="snacks">חטיפים וממרחים</button><button class="chip" type="button" aria-pressed="false" data-fcat="drinks">משקאות</button><button class="chip" type="button" aria-pressed="false" data-fcat="produce">ביצים, תוצרת וחלב</button></div>
       <div class="mcats chips" role="group" aria-label="תזונה"><span class="label">תזונה:</span><button class="chip" type="button" aria-pressed="true" data-fdiet="">הכול</button><button class="chip" type="button" aria-pressed="false" data-fdiet="vegan">טבעוני</button><button class="chip" type="button" aria-pressed="false" data-fdiet="gluten_free">ללא גלוטן</button></div>
       <div class="fgrid"></div>
