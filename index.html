@@ -216,8 +216,9 @@
     -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: 0 0 12px rgb(160 200 255 / .45); }
   .gembtn[aria-pressed="true"] { background: rgb(255 255 255 / .92); box-shadow: 0 0 0 3px var(--mango); }
   .tabs [data-tab="game"] { display: none; }
-  /* The game is played walking around: on phones only (a touch screen without a mouse), not on a computer */
-  @media not all and (pointer: coarse) and (hover: none) { .gembtn, .game { display: none !important; } }
+  /* The game is played walking around: not on a computer (its main pointer a mouse). Phones are told apart by their
+     touch screen alone: some (Samsung's) also report hovering */
+  @media (pointer: fine) and (hover: hover) { .gembtn, .game { display: none !important; } }
   .topsearch input { width: 100%; font: inherit; padding: 12px 16px; padding-inline-end: 96px; border: 0; border-radius: 12px; background: var(--panel); color: var(--fg); box-shadow: 0 2px 10px rgb(0 0 0 / .15); }
   .topsearch input:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .topsearch .count { position: absolute; inset-inline-end: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--muted); pointer-events: none; }
