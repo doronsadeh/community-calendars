@@ -542,6 +542,9 @@
   .fspresets { margin-top: 8px; }
   .fsstatus { margin: 8px 0 0; font-size: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .fsstatus[hidden] { display: none; }
+  .fspin { width: 18px; height: 18px; flex: none; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--sea) 20%, transparent); border-top-color: var(--mango); animation: fspin .8s linear infinite; }
+  @keyframes fspin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .fspin { animation-duration: 2.4s; } }
   .frecent { font-size: 12.5px; color: var(--muted); margin: -4px 0 10px; }
   .frecent a { color: inherit; }
   .qrecent { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; line-height: 1.5; }
@@ -2436,7 +2439,7 @@ var Matching = (() => {
         if (!q) return input.focus()
         input.blur() // the phone's keyboard down, so the suggestions show
         go.disabled = true
-        fsSay(fEsc(FS.thinking))
+        fsSay('<span class="fspin" aria-hidden="true"></span>' + fEsc(FS.thinking))
         try {
           const res = await fetch("https://grom.tail08781e.ts.net/food/suggest", { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify({ calendar: 3, q }) })
           const picks = res.ok ? (await res.json()).picks : null
