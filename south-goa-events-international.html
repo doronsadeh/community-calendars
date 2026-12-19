@@ -529,6 +529,14 @@
   .fphotos { display: flex; gap: 8px; overflow-x: auto; margin: 10px 0 4px; padding: 0 2px; height: 120px; box-sizing: border-box; }
   .fphotos img { height: 108px; width: auto; display: block; border: 4px solid #fff; border-radius: 2px; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); margin-top: 2px; }
   @media (prefers-reduced-motion: reduce) { .fcard { transition: none; } }
+  .fsuggest { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 6px 0 12px; }
+  .fslabel { display: block; font-weight: 700; margin-bottom: 6px; }
+  .fsrow { display: flex; gap: 6px; }
+  .fsrow input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card, #fff); color: inherit; }
+  .fsgo { white-space: nowrap; }
+  .fspresets { margin-top: 8px; }
+  .fsstatus { margin: 8px 0 0; font-size: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .fsstatus[hidden] { display: none; }
   .frecent { font-size: 12.5px; color: var(--muted); margin: -4px 0 10px; }
   .frecent a { color: inherit; }
   .qrecent { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; line-height: 1.5; }
@@ -747,6 +755,12 @@
   <section class="food" aria-label="Community food: cooks, bakers, restaurants and cafés">
       <h2>Community food: cooks, bakers, restaurants and cafés<button class="addbtn" type="button" data-additem="food">＋ Add food</button></h2>
       <p class="frecent"></p>
+      <form class="fsuggest">
+        <label class="fslabel" for="fsq">🍽️ Suggest where to eat</label>
+        <div class="fsrow"><input id="fsq" type="text" maxlength="200" autocomplete="off" enterkeyhint="search" dir="auto" placeholder="What do you feel like? e.g. a vegan dinner with delivery"><button type="submit" class="btn fsgo">✨ Suggest</button></div>
+        <div class="chips fspresets"><button class="chip" type="button" data-fspreset>Vegan dinner</button><button class="chip" type="button" data-fspreset>Cheap, quick lunch</button><button class="chip" type="button" data-fspreset>Something sweet for dessert</button><button class="chip" type="button" data-fspreset>Healthy breakfast</button><button class="chip" type="button" data-fspreset>Home cooking with delivery</button><button class="chip" type="button" data-fspreset>Gluten-free</button></div>
+        <p class="fsstatus" role="status" hidden></p>
+      </form>
       <div class="mcats chips"><button class="chip" type="button" aria-pressed="true" data-fcat="">All</button><button class="chip" type="button" aria-pressed="false" data-fcat="bread">Bread and challah</button><button class="chip" type="button" aria-pressed="false" data-fcat="cakes">Cakes and sweets</button><button class="chip" type="button" aria-pressed="false" data-fcat="meals">Meals</button><button class="chip" type="button" aria-pressed="false" data-fcat="snacks">Snacks and spreads</button><button class="chip" type="button" aria-pressed="false" data-fcat="drinks">Drinks</button><button class="chip" type="button" aria-pressed="false" data-fcat="produce">Eggs, produce, dairy</button></div>
       <div class="mcats chips" role="group" aria-label="Diet"><span class="label">Diet:</span><button class="chip" type="button" aria-pressed="true" data-fdiet="">All</button><button class="chip" type="button" aria-pressed="false" data-fdiet="vegan">Vegan</button><button class="chip" type="button" aria-pressed="false" data-fdiet="gluten_free">Gluten-free</button></div>
       <div class="fgrid"></div>
@@ -2373,8 +2387,10 @@ var Matching = (() => {
     const fCols = () => Math.max(1, Math.floor((fgrid.clientWidth + 12) / 312))
     let fShown = 0
     const fDiets = new Set()
+    // "Suggest where to eat" (food-suggest.mjs on the guest server): while on, only the places suggested, best first
+    let fPick = null // { q, ids }
     const draw = () => {
-      const list = FOOD.map((c) => ({ ...c, offers: c.offers.filter((o) => [...fDiets].every((d) => o.diet.includes(d))), rank: FOOD.indexOf(c) + 1 }))
+      const list = fPick ? fPick.ids.map((id) => FOOD.find((c) => c.id === id)).filter(Boolean).map((c) => ({ ...c, rank: FOOD.indexOf(c) + 1 })) : FOOD.map((c) => ({ ...c, offers: c.offers.filter((o) => [...fDiets].every((d) => o.diet.includes(d))), rank: FOOD.indexOf(c) + 1 }))
         .filter((c) => c.offers.length && (!fcat || c.offers.some((o) => o.category === fcat))
         && (!fTerms.length || hit(fTerms, [c.name, ...c.offers.flatMap((o) => [o.title, o.menu, ...Object.values(o.orig || {}), o.price, o.delivery, o.location, o.repeat, F_L[c.lang].cat[o.category], ...o.diet.map((x) => F_L.he.diet[x] + ' ' + F_L.en.diet[x])])].join(' '))))
       fShown = fCols()
@@ -2383,7 +2399,42 @@ var Matching = (() => {
       fgrid.innerHTML = list.length ? cols.map((col) => '<div class="fcol">' + col.join('') + '</div>').join('') : '<p class="sub">' + "None." + '</p>'
       return list.length
     }
-    SEARCH.food = (ts) => { fTerms = ts; return draw() }
+    const fs = fsec.querySelector('.fsuggest')
+    const fsStatus = fs?.querySelector('.fsstatus')
+    const FS = {"title":"Suggest where to eat","ph":"What do you feel like? e.g. a vegan dinner with delivery","go":"Suggest","thinking":"Looking for what fits…","none":"Nothing fits well. Try other words.","fail":"Couldn’t do it right now. Try again soon.","for":"Suggestions for:","all":"Show all","presets":["Vegan dinner","Cheap, quick lunch","Something sweet for dessert","Healthy breakfast","Home cooking with delivery","Gluten-free"]}
+    const fsSay = (html) => { fsStatus.hidden = !html; fsStatus.innerHTML = html || '' }
+    const fsOff = () => { if (!fPick) return; fPick = null; fsSay(''); draw() }
+    SEARCH.food = (ts) => { fTerms = ts; if (ts.length) { fPick = null; fs && fsSay('') } return draw() }
+    if (fs) {
+      const input = fs.querySelector('input'), go = fs.querySelector('.fsgo')
+      fs.addEventListener('submit', async (e) => {
+        e.preventDefault()
+        const q = input.value.trim()
+        if (!q) return input.focus()
+        input.blur() // the phone's keyboard down, so the suggestions show
+        go.disabled = true
+        fsSay(fEsc(FS.thinking))
+        try {
+          const res = await fetch("https://grom.tail08781e.ts.net/food/suggest", { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify({ calendar: 3, q }) })
+          const ids = res.ok ? (await res.json()).ids : null
+          if (!ids) throw new Error(res.status)
+          if (!ids.length) { fPick = null; draw(); fsSay(fEsc(FS.none)) } else {
+            fPick = { q, ids }
+            draw()
+            fsSay('🍽️ ' + fEsc(FS.for) + ' <b dir="auto">' + fEsc(q) + '</b> <button type="button" class="chip" data-fsoff>' + fEsc(FS.all) + '</button>')
+            fgrid.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+          }
+        } catch { fsSay(fEsc(FS.fail)) }
+        go.disabled = false
+      })
+      // The category and diet chips go back to every place
+      fsec.addEventListener('click', (e) => { if (e.target.closest('[data-fcat], [data-fdiet]') && fPick) { fPick = null; fsSay('') } }, true)
+      fs.addEventListener('click', (e) => {
+        if (e.target.closest('[data-fsoff]')) { input.value = ''; return fsOff() }
+        const p = e.target.closest('[data-fspreset]')
+        if (p) { input.value = p.textContent; fs.requestSubmit() }
+      })
+    }
     OPEN.f = (id) => openCard('f-' + id, () => {
       fcat = ''
       fDiets.clear()

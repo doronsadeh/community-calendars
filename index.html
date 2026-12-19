@@ -522,6 +522,14 @@
   .fphotos { display: flex; gap: 8px; overflow-x: auto; margin: 10px 0 4px; padding: 0 2px; height: 120px; box-sizing: border-box; }
   .fphotos img { height: 108px; width: auto; display: block; border: 4px solid #fff; border-radius: 2px; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); margin-top: 2px; }
   @media (prefers-reduced-motion: reduce) { .fcard { transition: none; } }
+  .fsuggest { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 6px 0 12px; }
+  .fslabel { display: block; font-weight: 700; margin-bottom: 6px; }
+  .fsrow { display: flex; gap: 6px; }
+  .fsrow input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card, #fff); color: inherit; }
+  .fsgo { white-space: nowrap; }
+  .fspresets { margin-top: 8px; }
+  .fsstatus { margin: 8px 0 0; font-size: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .fsstatus[hidden] { display: none; }
   .frecent { font-size: 12.5px; color: var(--muted); margin: -4px 0 10px; }
   .frecent a { color: inherit; }
   .qrecent { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; line-height: 1.5; }
