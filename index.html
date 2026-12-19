@@ -200,6 +200,10 @@
   .evlist .when { font-size: 12px; color: var(--muted); }
   .evlist .what { font-weight: 500; }
   .evlist .where, .evlist .kinds { font-size: 13px; color: var(--muted); }
+  /* An event's share button sits in its card's top corner, outside the link to the event */
+  .evlist .ev { position: relative; border-radius: 10px; }
+  .evlist .ev a { padding-inline-end: 96px; }
+  .evlist .ev .share { position: absolute; top: 6px; inset-inline-end: 8px; font-size: 12px; background: var(--bg); }
   aside { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
   aside h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
   .topsearch { margin-top: 16px; max-width: 640px; position: relative; }
@@ -223,6 +227,10 @@
   details[open] summary::before { content: "–"; }
   details.shared { background: color-mix(in srgb, var(--sea) 10%, transparent); box-shadow: inset 3px 0 0 var(--sea); padding-inline: 10px; border-radius: 6px; }
   details.qflash { animation: qflash 2.4s ease-out; }
+  /* A card a link opened (page.html#h-14 and so on): outlined, and lit up as it arrives */
+  .hcard.shared, .joke.shared, .ev.shared { box-shadow: 0 0 0 2px var(--sea); }
+  .cflash { animation: cflash 2.4s ease-out; }
+  @keyframes cflash { 0%, 35% { box-shadow: 0 0 0 4px #e0a526; } 100% { box-shadow: 0 0 0 2px var(--sea); } }
   @keyframes qflash { 0%, 35% { box-shadow: inset 3px 0 0 var(--sea), 0 0 0 3px #e0a526; } 100% { box-shadow: inset 3px 0 0 var(--sea), 0 0 0 3px transparent; } }
   .answer { margin: 6px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
   .meta { font-size: 12px; color: var(--muted); margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
@@ -266,7 +274,7 @@
   .leaflet-container a.hwa { color: #fff; }
   .hwa:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .hoff { font-size: 12px; color: var(--muted); margin-top: 4px; }
-  .hwhen { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .hwhen { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
   /* The group an item came from; linked when it has an invite link */
   .src { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .src a { color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: #25d366; text-decoration-thickness: 2px; text-underline-offset: 3px; }
