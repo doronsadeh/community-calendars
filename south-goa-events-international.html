@@ -797,8 +797,8 @@
 <script>// The housing map, shared by the viewer (served as /housing-map.js) and the public website (inlined by site.mjs).
 // Google Maps when a key is given (GOOGLE_MAPS_KEY), otherwise Leaflet with OpenStreetMap. Both offer the same calls:
 //   const map = await HousingMap.create(element, { key, lang, center: { lat, lng } })
-//   map.set([{ id, lat, lng, color, opacity, title, html, person }])  draws the markers (an open popup stays open;
-//     person: a person figure in that colour, for where you are, instead of a dot)
+//   map.set([{ id, lat, lng, color, opacity, title, html, person, star }])  draws the markers (an open popup stays open;
+//     person: a pegman-like figure, for where you are, instead of a dot; star: a star in that colour, for an event)
 //   map.fit([{ lat, lng }], maxZoom)   map.show(id, zoom)  centres on a marker (zoomed in to zoom) and opens it
 //   map.close()   map.resize()
 //   map.onPick((lat, lng) => …)  calls back with the spot tapped   map.pin({ lat, lng })  one movable pin there
@@ -820,11 +820,20 @@ window.HousingMap = (() => {
     document.head.append(script)
   }))
 
-  // A person figure in a colour, for "where you are" (an SVG image, 28 x 36)
-  const personSvg = (color) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="36" viewBox="0 0 28 36">'
-    + '<g stroke="#fff" stroke-width="2" fill="' + color + '"><circle cx="14" cy="8" r="6"/>'
-    + '<path d="M5 34v-12a9 9 0 0 1 18 0v12z"/></g></svg>')
+  // Where you are: a little figure like Google's pegman (yellow, outlined, with a shadow at its feet), 30 x 44
+  const personSvg = () => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="44" viewBox="0 0 30 44">'
+    + '<ellipse cx="15" cy="41" rx="7" ry="2.5" fill="#000" opacity=".25"/>'
+    + '<g fill="#fbbc04" stroke="#a35200" stroke-width="1.6" stroke-linejoin="round">'
+    + '<path d="M10.5 26v12.5a2 2 0 0 0 4 0V30h1v8.5a2 2 0 0 0 4 0V26z"/>'
+    + '<path d="M8 15a7 7 0 0 1 14 0v9a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"/>'
+    + '<path d="M8 16.5 5 24a1.8 1.8 0 0 0 3.3 1.4L10 21M22 16.5l3 7.5a1.8 1.8 0 0 1-3.3 1.4L20 21"/>'
+    + '<circle cx="15" cy="7" r="5"/></g></svg>')
+  // A star, for an event (an SVG path around 0,0, 10 across each way)
+  const STAR = 'M0 -10L2.53 -3.48L9.51 -3.09L4.09 1.33L5.88 8.09L0 4.3L-5.88 8.09L-4.09 1.33L-9.51 -3.09L-2.53 -3.48z'
+  const starSvg = (color) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="-13 -13 26 26"><path d="' + STAR
+    + '" transform="scale(1.15)" fill="' + color + '" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg>')
 
   async function googleMap(el, { key, lang, center }) {
     if (!window.google?.maps?.importLibrary) {
@@ -856,9 +865,10 @@ window.HousingMap = (() => {
         for (const it of items) {
           const marker = new Marker({
             map, position: { lat: it.lat, lng: it.lng }, title: it.title,
-            icon: it.person ? { url: personSvg(it.color), anchor: new google.maps.Point(14, 34) }
+            icon: it.person ? { url: personSvg(), anchor: new google.maps.Point(15, 41) }
+              : it.star ? { path: STAR, scale: 1.25, fillColor: it.color, fillOpacity: it.opacity ?? 0.95, strokeColor: '#fff', strokeWeight: 2 }
               : { path: SymbolPath.CIRCLE, scale: 8, fillColor: it.color, fillOpacity: it.opacity ?? 0.95, strokeColor: '#fff', strokeWeight: 2 },
-            zIndex: it.person ? 1000 : undefined,
+            zIndex: it.person ? 1000 : it.star ? 500 : undefined,
           })
           marker.addListener('click', () => open(it.id))
           markers.set(it.id, { marker, html: it.html })
@@ -914,7 +924,8 @@ window.HousingMap = (() => {
         markers.clear()
         openId = null
         for (const it of items) {
-          const m = (it.person ? L.marker([it.lat, it.lng], { icon: L.icon({ iconUrl: personSvg(it.color), iconSize: [28, 36], iconAnchor: [14, 34], popupAnchor: [0, -30] }), zIndexOffset: 1000 })
+          const m = (it.person ? L.marker([it.lat, it.lng], { icon: L.icon({ iconUrl: personSvg(), iconSize: [30, 44], iconAnchor: [15, 41], popupAnchor: [0, -38] }), zIndexOffset: 1000 })
+            : it.star ? L.marker([it.lat, it.lng], { icon: L.icon({ iconUrl: starSvg(it.color), iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -10] }), opacity: it.opacity ?? 0.95, zIndexOffset: 500 })
             : L.circleMarker([it.lat, it.lng], { radius: 8, weight: 2, color: '#fff', fillColor: it.color, fillOpacity: it.opacity ?? 0.95 }))
             .bindPopup(it.html, { maxWidth: 320 }).bindTooltip(it.title.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), { direction: 'top', offset: [0, -6] })
           m.on('popupopen', () => { openId = it.id })
@@ -2031,7 +2042,7 @@ var Matching = (() => {
     const near = (d) => !!here && meters(here, d) <= CLAIM_M + Math.min(here.accuracy || 0, SLACK_M)
     // Pins for the places, and for the events on now or starting within the hour (the rest are in the list only)
     const onMapNow = (d) => d.kind !== 'event' || (d.closes > nowS() && (d.starts ?? d.opens) <= nowS() + 3600)
-    const gMarkers = () => shown().filter(onMapNow).map((d) => ({ id: d.key, lat: d.lat, lng: d.lng, color: G_COLORS[d.type], opacity: gotWeek(d.key) || !isOpen(d) ? .4 : 1, title: d.name,
+    const gMarkers = () => shown().filter(onMapNow).map((d) => ({ id: d.key, lat: d.lat, lng: d.lng, color: G_COLORS[d.type], star: d.kind === 'event', opacity: gotWeek(d.key) || !isOpen(d) ? .4 : 1, title: d.name,
       html: '<div class="hpop" dir="auto"><b>' + G_EMOJI[d.type] + ' ' + gEsc(d.name) + '</b><br>' + (gotWeek(d.key) ? gEsc(d.kind === 'event' ? G.gotEvent : G.got)
         : !isOpen(d) ? gEsc(fill(G.opensAt, { t: gWhen.format(new Date(d.opens * 1000)) }))
         : near(d) ? '<button type="button" class="gbtn" data-gclaim="' + d.key + '">' + gEsc(G.collect) + '</button>'
