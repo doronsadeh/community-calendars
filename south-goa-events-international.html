@@ -363,6 +363,11 @@
   .grow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-bottom: 6px; border-radius: 10px; background: var(--bg); border-inline-start: 4px solid var(--k); }
   .grow .gemo { font-size: 22px; }
   .gtop .gemo { font-size: 18px; }
+  /* The leaders and the top places: two tabs in one spot */
+  .gtabs { display: flex; gap: 4px; margin: 18px 0 4px; border-bottom: 2px solid var(--line); max-width: 520px; }
+  .gtabs button { font: inherit; font-weight: 700; font-size: 15px; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 8px 10px; color: var(--muted); cursor: pointer; }
+  .gtabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--mango); }
+  .gtabs button:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .grow .gname { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .grow .gname small { color: var(--muted); font-size: 12px; }
   .ggot { font-size: 12px; color: #0e8a5f; font-weight: 600; white-space: nowrap; }
@@ -760,10 +765,9 @@
       <form class="gjoin" hidden><label for="gnick">What’s your name?</label><input id="gnick" name="nickname" maxlength="20" autocomplete="given-name" placeholder="Name" required><button class="gbtn">Let’s play</button><p class="aerr"></p></form>
       <p class="gme" hidden></p>
       <p class="gcrowns" hidden></p>
-      <h3>🏆 This week’s leaders</h3>
-      <div class="gboard"><p class="sub">Nobody has collected anything this week yet. The first treasure is waiting for you!</p></div>
-      <h3>🔥 Top places</h3>
-      <div class="gspots"><p class="sub">No place collected yet this week.</p></div>
+      <div class="gtabs" role="tablist"><button type="button" role="tab" id="gtab-board" aria-controls="gpan-board" aria-selected="true" data-gtab="board">🏆 This week’s leaders</button><button type="button" role="tab" id="gtab-spots" aria-controls="gpan-spots" aria-selected="false" tabindex="-1" data-gtab="spots">🔥 Top places</button></div>
+      <div class="gboard" id="gpan-board" role="tabpanel" aria-labelledby="gtab-board"><p class="sub">Nobody has collected anything this week yet. The first treasure is waiting for you!</p></div>
+      <div class="gspots" id="gpan-spots" role="tabpanel" aria-labelledby="gtab-spots" hidden><p class="sub">No place collected yet this week.</p></div>
       <div class="gbar"><button type="button" class="chip" data-glocate>📍 What’s near me?</button><span class="gstatus" aria-live="polite"></span></div>
       <div class="pbody"><div class="hmap"></div><div class="glist"></div></div>
       <h3>My collection</h3>
@@ -2138,6 +2142,17 @@ var Matching = (() => {
         loadBoard()
       } catch (e2) { err.textContent = errText(e2) }
     })
+    // The leaders / top places tabs: one table at a time (arrow keys move between the tabs)
+    const gTabs = [...gsec.querySelectorAll('[data-gtab]')]
+    const gTab = (b) => { for (const x of gTabs) { const on = x === b; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; gsec.querySelector('#' + x.getAttribute('aria-controls')).hidden = !on } }
+    for (const b of gTabs) {
+      b.addEventListener('click', () => gTab(b))
+      b.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+        const o = gTabs[(gTabs.indexOf(b) + 1) % gTabs.length]
+        gTab(o); o.focus()
+      })
+    }
     gsec.querySelector('[data-glocate]').addEventListener('click', () => locate(false))
     // The weekly post in the groups links to page#treasures
     if (location.hash === '#treasures' && !matchMedia('(pointer: fine) and (hover: hover)').matches) setTimeout(() => gem?.click(), 0)
