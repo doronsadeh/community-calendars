@@ -2682,14 +2682,15 @@ window.HousingMap = (() => {
     const url = location.origin + location.pathname + '#' + id
     history.replaceState(null, '', '#' + id)
     const title = (d?.querySelector('summary, .ht, .what, .fname, .tx')?.textContent || document.title).trim().replace(/s+/g, ' ').slice(0, 120)
+    // The question's (or card's) title goes with the link, in the text itself: WhatsApp and others drop the share title
     try {
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) return await navigator.share({ title, url })
-      await navigator.clipboard.writeText(url)
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) return await navigator.share({ title, text: title, url })
+      await navigator.clipboard.writeText(title + '\n' + url)
       const label = b.textContent
       b.textContent = '✓ ' + "Link copied"
       setTimeout(() => (b.textContent = label), 1500)
     } catch (err) {
-      if (err.name !== 'AbortError') prompt("Copy link", url)
+      if (err.name !== 'AbortError') prompt("Copy link", title + ' ' + url)
     }
   })
 
