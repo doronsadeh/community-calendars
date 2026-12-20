@@ -363,6 +363,8 @@
   .grow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-bottom: 6px; border-radius: 10px; background: var(--bg); border-inline-start: 4px solid var(--k); }
   .grow .gemo { font-size: 22px; }
   .gtop .gemo { font-size: 18px; }
+  .gtop .gspot { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--mango); text-underline-offset: 3px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
+  .gtop .gspot:hover { text-decoration-thickness: 2px; }
   /* The leaders and the top places: two tabs in one spot */
   .gtabs { display: flex; gap: 4px; margin: 18px 0 4px; border-bottom: 2px solid var(--line); max-width: 520px; }
   .gtabs button { font: inherit; font-weight: 700; font-size: 15px; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 8px 10px; color: var(--muted); cursor: pointer; }
@@ -997,13 +999,14 @@ window.HousingMap = (() => {
           if (last.pick) impl.onPick(last.pick)
           if (last.pin) impl.pin(last.pin)
           if (last.move) impl.onMove(last.move)
+          if (last.show) impl.show(...last.show) // a pin opened before the switch
         }
       }
       return {
         set(items) { last.items = spread(items); impl.set(last.items) },
         fit(points, maxZoom) { last.fit = [points, maxZoom]; impl.fit(points, maxZoom) },
-        show: (id, zoom) => impl.show(id, zoom),
-        close: () => impl.close(),
+        show(id, zoom) { last.show = [id, zoom]; return impl.show(id, zoom) },
+        close() { last.show = null; impl.close() },
         resize: () => impl.resize(),
         onPick(cb) { last.pick = cb; impl.onPick(cb) },
         pin(p) { last.pin = p; impl.pin(p) },
@@ -2016,7 +2019,7 @@ var Matching = (() => {
       gsec.querySelector('.gspots').innerHTML = spots.length ? '<ol class="gtop">' + spots.map((s, i) => {
         const d = DROPS.find((x) => x.key === s.key)
         return '<li><span class="gpos">' + (i + 1) + '</span><span class="gemo" aria-hidden="true">' + ((d && G_EMOJI[d.type]) || (s.kind === 'event' ? '🎉' : '📍')) + '</span>'
-          + '<b dir="auto">' + gEsc(s.title) + '</b><span class="gpts">' + gEsc(s.players === 1 ? G.collectors[0] : fill(G.collectors[1], { n: s.players })) + '</span></li>'
+          + (d ? '<b><button type="button" class="gspot" dir="auto" data-gshow="' + gEsc(s.key) + '">' + gEsc(s.title) + '</button></b>' : '<b dir="auto">' + gEsc(s.title) + '</b>') + '<span class="gpts">' + gEsc(s.players === 1 ? G.collectors[0] : fill(G.collectors[1], { n: s.players })) + '</span></li>'
       }).join('') + '</ol>' : '<p class="sub">' + gEsc(G.spotsEmpty) + '</p>'
     }
     function drawList() {
@@ -2195,14 +2198,22 @@ var Matching = (() => {
     gsec.addEventListener('click', (e) => { const b = e.target.closest('[data-gclaim]'); if (b) collect(b.dataset.gclaim) })
     // Tapping a treasure in the list (not its Collect button): the map centres and zooms in on it, opening its pin; an
     // event not on the map yet has none, so the map just centres on its venue
+    async function showOnMap(key, block = 'nearest') {
+      const d = DROPS.find((x) => x.key === key)
+      if (!d) return
+      // The map is drawn once it's scrolled near, and takes a moment to load; a top place can be tapped before that
+      if (!gmap) { gDraw(); for (let i = 0; i < 50 && !gmap; i++) await new Promise((r) => setTimeout(r, 200)) }
+      if (!gmap) return
+      if (!gmap.show(d.key, 17)) gmap.fit([{ lat: d.lat, lng: d.lng }], 17)
+      gsec.querySelector('.hmap').scrollIntoView({ block, behavior: 'smooth' })
+    }
     gsec.querySelector('.glist').addEventListener('click', (e) => {
       const row = e.target.closest('[data-gkey]')
       if (!row || e.target.closest('button') || !gmap) return
-      const d = DROPS.find((x) => x.key === row.dataset.gkey)
-      if (!d) return
-      if (!gmap.show(d.key, 17)) gmap.fit([{ lat: d.lat, lng: d.lng }], 17)
-      gsec.querySelector('.hmap').scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+      showOnMap(row.dataset.gkey)
     })
+    // A top place's name: the same, from the Top places tab
+    gsec.querySelector('.gspots').addEventListener('click', (e) => { const b = e.target.closest('[data-gshow]'); if (b) showOnMap(b.dataset.gshow, 'center') })
     SEARCH.game = (ts) => { gTerms = ts; if (gmap) gmap.set(gMarkers()); return drawList() }
     drawAll()
     new IntersectionObserver((entries, obs) => { if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); gDraw() } }, { rootMargin: '200px' }).observe(gsec.querySelector('.hmap'))
