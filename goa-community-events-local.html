@@ -2447,13 +2447,32 @@ window.HousingMap = (() => {
     formsOf.set(t, out)
     return out
   }
+  // A Hebrew word without its vowel letters (א ו י) after the first letter: פאטנאמ and פטנמ are both פטנמ
+  const skel = (w) => /[א-ת]/.test(w) ? w[0] + w.slice(1).replace(/[אוי]/g, '') : w
+  // Whether two words are at most one edit apart: a letter added, missing or changed, or two next to each other swapped
+  function oneEdit(a, b) {
+    if (a === b) return true
+    if (Math.abs(a.length - b.length) > 1) return false
+    let i = 0
+    while (i < a.length && i < b.length && a[i] === b[i]) i++
+    if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2))
+    return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1)
+  }
   // How well one typed word matches one word of the text (0 = not at all): 3 the same word, 2 a word that starts with
-  // it or is its singular or plural
+  // it or is its singular or plural, 1 one spelled a little differently (see above)
   function wordScore(t, w) {
     let best = 0
+    const st = skel(t)
     for (const b of bases(w)) {
       if (b === t) return 3
       if (b.startsWith(t) || forms(t).has(b)) best = 2
+      else if (!best) {
+        const sb = skel(b)
+        // Hebrew without its vowel letters (4 letters or more left, so קפה isn't קופה): the same word, or the start of one
+        if ((st !== t || sb !== b) && st.length >= 4 && sb.startsWith(st)) best = 1
+        // A long word: one edit from the word, or from its start (typing in progress)
+        if (!best && t.length >= 6 && (oneEdit(t, b) || (b.length > t.length && [t.length - 1, t.length, t.length + 1].some((n) => oneEdit(t, b.slice(0, n)))))) best = 1
+      }
     }
     return best
   }
