@@ -377,7 +377,9 @@
   .gset h4 { margin: 14px 0 8px; font-size: 15px; }
   .gcrowns { margin: 0 0 8px; font-weight: 600; }
   .glist .grow { cursor: pointer; }
-  a.gnav, .hpop a.gnav { display: inline-block; margin-top: 6px; text-decoration: none; font-size: 12px; padding: 3px 10px; background: #fff; color: #0e5c5a; border: 1.5px solid var(--mango); }
+  /* margin all round, so its focus ring isn't cut off by the popup's edges */
+  a.gnav, .hpop a.gnav { display: inline-block; margin: 8px 6px 6px; text-decoration: none; font-size: 12px; padding: 3px 10px; background: #fff; color: #0e5c5a; border: 1.5px solid var(--mango); }
+  a.gnav:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
   a.gnav:hover { background: color-mix(in srgb, var(--mango) 15%, #fff); }
   .gtop { list-style: none; margin: 8px 0; padding: 0; max-width: 520px; }
   .gtop li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; }
