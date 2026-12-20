@@ -228,10 +228,17 @@
   .allres .ars { display: block; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .allres .armore { font: inherit; font-size: 14px; background: none; border: 0; padding: 4px 16px 10px; color: var(--fg); text-decoration: underline; text-decoration-color: var(--mango); text-underline-offset: 3px; cursor: pointer; }
   .allres .arnone { margin: 12px 16px; color: var(--muted); }
-  .gembtn { flex: none; width: 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; cursor: pointer; padding: 0; border-radius: 12px;
-    background: linear-gradient(135deg, rgb(120 200 255 / .35), rgb(190 120 255 / .35)); border: 1.5px solid rgb(255 255 255 / .6);
-    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: 0 0 12px rgb(160 200 255 / .45); }
-  .gembtn[aria-pressed="true"] { background: rgb(255 255 255 / .92); box-shadow: 0 0 0 3px var(--mango); }
+  /* A bare gem, no button around it: large, lifted off the page by a shadow and a glow, gently pulsing so it reads as
+     something to tap; it grows a little under the finger. The tap area stays 46px. */
+  .gembtn { flex: none; width: 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center; font-size: 34px; line-height: 1; cursor: pointer; padding: 0;
+    background: none; border: 0; border-radius: 50%; -webkit-tap-highlight-color: transparent;
+    filter: drop-shadow(0 2px 3px rgb(0 0 0 / .45)) drop-shadow(0 0 8px rgb(140 210 255 / .9));
+    transition: transform .15s ease; animation: gempulse 2.4s ease-in-out infinite; }
+  .gembtn:active { transform: scale(1.18); }
+  .gembtn:focus-visible { outline: 2px solid var(--mango); outline-offset: 2px; }
+  .gembtn[aria-pressed="true"] { animation: none; transform: scale(1.12); filter: drop-shadow(0 2px 3px rgb(0 0 0 / .45)) drop-shadow(0 0 10px var(--mango)); }
+  @keyframes gempulse { 50% { transform: scale(1.1); filter: drop-shadow(0 2px 3px rgb(0 0 0 / .45)) drop-shadow(0 0 14px rgb(170 225 255 / 1)); } }
+  @media (prefers-reduced-motion: reduce) { .gembtn { animation: none; } }
   .tabs [data-tab="game"] { display: none; }
   /* The game is played walking around: not on a computer (its main pointer a mouse). Phones are told apart by their
      touch screen alone: some (Samsung's) also report hovering */
