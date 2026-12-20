@@ -353,7 +353,6 @@
   .gjoin label { font-weight: 600; }
   .gjoin input { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; min-width: 0; flex: 1 1 140px; max-width: 240px; }
   .gjoin .aerr { flex-basis: 100%; margin: 0; }
-  .gjoin .gpriv { flex-basis: 100%; color: var(--muted, #667); }
   .gme { font-weight: 700; color: var(--sea); margin: 8px 0; }
   .gbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; }
   .gstatus { font-size: 13px; color: var(--muted); }
@@ -757,8 +756,7 @@
   <section class="game" aria-label="ציד אוצרות">
       <h2>ציד אוצרות</h2>
       <p class="gintro">כל מקום על המפה הוא אוצר. מגיעים עד 100 מטר ממנו, מספרים אם הוא עדיין שם ואוספים את הקלף שלו ו-10 נקודות. כל מקום אפשר לאסוף שוב בכל שבוע. 🎉 אירועים הם אוצרות נדירים: 15 נקודות, רק בזמן שהם קורים, ו-5 נקודות בונוס ל-10 הראשונים.</p>
-      <form class="gjoin" hidden><label for="gnick">בחרו כינוי כדי לשחק:</label><input id="gnick" name="nickname" maxlength="20" autocomplete="nickname" placeholder="כינוי" required><input name="realname" maxlength="60" autocomplete="name" placeholder="השם האמיתי שלכם" aria-label="השם האמיתי שלכם" required><button class="gbtn">בואו נשחק</button><small class="gpriv">🔒 השם רק למנהלים: על הדף מופיע רק הכינוי.</small><p class="aerr"></p></form>
-      <form class="gjoin gname" hidden><label for="greal">הוסיפו את השם שלכם (רק המנהלים רואים אותו):</label><input id="greal" name="realname" maxlength="60" autocomplete="name" placeholder="השם האמיתי שלכם" required><button class="gbtn">שמירה</button><p class="aerr"></p></form>
+      <form class="gjoin" hidden><label for="gnick">מה השם שלכם?</label><input id="gnick" name="nickname" maxlength="20" autocomplete="given-name" placeholder="שם" required><button class="gbtn">בואו נשחק</button><p class="aerr"></p></form>
       <p class="gme" hidden></p>
       <p class="gcrowns" hidden></p>
       <h3>🏆 המקומיים של השבוע</h3>
@@ -767,7 +765,7 @@
       <div class="pbody"><div class="hmap"></div><div class="glist"></div></div>
       <h3>האוסף שלי</h3>
       <div class="gsets"></div>
-      <p class="note">המיקום שלכם נבדק רק כשלוחצים "איסוף", ולא נשמר. נשמרים הכינוי, השם (רק המנהלים רואים אותו), האוצרות שאספתם ומתי. הכינוי שמור בטלפון הזה בלבד: בטלפון אחר מתחילים מחדש.</p>
+      <p class="note">המיקום שלכם נבדק רק כשלוחצים "איסוף", ולא נשמר. נשמרים השם, האוצרות שאספתם ומתי. השם שמור בטלפון הזה בלבד: בטלפון אחר מתחילים מחדש.</p>
       <dialog class="gdlg"></dialog>
     </section>
   <section class="food" aria-label="אוכל בקהילה: מבשלים, אופים, מסעדות ובתי קפה">
@@ -1936,7 +1934,7 @@ var Matching = (() => {
 
   const gsec = document.querySelector('.game')
   if (gsec) {
-    const G = {"tab":"אוצרות","title":"ציד אוצרות","search":"חיפוש אוצרות לפי שם או אזור","intro":"כל מקום על המפה הוא אוצר. מגיעים עד 100 מטר ממנו, מספרים אם הוא עדיין שם ואוספים את הקלף שלו ו-10 נקודות. כל מקום אפשר לאסוף שוב בכל שבוע. 🎉 אירועים הם אוצרות נדירים: 15 נקודות, רק בזמן שהם קורים, ו-5 נקודות בונוס ל-10 הראשונים.","join":"בחרו כינוי כדי לשחק:","nickPh":"כינוי","realPh":"השם האמיתי שלכם","realNote":"השם רק למנהלים: על הדף מופיע רק הכינוי.","nameAsk":"הוסיפו את השם שלכם (רק המנהלים רואים אותו):","nameSave":"שמירה","start":"בואו נשחק","me":"{nick} · {points} נקודות · {cards}","cards":["קלף אחד","{n} קלפים"],"inView":"{n} אוצרות בתצוגת המפה","noneInView":"אין אוצרות בחלק הזה של המפה. הזיזו או הקטינו את המפה.","locate":"📍 מה יש לידי?","locating":"מאתרים אתכם…","located":"המרחקים מעודכנים. המיקום נשאר בטלפון.","away":"{d} ממך","m":"מ׳","km":"ק״מ","collect":"איסוף","got":"✓ נאסף השבוע","ask":"האם {name} עדיין כאן ופתוח?","open":"✅ כן, פתוח","closed":"❌ נסגר או לא קיים","changed":"✏️ משהו השתנה","notePh":"מה השתנה? שעות, מחירים, מיקום…","send":"שליחה","cancel":"ביטול","checking":"בודקים את המיקום…","close":"סגירה","won":"הקלף שלכם! +{p} נקודות","thanks":"תודה על העדכון: מנהל/ת יבדקו אותו.","again":"בשבוע הבא אפשר לאסוף אותו שוב.","board":"🏆 המקומיים של השבוע","boardEmpty":"עוד אף אחד לא אסף השבוע. האוצר הראשון מחכה לכם!","pts":"{n} נק׳","rank":"מקום {n} השבוע","crowns":"👑 השלמתם את הסט של: {a}","boardNote":"השבוע מתחיל ביום שני. 👑 = השלימו את כל הקלפים של כפר.","collection":"האוסף שלי","empty":"הקלפים שתאספו יופיעו כאן.","common":"רגיל","rare":"נדיר","event":"אירוע","events":"אירועים","navigate":"ניווט לשם","youHere":"אתם כאן","nearHere":{"0":"אין אוצר בטווח 100 מ׳. לכו לאחד הסימונים","1":"אוצר אחד לאיסוף כאן!","n":"{n} אוצרות לאיסוף כאן!"},"askEvent":"האם {name} קורה עכשיו?","openEvent":"✅ כן, זה קורה","closedEvent":"❌ לא קורה","openNow":"פתוח עכשיו!","opensAt":"נפתח {t}","gotEvent":"✓ נאסף","note":"המיקום שלכם נבדק רק כשלוחצים \"איסוף\", ולא נשמר. נשמרים הכינוי, השם (רק המנהלים רואים אותו), האוצרות שאספתם ומתי. הכינוי שמור בטלפון הזה בלבד: בטלפון אחר מתחילים מחדש.","err":{"too far":"עוד לא מספיק קרוב: צריך להיות עד 100 מטר מהמקום. אתם {d} ממנו.","already":"כבר אספתם את האוצר הזה השבוע.","daily limit":"הגעתם למקסימום האיסופים להיום. נתראה מחר!","too fast":"זה רחוק מדי מהאוצר הקודם בשביל הזמן שעבר.","no position":"אין מיקום מהטלפון.","blocked":"הכינוי הזה נחסם.","no player":"השחקן לא נמצא. בחרו כינוי מחדש.","name length":"שם צריך 2 עד 60 תווים.","name characters":"בשם רק אותיות ורווחים.","nickname taken":"הכינוי הזה כבר תפוס.","nickname length":"כינוי צריך 2 עד 20 תווים.","nickname characters":"רק אותיות, מספרים, רווחים ואימוג׳י.","nickname rude":"נסו כינוי אחר.","missing note":"כתבו מה השתנה.","not open":"האוצר הזה עוד לא נפתח, או שכבר נסגר.","too many":"יותר מדי ניסיונות. נסו שוב בעוד שעה.","geo":"הטלפון לא נתן מיקום. אפשרו גישה למיקום לאתר הזה ונסו שוב.","":"משהו לא עבד. נסו שוב."},"areas":{"palolem":"פאלולים","colomb":"קולומב","patnem":"פאטנם","chaudi":"צ'אודי","rajbag":"ראג'באג","agonda":"אגונדה","galgibag":"גלג'יבאג","cola":"קולה","polem":"פולם","goa":"דרום גואה"}}, G_TYPES = {"atm":"כספומטים והמרה","shop":"חנויות","food":"מסעדות ובתי קפה","pharmacy":"בתי מרקחת","health":"מרפאות ורופאים","beach":"חופים וטבע","wellness":"יוגה וספא","activity":"פעילויות","service":"שירותים","transport":"תחבורה ודלק","other":"אחר"}, G_COLORS = {"atm":"#0e8a5f","shop":"#1c64c8","food":"#d9480f","pharmacy":"#c2255c","health":"#e03131","beach":"#0b8fa8","wellness":"#7b4bc4","activity":"#b8740a","service":"#5c6b7a","transport":"#343a40","other":"#868e96"}, G_EMOJI = {"atm":"🏧","shop":"🛍️","food":"🍛","pharmacy":"💊","health":"🩺","beach":"🏖️","wellness":"🧘","activity":"🎟️","service":"🛠️","transport":"🛺","other":"✨"}
+    const G = {"tab":"אוצרות","title":"ציד אוצרות","search":"חיפוש אוצרות לפי שם או אזור","intro":"כל מקום על המפה הוא אוצר. מגיעים עד 100 מטר ממנו, מספרים אם הוא עדיין שם ואוספים את הקלף שלו ו-10 נקודות. כל מקום אפשר לאסוף שוב בכל שבוע. 🎉 אירועים הם אוצרות נדירים: 15 נקודות, רק בזמן שהם קורים, ו-5 נקודות בונוס ל-10 הראשונים.","join":"מה השם שלכם?","nickPh":"שם","start":"בואו נשחק","me":"{nick} · {points} נקודות · {cards}","cards":["קלף אחד","{n} קלפים"],"inView":"{n} אוצרות בתצוגת המפה","noneInView":"אין אוצרות בחלק הזה של המפה. הזיזו או הקטינו את המפה.","locate":"📍 מה יש לידי?","locating":"מאתרים אתכם…","located":"המרחקים מעודכנים. המיקום נשאר בטלפון.","away":"{d} ממך","m":"מ׳","km":"ק״מ","collect":"איסוף","got":"✓ נאסף השבוע","ask":"האם {name} עדיין כאן ופתוח?","open":"✅ כן, פתוח","closed":"❌ נסגר או לא קיים","changed":"✏️ משהו השתנה","notePh":"מה השתנה? שעות, מחירים, מיקום…","send":"שליחה","cancel":"ביטול","checking":"בודקים את המיקום…","close":"סגירה","won":"הקלף שלכם! +{p} נקודות","thanks":"תודה על העדכון: מנהל/ת יבדקו אותו.","again":"בשבוע הבא אפשר לאסוף אותו שוב.","board":"🏆 המקומיים של השבוע","boardEmpty":"עוד אף אחד לא אסף השבוע. האוצר הראשון מחכה לכם!","pts":"{n} נק׳","rank":"מקום {n} השבוע","crowns":"👑 השלמתם את הסט של: {a}","boardNote":"השבוע מתחיל ביום שני. 👑 = השלימו את כל הקלפים של כפר.","collection":"האוסף שלי","empty":"הקלפים שתאספו יופיעו כאן.","common":"רגיל","rare":"נדיר","event":"אירוע","events":"אירועים","navigate":"ניווט לשם","youHere":"אתם כאן","nearHere":{"0":"אין אוצר בטווח 100 מ׳. לכו לאחד הסימונים","1":"אוצר אחד לאיסוף כאן!","n":"{n} אוצרות לאיסוף כאן!"},"askEvent":"האם {name} קורה עכשיו?","openEvent":"✅ כן, זה קורה","closedEvent":"❌ לא קורה","openNow":"פתוח עכשיו!","opensAt":"נפתח {t}","gotEvent":"✓ נאסף","note":"המיקום שלכם נבדק רק כשלוחצים \"איסוף\", ולא נשמר. נשמרים השם, האוצרות שאספתם ומתי. השם שמור בטלפון הזה בלבד: בטלפון אחר מתחילים מחדש.","err":{"too far":"עוד לא מספיק קרוב: צריך להיות עד 100 מטר מהמקום. אתם {d} ממנו.","already":"כבר אספתם את האוצר הזה השבוע.","daily limit":"הגעתם למקסימום האיסופים להיום. נתראה מחר!","too fast":"זה רחוק מדי מהאוצר הקודם בשביל הזמן שעבר.","no position":"אין מיקום מהטלפון.","blocked":"השם הזה נחסם.","no player":"השחקן לא נמצא. הכניסו שם מחדש.","nickname taken":"השם הזה כבר תפוס. הוסיפו משהו (למשל אות משם המשפחה).","nickname length":"שם צריך 2 עד 20 תווים.","nickname characters":"רק אותיות, מספרים, רווחים ואימוג׳י.","nickname rude":"נסו שם אחר.","missing note":"כתבו מה השתנה.","not open":"האוצר הזה עוד לא נפתח, או שכבר נסגר.","too many":"יותר מדי ניסיונות. נסו שוב בעוד שעה.","geo":"הטלפון לא נתן מיקום. אפשרו גישה למיקום לאתר הזה ונסו שוב.","":"משהו לא עבד. נסו שוב."},"areas":{"palolem":"פאלולים","colomb":"קולומב","patnem":"פאטנם","chaudi":"צ'אודי","rajbag":"ראג'באג","agonda":"אגונדה","galgibag":"גלג'יבאג","cola":"קולה","polem":"פולם","goa":"דרום גואה"}}, G_TYPES = {"atm":"כספומטים והמרה","shop":"חנויות","food":"מסעדות ובתי קפה","pharmacy":"בתי מרקחת","health":"מרפאות ורופאים","beach":"חופים וטבע","wellness":"יוגה וספא","activity":"פעילויות","service":"שירותים","transport":"תחבורה ודלק","other":"אחר"}, G_COLORS = {"atm":"#0e8a5f","shop":"#1c64c8","food":"#d9480f","pharmacy":"#c2255c","health":"#e03131","beach":"#0b8fa8","wellness":"#7b4bc4","activity":"#b8740a","service":"#5c6b7a","transport":"#343a40","other":"#868e96"}, G_EMOJI = {"atm":"🏧","shop":"🛍️","food":"🍛","pharmacy":"💊","health":"🩺","beach":"🏖️","wellness":"🧘","activity":"🎟️","service":"🛠️","transport":"🛺","other":"✨"}
     const G_URL = "https://grom.tail08781e.ts.net/game", G_KEY = 'game:' + 3, G_MAPS_KEY = "AIzaSyCn-eRjjvOhbivqJ_WVASkxCZwohKcTxbw"
     const CLAIM_M = 100, SLACK_M = 50
     const gEsc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
@@ -1983,8 +1981,6 @@ var Matching = (() => {
       + '<b dir="auto">' + gEsc(d.name) + '</b><span class="gsub">' + gEsc(G.areas[d.area] || '') + ' · ' + gEsc(G_TYPES[d.type] || '') + '</span><span class="grar">' + (got ? gEsc(d.kind === 'event' ? G.rare : G.common) : '?') + '</span></div>'
     function drawMe() {
       gsec.querySelector('.gjoin').hidden = !!who
-      // A player from before names were asked: a small form for theirs
-      gsec.querySelector('.gname').hidden = !who || !state || state.named !== false
       const box = gsec.querySelector('.gme')
       box.hidden = !who
       const n = new Set((state?.claims ?? []).map((c) => c.drop_key)).size
@@ -2123,19 +2119,13 @@ var Matching = (() => {
       const f = e.currentTarget, err = f.querySelector('.aerr')
       err.textContent = ''
       try {
-        state = await post('/join', { calendar: 3, nickname: f.nickname.value, name: f.realname.value })
+        state = await post('/join', { calendar: 3, nickname: f.nickname.value })
         who = { player: state.player, nickname: state.nickname }
         try { localStorage.setItem(G_KEY, JSON.stringify(who)) } catch {}
         loaded = true
         drawAll()
         loadBoard()
       } catch (e2) { err.textContent = errText(e2) }
-    })
-    gsec.querySelector('.gname').addEventListener('submit', async (e) => {
-      e.preventDefault()
-      const f = e.currentTarget, err = f.querySelector('.aerr')
-      err.textContent = ''
-      try { state = await post('/name', { player: who.player, name: f.realname.value }); drawAll() } catch (e2) { err.textContent = errText(e2) }
     })
     gsec.querySelector('[data-glocate]').addEventListener('click', () => locate(false))
     // The weekly post in the groups links to page#treasures
