@@ -394,6 +394,15 @@
   .gtop .gpts { font-weight: 700; color: var(--sea); white-space: nowrap; }
   .gset h4 span { color: var(--muted); font-weight: 400; }
   .ggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  /* The rest of a set: a closed deck (cards stacked behind it), opened by a tap */
+  .gdeck { position: relative; font: inherit; min-height: 150px; border: 0; border-radius: 12px; cursor: pointer; color: var(--sea-fg);
+    background: repeating-linear-gradient(45deg, var(--sea), var(--sea) 8px, color-mix(in srgb, var(--sea) 80%, #fff) 8px, color-mix(in srgb, var(--sea) 80%, #fff) 16px);
+    box-shadow: 4px 4px 0 -1px var(--panel), 4px 4px 0 0 var(--sea), 8px 8px 0 -1px var(--panel), 8px 8px 0 0 var(--sea);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: 0 8px 8px 0; }
+  .gdeck .gdeckn { font-size: 26px; font-weight: 800; background: var(--sea); padding: 0 10px; border-radius: 10px; }
+  .gdeck .gdeckt { font-size: 12px; font-weight: 700; background: var(--sea); padding: 1px 8px; border-radius: 8px; }
+  .gdeck:hover { transform: translateY(-2px); }
+  .gdeck:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .gcard { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 14px 8px 10px; border-radius: 12px; min-height: 150px; box-sizing: border-box;
     color: #fff; background: linear-gradient(160deg, color-mix(in srgb, var(--k) 70%, #fff), var(--k) 55%, color-mix(in srgb, var(--k) 70%, #000)); box-shadow: 0 2px 8px rgb(0 0 0 / .25), inset 0 0 0 3px rgb(255 255 255 / .35); overflow: hidden; }
   .gcard .gemo { font-size: 32px; line-height: 1.2; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .3)); }
@@ -2003,7 +2012,7 @@ The simplest is to go to the app <a href="https://tinyurl.com/3k3r88dt" target="
     </section>
   <section class="game" aria-label="Treasure hunt">
       <h2>Treasure hunt</h2>
-      <p class="gintro">Every place on the map is a treasure. Get within 100 m of it, tell us if it’s still there, and collect its card and 10 points. Each place can be collected again every week. 🎉 Events are rare treasures: 15 points, only while they’re on, and 5 bonus points for the first 10.</p>
+      <p class="gintro">Every place on the map is a treasure. Get within 100 m of it, tell us if it’s still there, and collect its card and 10 points. Each place can be collected again every week. Events are rare treasures: 15 points, only while they’re on, and 5 bonus points for the first 10. And every day 3 secret prizes of 50 points are hidden at places on the map: the first to collect at one wins it, and they change every day.</p>
       <form class="gjoin" hidden><label for="gnick">What’s your name?</label><input id="gnick" name="nickname" maxlength="20" autocomplete="given-name" placeholder="Name" required><button class="gbtn">Let’s play</button><p class="aerr"></p></form>
       <p class="gme" hidden></p>
       <p class="gcrowns" hidden></p>
@@ -2057,8 +2066,10 @@ The simplest is to go to the app <a href="https://tinyurl.com/3k3r88dt" target="
 <script>// The housing map, shared by the viewer (served as /housing-map.js) and the public website (inlined by site.mjs).
 // Google Maps when a key is given (GOOGLE_MAPS_KEY), otherwise Leaflet with OpenStreetMap. Both offer the same calls:
 //   const map = await HousingMap.create(element, { key, lang, center: { lat, lng } })
-//   map.set([{ id, lat, lng, color, opacity, title, html, person, star }])  draws the markers (an open popup stays open;
-//     person: a pegman-like figure, for where you are, instead of a dot; star: a star in that colour, for an event)
+//   map.set([{ id, lat, lng, color, opacity, title, html, person, star, icon }])  draws the markers (an open popup stays open;
+//     person: a pegman-like figure, for where you are, instead of a dot; star: a star in that colour, for an event;
+//     icon: a tiny round icon of that kind in that colour: food, atm, shop, pharmacy, health, beach, wellness, activity,
+//     service, transport, other, event)
 //   map.fit([{ lat, lng }], maxZoom)   map.show(id, zoom)  centres on a marker (zoomed in to zoom) and opens it
 //   map.close()   map.resize()
 //   map.onPick((lat, lng) => …)  calls back with the spot tapped   map.pin({ lat, lng })  one movable pin there
@@ -2089,6 +2100,28 @@ window.HousingMap = (() => {
     + '<path d="M8 15a7 7 0 0 1 14 0v9a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"/>'
     + '<path d="M8 16.5 5 24a1.8 1.8 0 0 0 3.3 1.4L10 21M22 16.5l3 7.5a1.8 1.8 0 0 1-3.3 1.4L20 21"/>'
     + '<circle cx="15" cy="7" r="5"/></g></svg>')
+  // Tiny icons: a round badge in the marker's colour with a white line drawing of its kind (24 x 24 drawings)
+  const GLYPHS = {
+    food: '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-2 1.5-3 4-3 7.5h3V21"/>',
+    atm: '<rect x="3" y="7" width="18" height="10" rx="1.5"/><circle cx="12" cy="12" r="2.4"/>',
+    shop: '<path d="M5.5 8h13l-1.2 13H6.7z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+    pharmacy: '<path d="M12 5v14M5 12h14"/>',
+    health: '<path d="M3 12h4l2.5-5 4 10 2.5-5H21"/>',
+    beach: '<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v9"/>',
+    wellness: '<path d="M12 20c-4.5-2.5-7-6-7-10 3.5.5 6 3 7 6.5 1-3.5 3.5-6 7-6.5 0 4-2.5 7.5-7 10z"/>',
+    activity: '<path d="M3 8h18v3a2 2 0 0 0 0 3.5V18H3v-3.5A2 2 0 0 0 3 11z"/><path d="M14 8v10" stroke-dasharray="2 2"/>',
+    service: '<path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.5-8.5a4 4 0 0 1-2-2z"/>',
+    transport: '<path d="M4 16v-4.5L6.5 7h11l2.5 4.5V16z"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/>',
+    other: '<circle cx="12" cy="12" r="3"/>',
+    event: '<path d="M12 3.5l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.6 6.6 19.7l1.3-6-4.5-4 6-.6z" fill="#fff"/>',
+  }
+  const ICON_PX = 26
+  const iconSvg = (kind, color) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="' + ICON_PX + '" height="' + ICON_PX + '" viewBox="0 0 26 26">'
+    + '<circle cx="13" cy="13" r="11.6" fill="' + color + '" stroke="#fff" stroke-width="1.8"/>'
+    + '<g transform="translate(5.5 5.5) scale(.625)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'
+    + (GLYPHS[kind] ?? GLYPHS.other) + '</g></svg>')
+
   // A star, for an event (an SVG path around 0,0, 10 across each way)
   const STAR = 'M0 -10L2.53 -3.48L9.51 -3.09L4.09 1.33L5.88 8.09L0 4.3L-5.88 8.09L-4.09 1.33L-9.51 -3.09L-2.53 -3.48z'
   const starSvg = (color) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
@@ -2126,9 +2159,11 @@ window.HousingMap = (() => {
           const marker = new Marker({
             map, position: { lat: it.lat, lng: it.lng }, title: it.title,
             icon: it.person ? { url: personSvg(), anchor: new google.maps.Point(15, 41) }
+              : it.icon ? { url: iconSvg(it.icon, it.color), scaledSize: new google.maps.Size(ICON_PX, ICON_PX), anchor: new google.maps.Point(ICON_PX / 2, ICON_PX / 2) }
               : it.star ? { path: STAR, scale: 1.25, fillColor: it.color, fillOpacity: it.opacity ?? 0.95, strokeColor: '#fff', strokeWeight: 2 }
               : { path: SymbolPath.CIRCLE, scale: 8, fillColor: it.color, fillOpacity: it.opacity ?? 0.95, strokeColor: '#fff', strokeWeight: 2 },
-            zIndex: it.person ? 1000 : it.star ? 500 : undefined,
+            opacity: it.icon ? it.opacity ?? 1 : undefined,
+            zIndex: it.person ? 1000 : it.star || it.icon === 'event' ? 500 : undefined,
           })
           marker.addListener('click', () => open(it.id))
           markers.set(it.id, { marker, html: it.html })
@@ -2185,6 +2220,7 @@ window.HousingMap = (() => {
         openId = null
         for (const it of items) {
           const m = (it.person ? L.marker([it.lat, it.lng], { icon: L.icon({ iconUrl: personSvg(), iconSize: [30, 44], iconAnchor: [15, 41], popupAnchor: [0, -38] }), zIndexOffset: 1000 })
+            : it.icon ? L.marker([it.lat, it.lng], { icon: L.icon({ iconUrl: iconSvg(it.icon, it.color), iconSize: [ICON_PX, ICON_PX], iconAnchor: [ICON_PX / 2, ICON_PX / 2], popupAnchor: [0, -ICON_PX / 2] }), opacity: it.opacity ?? 1, zIndexOffset: it.icon === 'event' ? 500 : 0 })
             : it.star ? L.marker([it.lat, it.lng], { icon: L.icon({ iconUrl: starSvg(it.color), iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -10] }), opacity: it.opacity ?? 0.95, zIndexOffset: 500 })
             : L.circleMarker([it.lat, it.lng], { radius: 8, weight: 2, color: '#fff', fillColor: it.color, fillOpacity: it.opacity ?? 0.95 }))
             .bindPopup(it.html, { maxWidth: 320 }).bindTooltip(it.title.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), { direction: 'top', offset: [0, -6] })
@@ -3137,7 +3173,7 @@ var Matching = (() => {
     const plist = psec.querySelector('.plist')
     const pMatches = (p) => (!picked.size || picked.has(p.type))
       && (!pTerms.length || hit(pTerms, [p.name, p.description, p.location, P_TYPES[p.type], p.type, ...Object.values(p.orig || {})].join(' ')))
-    const pMarkers = () => pVisible.filter((p) => p.lat != null).map((p) => ({ id: p.id, lat: p.lat, lng: p.lng, color: P_COLORS[p.type], title: p.name, html: '<div class="hpop" data-tr dir="auto">' + pCard(p) + '</div>' }))
+    const pMarkers = () => pVisible.filter((p) => p.lat != null).map((p) => ({ id: p.id, lat: p.lat, lng: p.lng, color: P_COLORS[p.type], icon: p.type, title: p.name, html: '<div class="hpop" data-tr dir="auto">' + pCard(p) + '</div>' }))
     const drawList = () => {
       plist.innerHTML = pVisible.map((p) => '<div class="hcard pcard" id="p-' + p.id + '" data-tr style="--k:' + P_COLORS[p.type] + '">' + pCard(p, true) + '</div>').join('')
         || '<p class="sub">' + "None." + '</p>'
@@ -3196,7 +3232,7 @@ var Matching = (() => {
 
   const gsec = document.querySelector('.game')
   if (gsec) {
-    const G = {"tab":"Treasures","title":"Treasure hunt","search":"Search treasures by name or area","intro":"Every place on the map is a treasure. Get within 100 m of it, tell us if it’s still there, and collect its card and 10 points. Each place can be collected again every week. 🎉 Events are rare treasures: 15 points, only while they’re on, and 5 bonus points for the first 10.","join":"What’s your name?","nickPh":"Name","start":"Let’s play","me":"{nick} · {points} points · {cards}","cards":["1 card","{n} cards"],"inView":"{n} treasures in the map view","noneInView":"No treasures in this part of the map. Move or zoom out the map.","locate":"📍 What’s near me?","locating":"Finding you…","located":"Distances updated. Your location stays on your phone.","away":"{d} away","m":"m","km":"km","collect":"Collect","got":"✓ Collected this week","ask":"Is {name} still here and open?","open":"✅ Yes, it’s open","closed":"❌ Closed or gone","changed":"✏️ Something changed","notePh":"What changed? Hours, prices, location…","send":"Send","cancel":"Cancel","checking":"Checking your location…","close":"Close","won":"It’s yours! +{p} points","thanks":"Thanks for the update: an admin will check it.","again":"You can collect it again next week.","prizes":"🎁 Secret prizes","prizesNote":"Today {n} prizes of {p} points are hidden at places on the map. The first to collect at one wins it. Which places? You only find out when you get there. New ones every day.","prizesFound":"{f} of {n} found","prizesBy":"by {w}","prizesAll":"All of today’s prizes have been found! New ones tomorrow.","wonPrize":"🎁 You found a secret prize: {p} points!","board":"🏆 This week’s leaders","spots":"🔥 Top places","spotsEmpty":"No place collected yet this week.","collectors":["1 collector","{n} collectors"],"boardEmpty":"Nobody has collected anything this week yet. The first treasure is waiting for you!","pts":"{n} pts","rank":"#{n} this week","crowns":"👑 You completed the set of: {a}","boardNote":"Weeks start on Monday. 👑 = collected every card of a village.","collection":"My collection","empty":"The cards you collect show up here.","common":"Common","rare":"Rare","event":"Event","events":"Events","navigate":"Navigate to","youHere":"You are here","nearHere":{"0":"No treasure within 100 m. Walk to a pin","1":"1 treasure to collect here!","n":"{n} treasures to collect here!"},"askEvent":"Is {name} happening now?","openEvent":"✅ Yes, it’s on","closedEvent":"❌ Not happening","openNow":"Open now!","opensAt":"Opens {t}","gotEvent":"✓ Collected","note":"Your location is checked only when you tap Collect, and isn’t kept. What’s kept is your name and which treasures you collected, and when. Your name is saved on this phone only: on another phone you start over.","err":{"too far":"Not close enough yet: you need to be within 100 m. You’re {d} away.","already":"You already collected this treasure this week.","daily limit":"That’s the most collecting for today. See you tomorrow!","too fast":"That’s too far from your last treasure for the time that passed.","no position":"No location from your phone.","blocked":"This name has been blocked.","no player":"Player not found. Enter your name again.","nickname taken":"That name is taken. Add something (like your surname’s initial).","nickname length":"A name needs 2 to 20 characters.","nickname characters":"Only letters, numbers, spaces and emoji.","nickname rude":"Try another name.","missing note":"Say what changed.","not open":"This treasure isn’t open yet, or has closed.","too many":"Too many tries. Try again in an hour.","geo":"Your phone didn’t share its location. Allow location for this site and try again.","":"Something went wrong. Please try again."},"areas":{"palolem":"Palolem","colomb":"Colomb","patnem":"Patnem","chaudi":"Chaudi","rajbag":"Rajbag","agonda":"Agonda","galgibag":"Galgibag","cola":"Cola","polem":"Polem","goa":"South Goa"}}, G_TYPES = {"atm":"ATMs & exchange","shop":"Shops","food":"Restaurants & cafés","pharmacy":"Pharmacies","health":"Clinics & doctors","beach":"Beaches & nature","wellness":"Yoga & spa","activity":"Activities","service":"Services","transport":"Transport & fuel","other":"Other"}, G_COLORS = {"atm":"#0e8a5f","shop":"#1c64c8","food":"#d9480f","pharmacy":"#c2255c","health":"#e03131","beach":"#0b8fa8","wellness":"#7b4bc4","activity":"#b8740a","service":"#5c6b7a","transport":"#343a40","other":"#868e96"}, G_EMOJI = {"atm":"🏧","shop":"🛍️","food":"🍛","pharmacy":"💊","health":"🩺","beach":"🏖️","wellness":"🧘","activity":"🎟️","service":"🛠️","transport":"🛺","other":"✨"}
+    const G = {"tab":"Treasures","title":"Treasure hunt","search":"Search treasures by name or area","intro":"Every place on the map is a treasure. Get within 100 m of it, tell us if it’s still there, and collect its card and 10 points. Each place can be collected again every week. Events are rare treasures: 15 points, only while they’re on, and 5 bonus points for the first 10. And every day 3 secret prizes of 50 points are hidden at places on the map: the first to collect at one wins it, and they change every day.","join":"What’s your name?","nickPh":"Name","start":"Let’s play","me":"{nick} · {points} points · {cards}","cards":["1 card","{n} cards"],"inView":"{n} treasures in the map view","noneInView":"No treasures in this part of the map. Move or zoom out the map.","locate":"📍 What’s near me?","locating":"Finding you…","located":"Distances updated. Your location stays on your phone.","away":"{d} away","m":"m","km":"km","collect":"Collect","got":"✓ Collected this week","ask":"Is {name} still here and open?","open":"✅ Yes, it’s open","closed":"❌ Closed or gone","changed":"✏️ Something changed","notePh":"What changed? Hours, prices, location…","send":"Send","cancel":"Cancel","checking":"Checking your location…","close":"Close","won":"It’s yours! +{p} points","thanks":"Thanks for the update: an admin will check it.","again":"You can collect it again next week.","prizes":"🎁 Secret prizes","prizesNote":"Today {n} prizes of {p} points are hidden at places on the map. The first to collect at one wins it. Which places? You only find out when you get there. New ones every day.","prizesFound":"{f} of {n} found","prizesBy":"by {w}","prizesAll":"All of today’s prizes have been found! New ones tomorrow.","wonPrize":"🎁 You found a secret prize: {p} points!","board":"🏆 This week’s leaders","spots":"🔥 Top places","spotsEmpty":"No place collected yet this week.","collectors":["1 collector","{n} collectors"],"boardEmpty":"Nobody has collected anything this week yet. The first treasure is waiting for you!","pts":"{n} pts","rank":"#{n} this week","crowns":"👑 You completed the set of: {a}","boardNote":"Weeks start on Monday. 👑 = collected every card of a village.","deck":"{n} more cards: open","deckOpen":"Open","collection":"My collection","empty":"The cards you collect show up here.","common":"Common","rare":"Rare","event":"Event","events":"Events","navigate":"Navigate to","youHere":"You are here","nearHere":{"0":"No treasure within 100 m. Walk to a pin","1":"1 treasure to collect here!","n":"{n} treasures to collect here!"},"askEvent":"Is {name} happening now?","openEvent":"✅ Yes, it’s on","closedEvent":"❌ Not happening","openNow":"Open now!","opensAt":"Opens {t}","gotEvent":"✓ Collected","note":"Your location is checked only when you tap Collect, and isn’t kept. What’s kept is your name and which treasures you collected, and when. Your name is saved on this phone only: on another phone you start over.","err":{"too far":"Not close enough yet: you need to be within 100 m. You’re {d} away.","already":"You already collected this treasure this week.","daily limit":"That’s the most collecting for today. See you tomorrow!","too fast":"That’s too far from your last treasure for the time that passed.","no position":"No location from your phone.","blocked":"This name has been blocked.","no player":"Player not found. Enter your name again.","nickname taken":"That name is taken. Add something (like your surname’s initial).","nickname length":"A name needs 2 to 20 characters.","nickname characters":"Only letters, numbers, spaces and emoji.","nickname rude":"Try another name.","missing note":"Say what changed.","not open":"This treasure isn’t open yet, or has closed.","too many":"Too many tries. Try again in an hour.","geo":"Your phone didn’t share its location. Allow location for this site and try again.","":"Something went wrong. Please try again."},"areas":{"palolem":"Palolem","colomb":"Colomb","patnem":"Patnem","chaudi":"Chaudi","rajbag":"Rajbag","agonda":"Agonda","galgibag":"Galgibag","cola":"Cola","polem":"Polem","goa":"South Goa"}}, G_TYPES = {"atm":"ATMs & exchange","shop":"Shops","food":"Restaurants & cafés","pharmacy":"Pharmacies","health":"Clinics & doctors","beach":"Beaches & nature","wellness":"Yoga & spa","activity":"Activities","service":"Services","transport":"Transport & fuel","other":"Other"}, G_COLORS = {"atm":"#0e8a5f","shop":"#1c64c8","food":"#d9480f","pharmacy":"#c2255c","health":"#e03131","beach":"#0b8fa8","wellness":"#7b4bc4","activity":"#b8740a","service":"#5c6b7a","transport":"#343a40","other":"#868e96"}, G_EMOJI = {"atm":"🏧","shop":"🛍️","food":"🍛","pharmacy":"💊","health":"🩺","beach":"🏖️","wellness":"🧘","activity":"🎟️","service":"🛠️","transport":"🛺","other":"✨"}
     const G_URL = "https://grom.tail08781e.ts.net/game", G_KEY = 'game:' + 1, G_MAPS_KEY = "AIzaSyCn-eRjjvOhbivqJ_WVASkxCZwohKcTxbw"
     const CLAIM_M = 100, SLACK_M = 50
     const gEsc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
@@ -3293,7 +3329,7 @@ var Matching = (() => {
       const from = here ?? (view && { lat: (view.n + view.s) / 2, lng: (view.e + view.w) / 2 })
       const list = shown().filter(inView)
         .map((d) => ({ d, m: from ? meters(from, d) : null }))
-        .sort((a, b) => (isOpen(b.d) && b.d.kind === 'event') - (isOpen(a.d) && a.d.kind === 'event') || (from ? a.m - b.m : (a.d.kind === 'event') - (b.d.kind === 'event') || (a.d.opens ?? 0) - (b.d.opens ?? 0)
+        .sort((a, b) => here ? a.m - b.m : (isOpen(b.d) && b.d.kind === 'event') - (isOpen(a.d) && a.d.kind === 'event') || (from ? a.m - b.m : (a.d.kind === 'event') - (b.d.kind === 'event') || (a.d.opens ?? 0) - (b.d.opens ?? 0)
           || (G.areas[a.d.area] || '').localeCompare(G.areas[b.d.area] || '') || a.d.name.localeCompare(b.d.name)))
       gsec.querySelector('.glist').innerHTML = list.map(({ d, m }) => '<div class="grow' + (d.kind === 'event' ? ' gev' : '') + '" data-gkey="' + d.key + '" style="--k:' + G_COLORS[d.type] + '"><span class="gemo" aria-hidden="true">' + G_EMOJI[d.type] + '</span>'
         + '<div class="gname"><b dir="auto">' + gEsc(d.name) + '</b>' + '<small>' + gEsc(G.areas[d.area] || '') + (m != null && here ? ' · ' + gEsc(fill(G.away, { d: dist(m) })) : '')
@@ -3303,6 +3339,11 @@ var Matching = (() => {
       if (view && list.length) gsec.querySelector('.glist').insertAdjacentHTML('afterbegin', '<p class="gcount">' + gEsc(fill(G.inView, { n: list.length })) + '</p>')
       return list.length
     }
+    // A set's cards: the first SHOWN, then the rest as a closed deck with their number, opened by a tap
+    const SHOWN = 3, openDecks = new Set()
+    const deck = (id, cards) => cards.slice(0, SHOWN).join('') + (cards.length <= SHOWN ? ''
+      : openDecks.has(id) ? cards.slice(SHOWN).join('')
+      : '<button type="button" class="gdeck" data-gdeck="' + gEsc(id) + '" aria-label="' + gEsc(fill(G.deck, { n: cards.length - SHOWN })) + '"><span class="gdeckn" dir="ltr">+' + (cards.length - SHOWN) + '</span><span class="gdeckt">' + gEsc(G.deckOpen) + '</span></button>')
     function drawSets() {
       const box = gsec.querySelector('.gsets')
       if (!state?.claims.length) { box.innerHTML = '<p class="sub">' + gEsc(G.empty) + '</p>'; return }
@@ -3310,12 +3351,13 @@ var Matching = (() => {
       // areas with cards collected first, the most first
       const evs = [...new Map(state.claims.filter((c) => c.drop_key.startsWith('event:')).map((c) => [c.drop_key, c])).values()]
       const evSet = evs.length ? '<div class="gset"><h4>' + gEsc(G.events) + ' <span>' + evs.length + '</span></h4><div class="ggrid">'
-        + evs.map((c) => gCard({ kind: 'event', type: 'event', name: c.title || '', area: DROPS.find((d) => d.key === c.drop_key)?.area }, true)).join('') + '</div></div>' : ''
+        + deck('events', evs.map((c) => gCard({ kind: 'event', type: 'event', name: c.title || '', area: DROPS.find((d) => d.key === c.drop_key)?.area }, true))) + '</div></div>' : ''
       const have = (a) => PLACE_DROPS.filter((d) => d.area === a && gotEver(d.key)).length
       const areas = [...new Set(PLACE_DROPS.map((d) => d.area))].sort((a, b) => have(b) - have(a) || G.areas[a].localeCompare(G.areas[b]))
       box.innerHTML = evSet + areas.map((a) => {
-        const ds = PLACE_DROPS.filter((d) => d.area === a), n = ds.filter((d) => gotEver(d.key)).length
-        return '<div class="gset"><h4>' + (n === ds.length && ds.length > 1 ? '👑 ' : '') + gEsc(G.areas[a]) + ' <span>' + n + '/' + ds.length + '</span></h4><div class="ggrid">' + ds.map((d) => gCard(d, gotEver(d.key))).join('') + '</div></div>'
+        // The cards collected first, so the ones on top are yours
+        const ds = PLACE_DROPS.filter((d) => d.area === a).sort((x, y) => gotEver(y.key) - gotEver(x.key)), n = ds.filter((d) => gotEver(d.key)).length
+        return '<div class="gset"><h4>' + (n === ds.length && ds.length > 1 ? '👑 ' : '') + gEsc(G.areas[a]) + ' <span>' + n + '/' + ds.length + '</span></h4><div class="ggrid">' + deck(a, ds.map((d) => gCard(d, gotEver(d.key)))) + '</div></div>'
       }).join('')
     }
     let gmap = null
@@ -3325,7 +3367,7 @@ var Matching = (() => {
     const near = (d) => !!here && meters(here, d) <= CLAIM_M + Math.min(here.accuracy || 0, SLACK_M)
     // Pins for the places, and for the events on now or starting within the hour (the rest are in the list only)
     const onMapNow = (d) => d.kind !== 'event' || (d.closes > nowS() && (d.starts ?? d.opens) <= nowS() + 3600)
-    const gMarkers = () => shown().filter(onMapNow).map((d) => ({ id: d.key, lat: d.lat, lng: d.lng, color: G_COLORS[d.type], star: d.kind === 'event', opacity: gotWeek(d.key) || !isOpen(d) ? .4 : 1, title: d.name,
+    const gMarkers = () => shown().filter(onMapNow).map((d) => ({ id: d.key, lat: d.lat, lng: d.lng, color: G_COLORS[d.type] || '#e4572e', icon: d.kind === 'event' ? 'event' : d.type, opacity: gotWeek(d.key) || !isOpen(d) ? .4 : 1, title: d.name,
       html: '<div class="hpop" dir="auto"><b>' + G_EMOJI[d.type] + ' ' + gEsc(d.name) + '</b><br>' + (gotWeek(d.key) ? gEsc(d.kind === 'event' ? G.gotEvent : G.got)
         : !isOpen(d) ? gEsc(fill(G.opensAt, { t: gWhen.format(new Date(d.opens * 1000)) }))
         : near(d) ? '<button type="button" class="gbtn" data-gclaim="' + d.key + '">' + gEsc(G.collect) + '</button>'
@@ -3422,6 +3464,7 @@ var Matching = (() => {
         gTab(o); o.focus()
       })
     }
+    gsec.querySelector('.gsets').addEventListener('click', (e) => { const b = e.target.closest('[data-gdeck]'); if (b) { openDecks.add(b.dataset.gdeck); drawSets() } })
     gsec.querySelector('[data-glocate]').addEventListener('click', () => locate(false))
     // The weekly post in the groups links to page#treasures
     if (location.hash === '#treasures' && !matchMedia('(pointer: fine) and (hover: hover)').matches) setTimeout(() => gem?.click(), 0)

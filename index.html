@@ -387,6 +387,15 @@
   .gtop .gpts { font-weight: 700; color: var(--sea); white-space: nowrap; }
   .gset h4 span { color: var(--muted); font-weight: 400; }
   .ggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  /* The rest of a set: a closed deck (cards stacked behind it), opened by a tap */
+  .gdeck { position: relative; font: inherit; min-height: 150px; border: 0; border-radius: 12px; cursor: pointer; color: var(--sea-fg);
+    background: repeating-linear-gradient(45deg, var(--sea), var(--sea) 8px, color-mix(in srgb, var(--sea) 80%, #fff) 8px, color-mix(in srgb, var(--sea) 80%, #fff) 16px);
+    box-shadow: 4px 4px 0 -1px var(--panel), 4px 4px 0 0 var(--sea), 8px 8px 0 -1px var(--panel), 8px 8px 0 0 var(--sea);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: 0 8px 8px 0; }
+  .gdeck .gdeckn { font-size: 26px; font-weight: 800; background: var(--sea); padding: 0 10px; border-radius: 10px; }
+  .gdeck .gdeckt { font-size: 12px; font-weight: 700; background: var(--sea); padding: 1px 8px; border-radius: 8px; }
+  .gdeck:hover { transform: translateY(-2px); }
+  .gdeck:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .gcard { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 14px 8px 10px; border-radius: 12px; min-height: 150px; box-sizing: border-box;
     color: #fff; background: linear-gradient(160deg, color-mix(in srgb, var(--k) 70%, #fff), var(--k) 55%, color-mix(in srgb, var(--k) 70%, #000)); box-shadow: 0 2px 8px rgb(0 0 0 / .25), inset 0 0 0 3px rgb(255 255 255 / .35); overflow: hidden; }
   .gcard .gemo { font-size: 32px; line-height: 1.2; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .3)); }
