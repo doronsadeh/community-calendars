@@ -676,6 +676,11 @@
   .vfiles button { font: inherit; font-size: 13.5px; border: 0; cursor: pointer; }
   .vex { display: flex; flex-wrap: wrap; gap: 6px; }
   .vex[hidden] { display: none; }
+  /* not a <details>: the page's search takes every <details> for a question */
+  .vpret { all: unset; cursor: pointer; font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  .vpret::before { content: '▾ '; } .vpre.shut .vpret::before { content: '▸ '; }
+  .vpre.shut .vprel { display: none; }
+  .vprel { display: flex; flex-wrap: wrap; gap: 6px; }
   .vform { display: flex; gap: 8px; align-items: flex-end; }
   .vform textarea { flex: 1; font: inherit; font-size: 15px; resize: none; min-height: 44px; max-height: 160px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg); }
   .vform .btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
@@ -684,6 +689,26 @@
   .vbar .hint { color: var(--muted); font-size: 12px; }
   .vbar label.chip { position: relative; }
   .vbar input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+  .vmsg.vdet { display: flex; flex-direction: column; gap: 10px; align-self: stretch; width: 100%; max-width: 560px; box-sizing: border-box; }
+  .vdet h4 { margin: 0; }
+  .vdet label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+  .vdet label small { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+  .vdet input, .vdet select, .vdet textarea { font: inherit; font-weight: 400; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--fg); }
+  .vdet .yn { display: flex; gap: 16px; font-weight: 400; }
+  .vdet .yn label { flex-direction: row; align-items: center; font-weight: 400; }
+  .vdet .req::after { content: ' *'; color: #c0392b; }
+  .vdet fieldset { border: 0; padding: 0; margin: 0; }
+  .vdet[aria-disabled=true] { opacity: .6; pointer-events: none; }
+  .tools [hidden] { display: none !important; }
+  .vpick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .vpick button { font: inherit; font-weight: 600; cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+  .vpick button[aria-pressed=true] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
+  .vcredit { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+  .vcredit .bal { font-weight: 600; margin-inline-end: auto; }
+  .vcredit .code { font-family: ui-monospace, monospace; font-size: 13px; color: var(--muted); }
+  .vpacks, .vcodebox { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; }
+  .vpacks[hidden], .vcodebox[hidden] { display: none; }
+  .vcodebox b { font-family: ui-monospace, monospace; font-size: 17px; letter-spacing: .05em; }
   @media (max-width: 900px) { .tools { padding: 12px; } .vmsg { max-width: 100%; } }
 </style>
 <script>window.goatcounter = { path: (p) => p.replace(/\.(en|he)\.html$/, '.html') }
@@ -757,7 +782,11 @@
   <div class="visits" hidden><div class="stat-visits" hidden><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div><div class="stat-installs" hidden><b></b><span></span></div><div class="budget" hidden></div></div></div>
 </div><div class="ticker" role="region" aria-label="What the groups are talking about most"><div class="tview"><ul class="ttrack"><li><button type="button" class="tlink" data-date="17 Dec" data-sum="Dec 23 hip hop party at Taco Taco; Dec 24 Christmas Eve dinner at Kala Bahia, ecstatic dance at Pahadi Roots, and a beach party in Patnem." data-tab="calendar" title="Details · 10 messages from 6 people"><span class="thl" dir="auto">Christmas events across South Goa: parties, markets, dinners</span> <span class="tmeta">17 Dec · 💬 10</span></button></li><li><button type="button" class="tlink" data-date="16 Dec" data-sum="On Dec 31: an ecstatic New Year gathering at Pahadi Roots and an NYE party at Kala Bahia with three DJs." data-tab="calendar" title="Details · 3 messages from 3 people"><span class="thl" dir="auto">New Year&#39;s Eve events in South Goa</span> <span class="tmeta">16 Dec · 💬 3</span></button></li><li><button type="button" class="tlink" data-date="21 Dec" data-sum="A free kirtan evening with SuryaChandra at 7 PM at Patnem Yogashala, plus another kirtan at Pahadi Roots." data-tab="calendar" title="Details · 4 messages from 3 people"><span class="thl" dir="auto">Free community kirtan at Patnem Yogashala, Dec 22</span> <span class="tmeta">21 Dec · 💬 4</span></button></li></ul></div></div></header>
 <div class="wrap">
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar</button><button role="tab" aria-selected="false" data-tab="questions"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.2M12 16.3h.01"/></svg>Questions <span class="tn">(7)</span></button><button role="tab" aria-selected="false" data-tab="food"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v5M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg>Food <span class="tn">(93)</span></button><button role="tab" aria-selected="false" data-tab="housing"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>Housing <span class="tn">(47)</span></button><button role="tab" aria-selected="false" data-tab="market"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Market <span class="tn">(88)</span></button><button role="tab" aria-selected="false" data-tab="therapists"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Therapists <span class="tn">(45)</span></button><button role="tab" aria-selected="false" data-tab="drivers"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V12l2-5h10l2 5v4M3.5 16h17v2.5h-17z"/><path d="M5 12h14"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg>Drivers <span class="tn">(14)</span></button><button role="tab" aria-selected="false" data-tab="places"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Places <span class="tn">(89)</span></button><button role="tab" aria-selected="false" data-tab="jokes"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>Jokes <span class="tn">(1)</span></button><button role="tab" aria-selected="false" data-tab="tools"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.3-.7-.7-2.3z"/></svg>Tools</button><button role="tab" aria-selected="false" data-tab="game"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>Treasures</button></div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar</button><button role="tab" aria-selected="false" data-tab="questions"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.2M12 16.3h.01"/></svg>Questions <span class="tn">(7)</span></button><button role="tab" aria-selected="false" data-tab="food"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v5M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg>Food <span class="tn">(93)</span></button><button role="tab" aria-selected="false" data-tab="housing"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>Housing <span class="tn">(47)</span></button><button role="tab" aria-selected="false" data-tab="market"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Market <span class="tn">(88)</span></button><button role="tab" aria-selected="false" data-tab="therapists"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Therapists <span class="tn">(45)</span></button><button role="tab" aria-selected="false" data-tab="drivers"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V12l2-5h10l2 5v4M3.5 16h17v2.5h-17z"/><path d="M5 12h14"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg>Drivers <span class="tn">(14)</span></button><button role="tab" aria-selected="false" data-tab="places"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Places <span class="tn">(89)</span></button><button role="tab" aria-selected="false" data-tab="jokes"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>Jokes <span class="tn">(1)</span></button><button role="tab" aria-selected="false" data-tab="tools"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.3-.7-.7-2.3z"/></svg>Tools</button><button role="tab" aria-selected="false" data-tab="game"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>Treasures</button></div><script>(() => {
+  let on = new URLSearchParams(location.search).has('tools')
+  try { if (on) sessionStorage.setItem('tools', '1'); else on = sessionStorage.getItem('tools') === '1' } catch {}
+  if (!on) document.querySelector('.tabs [data-tab="tools"]')?.remove()
+})()</script>
   <main data-tab="calendar">
     <div class="cal">
       <div class="caladd"><button class="addbtn" type="button" data-additem="events">＋ Add an event</button></div>
@@ -918,15 +947,21 @@
     </section>
   <section class="tools" aria-label="Tools">
       <h2>Tools</h2>
-      <h3>🛂 Visa &amp; FRRO helper</h3>
-      <p class="intro">Questions about Indian visas, FRRO registration, visa extensions and documents, and help filling in forms: upload a form (PDF or Word), answer a few questions and get it back filled in.</p>
+      <div class="vpick" role="group" aria-label="Choose a tool"><button type="button" data-vtool="visa" aria-pressed="true">🛂 Visa &amp; FRRO helper</button><button type="button" data-vtool="bank" aria-pressed="false">🏦 Opening a bank account in India</button></div>
+      <div data-vfor="visa"><h3>🛂 Visa &amp; FRRO helper</h3>
+      <p class="intro">Questions about Indian visas, FRRO registration, visa extensions and documents, and help filling in forms: upload a form (PDF or Word), answer a few questions and get it back filled in.</p></div>
+      <div data-vfor="bank" hidden><h3>🏦 Opening a bank account in India</h3>
+      <p class="intro">Can you open an Indian bank account on a tourist visa, who can and with which documents, and what to use instead: UPI for tourists, prepaid forex cards and more. Answer a few questions and get your own checklist.</p></div>
       <p class="privacy">Privacy: nothing is saved. The chat and files exist only while this page is open, and are deleted when you close it (or after 30 minutes without use). Messages and files are sent to Anthropic's Claude AI to answer them. This is not legal advice: always check against your passport and the official website.</p>
+      
       <div class="vchat">
         <div class="vlog" aria-live="polite"></div>
-        <div class="vex"><button class="chip" type="button" data-vex>I came on a 1-year tourist e-Visa. How long can I stay?</button><button class="chip" type="button" data-vex>What do I need to register with the FRRO in Goa?</button><button class="chip" type="button" data-vex>Make me an answer sheet for the e-Visa form</button></div>
+        <div class="vpre" data-vfor="visa"><button class="vpret" type="button" aria-expanded="true">Ready-made forms: pick one, answer a few questions, get it back filled in</button><div class="vprel"><button class="chip" type="button" data-vpreset="evisa" title="Online form: you get an answer sheet to copy into the official site">🌐 e-Visa form (answers for every field)</button><button class="chip" type="button" data-vpreset="efrro-reg" title="Online form: you get an answer sheet to copy into the official site">🌐 e-FRRO registration (answers for every field)</button><button class="chip" type="button" data-vpreset="efrro-ext" title="Online form: you get an answer sheet to copy into the official site">🌐 Visa extension on e-FRRO (answers for every field)</button><button class="chip" type="button" data-vpreset="form-iii" title="Online form: you get an answer sheet to copy into the official site">🌐 Form III / Form C for the landlord</button><button class="chip" type="button" data-vpreset="frro-letter">📄 Request / delay letter to the FRRO</button><button class="chip" type="button" data-vpreset="landlord-letter">📄 Landlord's letter (address proof)</button><button class="chip" type="button" data-vpreset="employer-letter">📄 Employer undertaking (employment visa)</button><button class="chip" type="button" data-vpreset="bonafide">🏛️ Bonafide certificate for students (official format)</button><button class="chip" type="button" data-vpreset="salary-annual">🏛️ Annual salary certificate (official format)</button><button class="chip" type="button" data-vpreset="salary-monthly">🏛️ Monthly salary certificate (official format)</button><button class="chip" type="button" data-vpreset="mutual-consent">🏛️ Both parents' consent for a child's visa (official format)</button><button class="chip" type="button" data-vpreset="medical">🏛️ Hospital letter for a medical visa (official format)</button><button class="chip" type="button" data-vpreset="evisa-proforma">🏛️ e-Visa: employer details (Proforma, official form)</button></div></div>
+        <div class="vex" data-vfor="visa"><button class="chip" type="button" data-vex>I came on a 1-year tourist e-Visa. How long can I stay?</button><button class="chip" type="button" data-vex>What do I need to register with the FRRO in Goa?</button><button class="chip" type="button" data-vex>Make me an answer sheet for the e-Visa form</button></div>
+        <div class="vex" data-vfor="bank" hidden><button class="chip" type="button" data-vex>Can I open a bank account on a tourist visa?</button><button class="chip" type="button" data-vex>How can I pay with UPI without an Indian account?</button><button class="chip" type="button" data-vex>I have an employment visa and FRRO registration. What does the bank need?</button></div>
         <div class="vfiles"></div>
         <form class="vform"><textarea rows="1" dir="auto" maxlength="4000" placeholder="Ask a question, or upload a form…" aria-label="Ask a question, or upload a form…"></textarea><button class="btn" type="submit">Send</button></form>
-        <div class="vbar"><span><label class="chip">📎 Upload a form<input type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label> <span class="hint">PDF or Word (.docx), up to 10 MB</span></span><button class="chip" type="button" data-vrestart hidden>New chat</button></div>
+        <div class="vbar"><span data-vfor="visa"><label class="chip">📎 Upload a form<input type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label> <span class="hint">PDF or Word (.docx), up to 10 MB</span></span><button class="chip" type="button" data-vrestart hidden>New chat</button></div>
       </div>
     </section>
 </div>
@@ -2525,13 +2560,17 @@ var Matching = (() => {
 
 
 ;(() => {
-  const T = {"tab":"Tools","title":"Tools","visaTitle":"🛂 Visa & FRRO helper","visaIntro":"Questions about Indian visas, FRRO registration, visa extensions and documents, and help filling in forms: upload a form (PDF or Word), answer a few questions and get it back filled in.","privacy":"Privacy: nothing is saved. The chat and files exist only while this page is open, and are deleted when you close it (or after 30 minutes without use). Messages and files are sent to Anthropic's Claude AI to answer them. This is not legal advice: always check against your passport and the official website.","examples":["I came on a 1-year tourist e-Visa. How long can I stay?","What do I need to register with the FRRO in Goa?","Make me an answer sheet for the e-Visa form"],"placeholder":"Ask a question, or upload a form…","send":"Send","upload":"📎 Upload a form","uploadHint":"PDF or Word (.docx), up to 10 MB","thinking":"Thinking… this can take up to a minute","reading":"Reading the form…","download":"⬇️ Download the filled form","restart":"New chat","restartAsk":"Start a new chat? This chat and its files will be deleted.","you":"You","errors":{"rate":"Too many new chats from this address. Please try again in an hour.","busy":"It's very busy right now. Please try again in a few minutes.","gone":"This chat has expired (30 minutes without use). Start a new chat.","turns":"This chat is too long. Please start a new chat.","files":"You can upload up to 4 files in a chat.","quota":"The helper has reached its monthly limit. It will be back at the start of next month.","claude":"The AI isn't available right now. Please try again in a minute.","too-big":"The file is too big (10 MB at most).","file-type":"Only PDF or Word (.docx) files can be uploaded.","file-old-word":"This is an old Word file (.doc). Save it as .docx or PDF and try again.","file-locked":"The PDF is password protected. Remove the protection and try again.","file-broken":"The file couldn't be read.","file-pages":"The form is too long (20 pages at most).","offline":"Can't reach the server right now. Please try again later.","other":"Something went wrong. Please try again."}}
-  const URL_ = "https://grom.tail08781e.ts.net/tools/visa"
+  const T = {"tab":"Tools","title":"Tools","visaTitle":"🛂 Visa & FRRO helper","visaIntro":"Questions about Indian visas, FRRO registration, visa extensions and documents, and help filling in forms: upload a form (PDF or Word), answer a few questions and get it back filled in.","privacy":"Privacy: nothing is saved. The chat and files exist only while this page is open, and are deleted when you close it (or after 30 minutes without use). Messages and files are sent to Anthropic's Claude AI to answer them. This is not legal advice: always check against your passport and the official website.","examples":["I came on a 1-year tourist e-Visa. How long can I stay?","What do I need to register with the FRRO in Goa?","Make me an answer sheet for the e-Visa form"],"placeholder":"Ask a question, or upload a form…","send":"Send","upload":"📎 Upload a form","uploadHint":"PDF or Word (.docx), up to 10 MB","thinking":"Thinking… this can take up to a minute","reading":"Reading the form…","download":"⬇️ Download the filled form","restart":"New chat","restartAsk":"Start a new chat? This chat and its files will be deleted.","you":"You","presets":"Ready-made forms: pick one, answer a few questions, get it back filled in","sheetNote":"Online form: you get an answer sheet to copy into the official site","bankTitle":"🏦 Opening a bank account in India","bankIntro":"Can you open an Indian bank account on a tourist visa, who can and with which documents, and what to use instead: UPI for tourists, prepaid forex cards and more. Answer a few questions and get your own checklist.","bankExamples":["Can I open a bank account on a tourist visa?","How can I pay with UPI without an Indian account?","I have an employment visa and FRRO registration. What does the bank need?"],"pickTool":"Choose a tool","switchAsk":"Switch to another tool? This chat and its files will be deleted.","fill":"Send my details","yes":"Yes","no":"No","pick":"Choose…","sentDetails":"📝 Details sent","paidIntro":"The tools are paid by use: buy credit, and each question or form takes its actual cost from it (a question about ₪0.30–1, filling a form about ₪1–3).","paidPrivacy":"Buying credit gives you a credit code, kept only in this browser. No name, no account: save the code to use the credit on another device. A lost code can't be recovered. Payment and the receipt are handled by the payment company.","credit":"Credit","buy":"💳 Buy credit","haveCode":"I have a code","codeAsk":"Type your credit code (16 characters):","codeBad":"That code wasn't found. Check it was typed correctly.","codeShow":"Your credit code (save it! It's only kept in this browser):","codeCopy":"Copy","packAsk":"How much credit?","toPay":"Going to payment…","paidOk":"Payment received. Your credit was added.","paidWait":"Waiting for the payment to be confirmed…","needCredit":"You need credit to use the helper.","errors":{"rate":"Too many new chats from this address. Please try again in an hour.","busy":"It's very busy right now. Please try again in a few minutes.","gone":"This chat has expired (30 minutes without use). Start a new chat.","turns":"This chat is too long. Please start a new chat.","files":"You can upload up to 4 files in a chat.","quota":"The helper has reached its monthly limit. It will be back at the start of next month.","claude":"The AI isn't available right now. Please try again in a minute.","too-big":"The file is too big (10 MB at most).","file-type":"Only PDF or Word (.docx) files can be uploaded.","file-old-word":"This is an old Word file (.doc). Save it as .docx or PDF and try again.","file-locked":"The PDF is password protected. Remove the protection and try again.","file-broken":"The file couldn't be read.","file-pages":"The form is too long (20 pages at most).","offline":"Can't reach the server right now. Please try again later.","no-code":"You need credit to use the helper.","credit":"Your credit has run out. Buy more to carry on.","pay":"The payment couldn't be started. Please try again in a moment.","other":"Something went wrong. Please try again."}}
+  const BASE = "https://grom.tail08781e.ts.net/tools"
+  let H = 'visa' // the helper in use
+  const URL_ = () => BASE + '/' + H
   const LANG = "en"
+  const PAID = false
   const sec = document.querySelector('.tools')
-  if (!sec) return
+  if (!sec || !document.querySelector('.tabs [data-tab="tools"]')) return // hidden (TOOLS_GATE)
   const log = sec.querySelector('.vlog'), form = sec.querySelector('.vform'), box = form.querySelector('textarea'), sendBtn = form.querySelector('button')
-  const filesEl = sec.querySelector('.vfiles'), fileIn = sec.querySelector('input[type=file]'), restart = sec.querySelector('[data-vrestart]'), ex = sec.querySelector('.vex')
+  const filesEl = sec.querySelector('.vfiles'), fileIn = sec.querySelector('input[type=file]'), restart = sec.querySelector('[data-vrestart]')
+  const exOf = () => sec.querySelector('.vex[data-vfor="' + H + '"]')
   let id = null, busy = false
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   // Claude's replies: a little Markdown (### headings, **bold**, lists, paragraphs), everything else as text
@@ -2565,7 +2604,7 @@ var Matching = (() => {
   const errorText = (code) => T.errors[code] || T.errors.other
   async function call(path, opts) {
     let res
-    try { res = await fetch(URL_ + '/' + path, { method: 'POST', ...opts, headers: { 'x-lang': LANG, ...(opts.headers || {}) } }) } catch { throw new Error('offline') }
+    try { res = await fetch(URL_() + '/' + path, { method: 'POST', ...opts, headers: { 'x-lang': LANG, ...(opts.headers || {}) } }) } catch { throw new Error('offline') }
     if (!res.ok) {
       let code = 'other'
       try { code = (await res.json()).error || code } catch {}
@@ -2574,8 +2613,88 @@ var Matching = (() => {
     }
     return res
   }
+  // Credits (paid tools): the code is kept in this browser only
+  const KEY = 'toolsCode'
+  let code = null
+  try { code = localStorage.getItem(KEY) } catch {}
+  const cr = sec.querySelector('.vcredit')
+  const shekels = (a) => '₪' + (Math.max(0, a) / 100).toFixed(2)
+  let balanceNow = 0
+  function showBalance(balance) {
+    if (!cr || balance == null) return
+    balanceNow = balance
+    cr.querySelector('.bal').textContent = T.credit + ': ' + shekels(balance)
+    cr.querySelector('.code').textContent = code ? code.slice(0, 4) + '-••••' : ''
+  }
+  async function refresh() {
+    if (!PAID || !code) return showBalance(0)
+    try {
+      const out = await (await call('balance', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) })).json()
+      if (out.balance == null) return
+      showBalance(out.balance)
+      return out.balance
+    } catch {}
+  }
+  function showCode(c) {
+    const b = cr.querySelector('.vcodebox')
+    b.querySelector('b').textContent = c
+    b.hidden = false
+  }
+  if (cr) {
+    cr.querySelector('[data-vbuy]').onclick = () => { const p = cr.querySelector('.vpacks'); p.hidden = !p.hidden }
+    cr.querySelector('[data-vcode]').onclick = async () => {
+      const typed = (prompt(T.codeAsk) || '').trim()
+      if (!typed) return
+      try {
+        const out = await (await call('balance', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: typed }) })).json()
+        if (out.balance == null) return alert(T.codeBad)
+        code = out.code
+        try { localStorage.setItem(KEY, code) } catch {}
+        id = null
+        showBalance(out.balance)
+      } catch (err) { alert(errorText(err.message)) }
+    }
+    cr.querySelector('[data-vcopy]').onclick = () => { try { navigator.clipboard.writeText(cr.querySelector('.vcodebox b').textContent) } catch {} }
+    for (const b of cr.querySelectorAll('[data-vpack]')) b.onclick = async () => {
+      b.disabled = true
+      try {
+        const out = await (await call('buy', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pack: Number(b.dataset.vpack), code, back: location.href.split('#')[0].split('?')[0] }) })).json()
+        code = out.code
+        try { localStorage.setItem(KEY, code) } catch {}
+        add('bot', null, T.toPay)
+        try { sessionStorage.setItem('toolsBefore', out.isNew ? 0 : balanceNow) } catch {}
+        location.href = out.url
+      } catch (err) { add('err', null, errorText(err.message)); b.disabled = false }
+    }
+    // Back from the payment page (?tools=paid): the notice may take a few seconds to arrive
+    const back = new URLSearchParams(location.search).get('tools')
+    if (back === 'paid' && code) {
+      showCode(code)
+      const before = Number(sessionStorage.getItem('toolsBefore') || 0)
+      add('wait', null, T.paidWait)
+      ;(async () => {
+        for (let i = 0; i < 20; i++) {
+          const bal = await refresh()
+          if (bal != null && bal > before) { log.innerHTML = ''; add('bot', null, T.paidOk); return }
+          await new Promise((r) => setTimeout(r, 3000))
+        }
+        log.innerHTML = ''
+      })()
+      history.replaceState(null, '', location.pathname + '#tools')
+    } else refresh()
+  }
+  function needCredit(err) {
+    if (!cr || !['no-code', 'credit'].includes(err)) return
+    cr.querySelector('.vpacks').hidden = false
+    cr.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }
   async function session() {
-    if (!id) id = (await (await call('start', { headers: { 'content-type': 'application/json' }, body: '{}' })).json()).id
+    if (PAID && !code) throw new Error('no-code')
+    if (!id) {
+      const out = await (await call('start', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) })).json()
+      id = out.id
+      showBalance(out.balance)
+    }
     restart.hidden = false
     return id
   }
@@ -2583,7 +2702,7 @@ var Matching = (() => {
     busy = on
     sendBtn.disabled = on
     fileIn.disabled = on
-    for (const b of ex.querySelectorAll('button')) b.disabled = on
+    for (const b of sec.querySelectorAll('.vex button, [data-vpreset]')) b.disabled = on
   }
   function showFiles(files) {
     filesEl.innerHTML = ''
@@ -2617,21 +2736,96 @@ var Matching = (() => {
   async function run(first, label, send) {
     if (busy) return
     setBusy(true)
-    ex.hidden = true
+    exOf().hidden = true
     if (label) add('me', null, label)
     const wait = add('wait', null, first)
     try {
       await session()
       const out = await (await send()).json()
       wait.remove()
-      add('bot', md(out.reply || ''))
+      if (out.reply) add('bot', md(out.reply))
+      if (out.form) askForm(out.form)
       showFiles(out.files)
+      showBalance(out.balance)
     } catch (err) {
       wait.remove()
       add('err', null, errorText(err.message))
+      needCredit(err.message)
     } finally {
       setBusy(false)
     }
+  }
+  // The details the helper asks for (its ask_details tool), as a form; answers go back with 'answer'
+  function askForm(spec) {
+    for (const old of log.querySelectorAll('.vdet')) old.setAttribute('aria-disabled', 'true')
+    const f = document.createElement('form')
+    f.className = 'vmsg bot vdet'
+    f.dir = 'auto'
+    const h = document.createElement('h4')
+    h.textContent = spec.title || ''
+    f.append(h)
+    const toIso = (v) => { const m = String(v || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); return m ? m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0') : '' }
+    for (const q of spec.fields || []) {
+      const wrap = document.createElement(q.type === 'yesno' ? 'fieldset' : 'label')
+      const cap = document.createElement(q.type === 'yesno' ? 'legend' : 'span')
+      cap.textContent = q.label
+      if (q.required) cap.className = 'req'
+      wrap.append(cap)
+      let input
+      if (q.type === 'yesno') {
+        input = document.createElement('div')
+        input.className = 'yn'
+        for (const [v, t] of [['Yes', T.yes], ['No', T.no]]) {
+          const l = document.createElement('label'), r = document.createElement('input')
+          r.type = 'radio'; r.name = q.key; r.value = v; r.required = q.required; r.checked = /^(yes|no)$/i.test(q.value) && q.value.toLowerCase() === v.toLowerCase()
+          l.append(r, ' ' + t)
+          input.append(l)
+        }
+      } else if (q.type === 'choice') {
+        input = document.createElement('select')
+        input.name = q.key
+        input.required = q.required
+        input.append(new Option(T.pick, ''))
+        for (const o of q.options || []) input.append(new Option(o, o, false, o === q.value))
+      } else if (q.type === 'long') {
+        input = document.createElement('textarea')
+        input.name = q.key; input.rows = 3; input.required = q.required; input.value = q.value || ''; input.maxLength = 1000
+      } else {
+        input = document.createElement('input')
+        input.name = q.key
+        input.type = { date: 'date', number: 'text', phone: 'tel', email: 'email' }[q.type] || 'text'
+        if (q.type === 'number') input.inputMode = 'numeric'
+        input.required = q.required
+        input.value = q.type === 'date' ? toIso(q.value) : q.value || ''
+        input.maxLength = 300
+        input.dir = 'auto'
+      }
+      wrap.append(input)
+      if (q.hint) { const sm = document.createElement('small'); sm.textContent = q.hint; wrap.append(sm) }
+      f.append(wrap)
+    }
+    const go = document.createElement('button')
+    go.className = 'btn'
+    go.type = 'submit'
+    go.textContent = T.fill
+    f.append(go)
+    f.addEventListener('submit', (e) => {
+      e.preventDefault()
+      if (busy) return
+      const values = {}
+      for (const q of spec.fields || []) {
+        const el = f.elements[q.key]
+        let v = el ? (el.value ?? '') : ''
+        if (q.type === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(v)) v = v.slice(8, 10) + '/' + v.slice(5, 7) + '/' + v.slice(0, 4)
+        values[q.key] = v
+      }
+      f.setAttribute('aria-disabled', 'true')
+      run(T.thinking, T.sentDetails, () => call('answer', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, values }) })).then(() => {
+        if (log.querySelector('.vmsg.err:last-child')) f.removeAttribute('aria-disabled') // failed: let them send it again
+      })
+    })
+    log.append(f)
+    f.scrollIntoView({ block: 'start', behavior: 'smooth' })
   }
   form.addEventListener('submit', (e) => {
     e.preventDefault()
@@ -2646,7 +2840,14 @@ var Matching = (() => {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer: fine)').matches) { e.preventDefault(); form.requestSubmit() }
   })
   box.addEventListener('input', () => { box.style.height = ''; box.style.height = Math.min(box.scrollHeight, 160) + 'px' })
-  for (const b of ex.querySelectorAll('[data-vex]')) b.onclick = () => { box.value = b.textContent; form.requestSubmit() }
+  const pre = sec.querySelector('.vpre'), preT = sec.querySelector('.vpret')
+  const shutPresets = (on) => { pre.classList.toggle('shut', on); preT.setAttribute('aria-expanded', String(!on)) }
+  preT.onclick = () => shutPresets(!pre.classList.contains('shut'))
+  for (const b of sec.querySelectorAll('[data-vpreset]')) b.onclick = () => {
+    shutPresets(true)
+    run(T.thinking, b.textContent.trim(), () => call('preset', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, preset: b.dataset.vpreset }) }))
+  }
+  for (const b of sec.querySelectorAll('[data-vex]')) b.onclick = () => { box.value = b.textContent; form.requestSubmit() }
   fileIn.addEventListener('change', () => {
     const f = fileIn.files[0]
     fileIn.value = ''
@@ -2654,14 +2855,28 @@ var Matching = (() => {
     if (f.size > 10e6) return add('err', null, T.errors['too-big'])
     run(T.reading, '📎 ' + f.name, () => call('upload', { headers: { 'content-type': 'application/octet-stream', 'x-session': id, 'x-filename': encodeURIComponent(f.name) }, body: f }))
   })
-  const end = () => { if (id) { try { navigator.sendBeacon(URL_ + '/end', new Blob([JSON.stringify({ id })], { type: 'text/plain' })) } catch {} id = null } }
+  const end = () => { if (id) { try { navigator.sendBeacon(URL_() + '/end', new Blob([JSON.stringify({ id })], { type: 'text/plain' })) } catch {} id = null } }
   restart.onclick = () => {
     if (busy || !confirm(T.restartAsk)) return
     end()
+    clear()
+  }
+  function clear() {
     log.innerHTML = ''
     filesEl.innerHTML = ''
-    ex.hidden = false
+    exOf().hidden = false
     restart.hidden = true
+  }
+  // Switching helper starts a new chat with it
+  for (const b of sec.querySelectorAll('[data-vtool]')) b.onclick = () => {
+    if (busy || b.dataset.vtool === H) return
+    if (log.children.length && !confirm(T.switchAsk)) return
+    end()
+    clear()
+    H = b.dataset.vtool
+    for (const x of sec.querySelectorAll('[data-vtool]')) x.setAttribute('aria-pressed', String(x === b))
+    for (const x of sec.querySelectorAll('[data-vfor]')) x.hidden = x.dataset.vfor !== H
+    exOf().hidden = false
   }
   // Closing or leaving the page drops the chat on the server too
   addEventListener('pagehide', end)

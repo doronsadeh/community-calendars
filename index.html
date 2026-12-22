@@ -669,6 +669,11 @@
   .vfiles button { font: inherit; font-size: 13.5px; border: 0; cursor: pointer; }
   .vex { display: flex; flex-wrap: wrap; gap: 6px; }
   .vex[hidden] { display: none; }
+  /* not a <details>: the page's search takes every <details> for a question */
+  .vpret { all: unset; cursor: pointer; font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  .vpret::before { content: '▾ '; } .vpre.shut .vpret::before { content: '▸ '; }
+  .vpre.shut .vprel { display: none; }
+  .vprel { display: flex; flex-wrap: wrap; gap: 6px; }
   .vform { display: flex; gap: 8px; align-items: flex-end; }
   .vform textarea { flex: 1; font: inherit; font-size: 15px; resize: none; min-height: 44px; max-height: 160px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg); }
   .vform .btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
@@ -677,6 +682,26 @@
   .vbar .hint { color: var(--muted); font-size: 12px; }
   .vbar label.chip { position: relative; }
   .vbar input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+  .vmsg.vdet { display: flex; flex-direction: column; gap: 10px; align-self: stretch; width: 100%; max-width: 560px; box-sizing: border-box; }
+  .vdet h4 { margin: 0; }
+  .vdet label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+  .vdet label small { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+  .vdet input, .vdet select, .vdet textarea { font: inherit; font-weight: 400; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--fg); }
+  .vdet .yn { display: flex; gap: 16px; font-weight: 400; }
+  .vdet .yn label { flex-direction: row; align-items: center; font-weight: 400; }
+  .vdet .req::after { content: ' *'; color: #c0392b; }
+  .vdet fieldset { border: 0; padding: 0; margin: 0; }
+  .vdet[aria-disabled=true] { opacity: .6; pointer-events: none; }
+  .tools [hidden] { display: none !important; }
+  .vpick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .vpick button { font: inherit; font-weight: 600; cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+  .vpick button[aria-pressed=true] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
+  .vcredit { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+  .vcredit .bal { font-weight: 600; margin-inline-end: auto; }
+  .vcredit .code { font-family: ui-monospace, monospace; font-size: 13px; color: var(--muted); }
+  .vpacks, .vcodebox { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; }
+  .vpacks[hidden], .vcodebox[hidden] { display: none; }
+  .vcodebox b { font-family: ui-monospace, monospace; font-size: 17px; letter-spacing: .05em; }
   @media (max-width: 900px) { .tools { padding: 12px; } .vmsg { max-width: 100%; } }
 </style>
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
