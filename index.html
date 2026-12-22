@@ -340,8 +340,9 @@
   .tabs button { flex: 0 1 200px; font: inherit; font-weight: 500; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
   .tabs button:hover { border-color: var(--sea); }
   .tabs button[aria-selected="true"] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
-  /* Tools: a full-width row of its own under the other tabs, in mango */
-  .tabs button[data-tab="tools"] { flex: 1 1 100%; order: 1; background: var(--mango); color: var(--mango-fg); border-color: var(--mango); font-weight: 600; }
+  /* Tools: one of the tabs, in gold (mango); on a phone, a full-width row of its own under the others */
+  .tabs button[data-tab="tools"] { background: var(--mango); color: var(--mango-fg); border-color: var(--mango); font-weight: 600; }
+  @media (max-width: 900px) { .tabs button[data-tab="tools"] { flex: 1 1 100%; order: 1; } }
   .tabs button[data-tab="tools"][aria-selected="true"] { background: color-mix(in srgb, var(--mango) 75%, #000); color: #fff; border-color: color-mix(in srgb, var(--mango) 75%, #000); }
   .tabs { flex-wrap: wrap; }
   .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding-inline: 12px; }

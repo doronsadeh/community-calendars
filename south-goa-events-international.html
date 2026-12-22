@@ -347,8 +347,9 @@
   .tabs button { flex: 0 1 200px; font: inherit; font-weight: 500; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
   .tabs button:hover { border-color: var(--sea); }
   .tabs button[aria-selected="true"] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
-  /* Tools: a full-width row of its own under the other tabs, in mango */
-  .tabs button[data-tab="tools"] { flex: 1 1 100%; order: 1; background: var(--mango); color: var(--mango-fg); border-color: var(--mango); font-weight: 600; }
+  /* Tools: one of the tabs, in gold (mango); on a phone, a full-width row of its own under the others */
+  .tabs button[data-tab="tools"] { background: var(--mango); color: var(--mango-fg); border-color: var(--mango); font-weight: 600; }
+  @media (max-width: 900px) { .tabs button[data-tab="tools"] { flex: 1 1 100%; order: 1; } }
   .tabs button[data-tab="tools"][aria-selected="true"] { background: color-mix(in srgb, var(--mango) 75%, #000); color: #fff; border-color: color-mix(in srgb, var(--mango) 75%, #000); }
   .tabs { flex-wrap: wrap; }
   .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding-inline: 12px; }
@@ -962,7 +963,11 @@
       <div data-vfor="bank" hidden><h3>🏦 How to open a bank account in India</h3>
       <p class="intro">Can you open an Indian bank account on a tourist visa, who can and with which documents, and what to use instead: UPI for tourists, prepaid forex cards and more. Answer a few questions and get your own checklist.</p></div>
       <p class="privacy">Privacy: nothing is saved. The chat and files exist only while this page is open, and are deleted when you close it (or after 30 minutes without use). Messages and files are sent to Anthropic's Claude AI to answer them. This is not legal advice: always check against your passport and the official website.</p>
-      
+      <p class="intro">The tools are paid by use: buy credit, and each question or form takes its actual cost from it (a question about ₪0.30–1, filling a form about ₪1–3).</p>
+      <p class="privacy">Buying credit gives you a credit code, kept only in this browser. No name, no account: save the code to use the credit on another device. A lost code can't be recovered. Payment and the receipt are handled by the payment company.</p>
+      <div class="vcredit"><span class="bal">Credit: —</span><span class="code"></span><button class="chip" type="button" data-vbuy>💳 Buy credit</button><button class="chip" type="button" data-vcode>I have a code</button>
+        <div class="vpacks" hidden><span>How much credit?</span><button class="btn" type="button" data-vpack="20">₪20</button><button class="btn" type="button" data-vpack="50">₪50</button><button class="btn" type="button" data-vpack="100">₪100</button></div>
+        <div class="vcodebox" hidden><span>Your credit code (save it! It's only kept in this browser):</span><b></b><button class="chip" type="button" data-vcopy>Copy</button></div></div>
       <div class="vchat">
         <div class="vlog" aria-live="polite"></div>
         <div class="vpre" data-vfor="visa"><button class="vpret" type="button" aria-expanded="true">Ready-made forms: pick one, answer a few questions, get it back filled in</button><div class="vprel"><button class="chip" type="button" data-vpreset="evisa" title="Online form: you get an answer sheet to copy into the official site">🌐 e-Visa form (answers for every field)</button><button class="chip" type="button" data-vpreset="efrro-reg" title="Online form: you get an answer sheet to copy into the official site">🌐 e-FRRO registration (answers for every field)</button><button class="chip" type="button" data-vpreset="efrro-ext" title="Online form: you get an answer sheet to copy into the official site">🌐 Visa extension on e-FRRO (answers for every field)</button><button class="chip" type="button" data-vpreset="form-iii" title="Online form: you get an answer sheet to copy into the official site">🌐 Form III / Form C for the landlord</button><button class="chip" type="button" data-vpreset="frro-letter">📄 Request / delay letter to the FRRO</button><button class="chip" type="button" data-vpreset="landlord-letter">📄 Landlord's letter (address proof)</button><button class="chip" type="button" data-vpreset="employer-letter">📄 Employer undertaking (employment visa)</button><button class="chip" type="button" data-vpreset="bonafide">🏛️ Bonafide certificate for students (official format)</button><button class="chip" type="button" data-vpreset="salary-annual">🏛️ Annual salary certificate (official format)</button><button class="chip" type="button" data-vpreset="salary-monthly">🏛️ Monthly salary certificate (official format)</button><button class="chip" type="button" data-vpreset="mutual-consent">🏛️ Both parents' consent for a child's visa (official format)</button><button class="chip" type="button" data-vpreset="medical">🏛️ Hospital letter for a medical visa (official format)</button><button class="chip" type="button" data-vpreset="evisa-proforma">🏛️ e-Visa: employer details (Proforma, official form)</button></div></div>
@@ -2574,7 +2579,7 @@ var Matching = (() => {
   let H = 'visa' // the helper in use
   const URL_ = () => BASE + '/' + H
   const LANG = "en"
-  const PAID = false
+  const PAID = true
   const sec = document.querySelector('.tools')
   if (!sec || !document.querySelector('.tabs [data-tab="tools"]')) return // hidden (TOOLS_GATE)
   const log = sec.querySelector('.vlog'), form = sec.querySelector('.vform'), box = form.querySelector('textarea'), sendBtn = form.querySelector('button')

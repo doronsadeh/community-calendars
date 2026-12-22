@@ -347,8 +347,9 @@
   .tabs button { flex: 0 1 200px; font: inherit; font-weight: 500; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
   .tabs button:hover { border-color: var(--sea); }
   .tabs button[aria-selected="true"] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
-  /* Tools: a full-width row of its own under the other tabs, in mango */
-  .tabs button[data-tab="tools"] { flex: 1 1 100%; order: 1; background: var(--mango); color: var(--mango-fg); border-color: var(--mango); font-weight: 600; }
+  /* Tools: one of the tabs, in gold (mango); on a phone, a full-width row of its own under the others */
+  .tabs button[data-tab="tools"] { background: var(--mango); color: var(--mango-fg); border-color: var(--mango); font-weight: 600; }
+  @media (max-width: 900px) { .tabs button[data-tab="tools"] { flex: 1 1 100%; order: 1; } }
   .tabs button[data-tab="tools"][aria-selected="true"] { background: color-mix(in srgb, var(--mango) 75%, #000); color: #fff; border-color: color-mix(in srgb, var(--mango) 75%, #000); }
   .tabs { flex-wrap: wrap; }
   .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding-inline: 12px; }
@@ -962,7 +963,11 @@
       <div data-vfor="bank" hidden><h3>🏦 איך פותחים חשבון בנק בהודו</h3>
       <p class="intro">האם אפשר לפתוח חשבון בנק בהודו עם ויזת תייר, מי כן יכול ועם אילו מסמכים, ומה עושים במקום: UPI לתיירים, כרטיסי מט&quot;ח נטענים ועוד. עונים על כמה שאלות ומקבלים רשימה מותאמת.</p></div>
       <p class="privacy">פרטיות: שום דבר לא נשמר. השיחה והקבצים קיימים רק כל עוד הדף פתוח ונמחקים כשסוגרים אותו (או אחרי חצי שעה בלי שימוש). ההודעות והקבצים נשלחים לבינה המלאכותית Claude של Anthropic כדי לענות עליהם. זה לא ייעוץ משפטי: תמיד לבדוק מול הדרכון ומול האתר הרשמי.</p>
-      
+      <p class="intro">הכלים בתשלום לפי שימוש: קונים קרדיט, וכל שאלה או טופס יורדים ממנו לפי העלות בפועל (שאלה בערך ₪0.30–1, מילוי טופס בערך ₪1–3).</p>
+      <p class="privacy">קניית קרדיט נותנת קוד קרדיט, ששמור בדפדפן הזה בלבד. בלי שם, בלי חשבון: שמרו את הקוד כדי להשתמש בקרדיט במכשיר אחר. קוד שאבד לא ניתן לשחזר. התשלום והקבלה דרך חברת הסליקה.</p>
+      <div class="vcredit"><span class="bal">קרדיט: —</span><span class="code"></span><button class="chip" type="button" data-vbuy>💳 קניית קרדיט</button><button class="chip" type="button" data-vcode>יש לי קוד</button>
+        <div class="vpacks" hidden><span>כמה קרדיט לקנות?</span><button class="btn" type="button" data-vpack="20">₪20</button><button class="btn" type="button" data-vpack="50">₪50</button><button class="btn" type="button" data-vpack="100">₪100</button></div>
+        <div class="vcodebox" hidden><span>קוד הקרדיט שלכם (שמרו אותו! הוא שמור רק בדפדפן הזה):</span><b></b><button class="chip" type="button" data-vcopy>העתקה</button></div></div>
       <div class="vchat">
         <div class="vlog" aria-live="polite"></div>
         <div class="vpre" data-vfor="visa"><button class="vpret" type="button" aria-expanded="true">טפסים מוכנים: לוחצים, עונים על כמה שאלות ומקבלים את הטופס ממולא</button><div class="vprel"><button class="chip" type="button" data-vpreset="evisa" title="טופס אונליין: מקבלים דף תשובות להעתקה לאתר הרשמי">🌐 טופס e-Visa (תשובות לכל השדות)</button><button class="chip" type="button" data-vpreset="efrro-reg" title="טופס אונליין: מקבלים דף תשובות להעתקה לאתר הרשמי">🌐 רישום ב־e-FRRO (תשובות לכל השדות)</button><button class="chip" type="button" data-vpreset="efrro-ext" title="טופס אונליין: מקבלים דף תשובות להעתקה לאתר הרשמי">🌐 הארכת ויזה ב־e-FRRO (תשובות לכל השדות)</button><button class="chip" type="button" data-vpreset="form-iii" title="טופס אונליין: מקבלים דף תשובות להעתקה לאתר הרשמי">🌐 Form III / Form C לבעל הבית</button><button class="chip" type="button" data-vpreset="frro-letter">📄 מכתב בקשה / הסבר ל־FRRO</button><button class="chip" type="button" data-vpreset="landlord-letter">📄 מכתב מבעל הבית (הוכחת כתובת)</button><button class="chip" type="button" data-vpreset="employer-letter">📄 התחייבות מעסיק (ויזת עבודה)</button><button class="chip" type="button" data-vpreset="bonafide">🏛️ אישור לימודים (Bonafide, נוסח רשמי)</button><button class="chip" type="button" data-vpreset="salary-annual">🏛️ אישור שכר שנתי (נוסח רשמי)</button><button class="chip" type="button" data-vpreset="salary-monthly">🏛️ אישור שכר חודשי (נוסח רשמי)</button><button class="chip" type="button" data-vpreset="mutual-consent">🏛️ הסכמת שני ההורים לוויזה של ילד (נוסח רשמי)</button><button class="chip" type="button" data-vpreset="medical">🏛️ מכתב בית חולים לוויזה רפואית (נוסח רשמי)</button><button class="chip" type="button" data-vpreset="evisa-proforma">🏛️ e-Visa: פרטי המעסיק (Proforma, טופס רשמי)</button></div></div>
@@ -2574,7 +2579,7 @@ var Matching = (() => {
   let H = 'visa' // the helper in use
   const URL_ = () => BASE + '/' + H
   const LANG = "he"
-  const PAID = false
+  const PAID = true
   const sec = document.querySelector('.tools')
   if (!sec || !document.querySelector('.tabs [data-tab="tools"]')) return // hidden (TOOLS_GATE)
   const log = sec.querySelector('.vlog'), form = sec.querySelector('.vform'), box = form.querySelector('textarea'), sendBtn = form.querySelector('button')
