@@ -340,6 +340,9 @@
   .tabs button { flex: 0 1 200px; font: inherit; font-weight: 500; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
   .tabs button:hover { border-color: var(--sea); }
   .tabs button[aria-selected="true"] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
+  /* Tools: a full-width row of its own under the other tabs, in mango */
+  .tabs button[data-tab="tools"] { flex: 1 1 100%; order: 1; background: var(--mango); color: var(--mango-fg); border-color: var(--mango); font-weight: 600; }
+  .tabs button[data-tab="tools"][aria-selected="true"] { background: color-mix(in srgb, var(--mango) 75%, #000); color: #fff; border-color: color-mix(in srgb, var(--mango) 75%, #000); }
   .tabs { flex-wrap: wrap; }
   .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding-inline: 12px; }
   .tabs .ti { width: 18px; height: 18px; flex: none; }
@@ -703,6 +706,10 @@
   .vcredit .code { font-family: ui-monospace, monospace; font-size: 13px; color: var(--muted); }
   .vpacks, .vcodebox { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; }
   .vpacks[hidden], .vcodebox[hidden] { display: none; }
+  /* every button in the tools is white until it's pressed (or chosen) */
+  .tools button:not(.vpret), .tools label.chip { background: #fff; color: #1d2b2a; border: 1px solid var(--line); }
+  .tools button:not(.vpret):hover, .tools label.chip:hover { border-color: var(--sea); }
+  .tools button:not(.vpret):active, .tools label.chip:active, .tools .vpick button[aria-pressed=true] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
   .vcodebox b { font-family: ui-monospace, monospace; font-size: 17px; letter-spacing: .05em; }
   @media (max-width: 900px) { .tools { padding: 12px; } .vmsg { max-width: 100%; } }
 </style>
