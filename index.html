@@ -473,6 +473,28 @@
   :root[data-theme="dark"] .therapists [data-mlist="therapy"] .hcard { background: rgba(180, 150, 235, .16); }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .therapists [data-mlist="therapy"] .hcard { background: rgba(180, 150, 235, .16); } }
   main[data-tab="market"] { padding-block: 0; }
+  /* Workshops & retreats: retreats and courses beside one-day workshops, as cards that open the event */
+  .tabs button[data-tab="workshops"] { white-space: nowrap; flex-basis: auto; }
+  main:not([data-tab="workshops"]) ~ .workshops, main[data-tab="workshops"] .cal, main[data-tab="workshops"] aside { display: none; }
+  main[data-tab="workshops"] { padding-block: 0; }
+  .workshops { margin-top: 12px; }
+  .workshops h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .workshops .wbody { display: grid; grid-template-columns: 3fr 2fr; gap: 22px; align-items: start; }
+  @media (max-width: 760px) { .workshops .wbody { grid-template-columns: 1fr; } }
+  .workshops h3 { margin: 8px 0 10px; }
+  .workshops h3 .sub { font-weight: 400; font-size: 14px; color: var(--muted); }
+  .workshops .wlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .workshops .wcard { position: relative; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); border-top: 5px solid var(--c, var(--mango)); }
+  .workshops .wcard > a { display: block; color: inherit; text-decoration: none; padding: 10px 12px 12px; }
+  .workshops .wcard > a:hover .what { text-decoration: underline; }
+  .workshops .wwhen { font-size: 13px; color: var(--muted); padding-inline-end: 84px; }
+  .workshops .wwhen b { color: var(--fg); font-weight: 600; }
+  .workshops .what { font-weight: 600; margin: 4px 0; }
+  .workshops .where, .workshops .kinds { font-size: 13px; color: var(--muted); }
+  .workshops .walso { font-size: 13px; margin: 2px 0; }
+  .workshops .wdays { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: color-mix(in srgb, var(--mango) 22%, transparent); margin-inline-start: 6px; }
+  .workshops .evphoto { display: block; margin-top: 8px; width: 100%; max-height: 220px; border-radius: 8px; object-fit: cover; }
+  .workshops .wcard .share { position: absolute; top: 8px; inset-inline-end: 8px; font-size: 12px; background: var(--bg); }
   .market { margin: 12px 0 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   .market > h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
   .mcats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
