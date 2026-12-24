@@ -3174,6 +3174,12 @@ window.HousingMap = (() => {
     } catch {}
     if (run === askRun && askDlg.open) askShow(q, out)
   }
+  // Closed, whichever way: the search starts empty again
+  askDlg?.addEventListener('close', () => {
+    if (!input.value) return
+    input.value = ''
+    runSearch()
+  })
   askDlg?.addEventListener('click', (e) => {
     if (e.target === askDlg) askDlg.close()
     const id = e.target.closest('.tgo')?.dataset.q
