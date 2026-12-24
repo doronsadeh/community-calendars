@@ -737,6 +737,12 @@
   .vpop span { display: block; } .vpop span + span { margin-top: 8px; color: var(--muted); font-size: 12.5px; }
   .vinfo.open .vpop, .vinfo:has(button:focus-visible) .vpop { visibility: visible; opacity: 1; }
   @media (hover: hover) { .vinfo:hover .vpop { visibility: visible; opacity: 1; } }
+  /* what each tool does, when its button is pointed at; gone once it's pressed, so it doesn't cover the question box */
+  .vpick { position: relative; } .vtip { position: relative; }
+  .vtip .vpop { top: calc(100% + 6px); width: 330px; pointer-events: none; }
+  @media (max-width: 700px) { .vtip { position: static; } .vtip .vpop { width: min(330px, 100%); } }
+  .vtip:not(.hush):has(button:focus-visible) .vpop { visibility: visible; opacity: 1; }
+  @media (hover: hover) { .vtip:not(.hush):hover .vpop { visibility: visible; opacity: 1; transition-delay: .25s; } }
   .vcredit .code { font-family: ui-monospace, monospace; font-size: 13px; color: var(--muted); }
   .vpacks, .vcodebox { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; }
   .vpacks[hidden], .vcodebox[hidden] { display: none; }
