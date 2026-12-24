@@ -1596,7 +1596,7 @@ window.HousingMap = (() => {
   }
   // Asking the groups' history (qa-ask.mjs on the guest server): the answer opens in a window over the page
   const ASK_URL = "https://grom.tail08781e.ts.net/questions/ask"
-  const ASK = {"button":"Look for an answer in the groups","busy":"Reading the groups’ messages… This takes about 10 seconds.","how":"Claude looks for an answer in what was written in the groups and shows it here.","note":"This answer was put together automatically from what was written in the groups, and no one has checked it yet. Make sure before you rely on it.","known":"From the common questions on this site.","open":"A similar question on the site","close":"Close","none":"Nothing written in the groups answers this. You can ask in the group.","not_question":"We didn’t get the question. Try a full sentence, for example: where can I buy fresh fish?","limit":"Many questions were asked lately. Please try again later.","failed":"Searching the groups isn’t available right now. Please try again later."}
+  const ASK = {"button":"Look for an answer in the groups","busy":"Reading the groups’ messages… This takes about 10 seconds.","how":"Claude looks for an answer in what was written in the groups and shows it here.","note":"This answer was put together automatically from what was written in the groups, and no one has checked it yet. Make sure before you rely on it.","known":"From the common questions on this site.","open":"A similar question on the site","close":"Close","none":"Nothing written in the groups answers this. You can ask in the group.","not_question":"We didn’t get the question. Try a full sentence, for example: where can I buy fresh fish?","limit_day":"Today’s searches are used up. Each one costs money, so the groups can be searched up to {n} times a day, all visitors together. It starts again at midnight (India time). Until then, look through the common questions on this site or ask in the group.","limit_month":"This month’s searches are used up. Each one costs money, so their number is limited, all visitors together. It starts again at the beginning of next month. Until then, look through the common questions on this site or ask in the group.","limit_hour":"You can search the groups up to {n} times an hour. Please try again in an hour.","limit_busy":"A few searches are running right now. Please try again in a minute.","failed":"Searching the groups isn’t available right now. Please try again later."}
   const askBox = () => '<div class="arask"><button type="button" class="btn" data-askgroups>' + allEsc(ASK.button) + '</button><p class="arhow">' + allEsc(ASK.how) + '</p></div>'
   const askDlg = document.querySelector('.askdlg')
   const askLinks = (s) => allEsc(s).replace(/https?:\/\/[^\s<]*[^\s<.,;:!?)\]]/g, (u) => '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>')
@@ -1604,7 +1604,7 @@ window.HousingMap = (() => {
   function askShow(q, out) {
     const known = out?.id && document.getElementById('q-' + out.id)
     askDlg.querySelector('h2').textContent = out?.question || q
-    askDlg.querySelector('.askans').innerHTML = !out ? '<span class="askwait">' + allEsc(ASK.busy) + '</span>' : out.status === 'answer' ? askLinks(out.answer) : allEsc(ASK[out.status] ?? ASK.failed)
+    askDlg.querySelector('.askans').innerHTML = !out ? '<span class="askwait">' + allEsc(ASK.busy) + '</span>' : out.status === 'answer' ? askLinks(out.answer) : allEsc((ASK[out.status] ?? ASK.failed).replace('{n}', out.n))
     const note = askDlg.querySelector('.asknote'), go = askDlg.querySelector('.tgo')
     note.hidden = out?.status !== 'answer'
     note.textContent = out?.common ? ASK.known : ASK.note
@@ -1621,7 +1621,8 @@ window.HousingMap = (() => {
     let out = {}
     try {
       const res = await fetch(ASK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify({ q: q.slice(0, 200), calendar: 3 }), signal: AbortSignal.timeout(60000) })
-      out = res.status === 429 ? { status: 'limit' } : res.ok ? await res.json() : {}
+      out = res.ok || res.status === 429 ? await res.json() : {}
+      if (res.status === 429) out.status = 'limit_' + out.why
     } catch {}
     if (run === askRun && askDlg.open) askShow(q, out)
   }

@@ -1596,7 +1596,7 @@ window.HousingMap = (() => {
   }
   // Asking the groups' history (qa-ask.mjs on the guest server): the answer opens in a window over the page
   const ASK_URL = "https://grom.tail08781e.ts.net/questions/ask"
-  const ASK = {"button":"חיפוש תשובה בקבוצות","busy":"קוראים את ההודעות בקבוצות… זה לוקח כ־10 שניות.","how":"Claude מחפש תשובה במה שנכתב בקבוצות ומציג אותה כאן.","note":"התשובה נאספה אוטומטית ממה שנכתב בקבוצות ועוד לא נבדקה. כדאי לוודא לפני שסומכים עליה.","known":"מתוך השאלות הנפוצות באתר.","open":"לשאלה דומה באתר","close":"סגירה","none":"לא מצאנו לזה תשובה במה שנכתב בקבוצות. אפשר לשאול בקבוצה.","not_question":"לא הבנו את השאלה. כדאי לנסח אותה במשפט, למשל: איפה קונים דגים טריים?","limit":"נשאלו הרבה שאלות בזמן האחרון. אפשר לנסות שוב מאוחר יותר.","failed":"החיפוש בקבוצות לא זמין כרגע. אפשר לנסות שוב מאוחר יותר."}
+  const ASK = {"button":"חיפוש תשובה בקבוצות","busy":"קוראים את ההודעות בקבוצות… זה לוקח כ־10 שניות.","how":"Claude מחפש תשובה במה שנכתב בקבוצות ומציג אותה כאן.","note":"התשובה נאספה אוטומטית ממה שנכתב בקבוצות ועוד לא נבדקה. כדאי לוודא לפני שסומכים עליה.","known":"מתוך השאלות הנפוצות באתר.","open":"לשאלה דומה באתר","close":"סגירה","none":"לא מצאנו לזה תשובה במה שנכתב בקבוצות. אפשר לשאול בקבוצה.","not_question":"לא הבנו את השאלה. כדאי לנסח אותה במשפט, למשל: איפה קונים דגים טריים?","limit_day":"מכסת החיפושים להיום הסתיימה. כל חיפוש כזה עולה כסף, ולכן אפשר לחפש תשובות בקבוצות עד {n} פעמים ביום, לכל המבקרים יחד. המכסה מתחדשת בחצות (שעון הודו). בינתיים אפשר לחפש בשאלות הנפוצות שבאתר או לשאול בקבוצה.","limit_month":"מכסת החיפושים החודשית הסתיימה. כל חיפוש כזה עולה כסף, ולכן מספרם מוגבל, לכל המבקרים יחד. המכסה מתחדשת בתחילת החודש הבא. בינתיים אפשר לחפש בשאלות הנפוצות שבאתר או לשאול בקבוצה.","limit_hour":"אפשר לחפש תשובות בקבוצות עד {n} פעמים בשעה. כדאי לנסות שוב בעוד שעה.","limit_busy":"יש עכשיו כמה חיפושים במקביל. כדאי לנסות שוב בעוד דקה.","failed":"החיפוש בקבוצות לא זמין כרגע. אפשר לנסות שוב מאוחר יותר."}
   const askBox = () => '<div class="arask"><button type="button" class="btn" data-askgroups>' + allEsc(ASK.button) + '</button><p class="arhow">' + allEsc(ASK.how) + '</p></div>'
   const askDlg = document.querySelector('.askdlg')
   const askLinks = (s) => allEsc(s).replace(/https?:\/\/[^\s<]*[^\s<.,;:!?)\]]/g, (u) => '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>')
@@ -1604,7 +1604,7 @@ window.HousingMap = (() => {
   function askShow(q, out) {
     const known = out?.id && document.getElementById('q-' + out.id)
     askDlg.querySelector('h2').textContent = out?.question || q
-    askDlg.querySelector('.askans').innerHTML = !out ? '<span class="askwait">' + allEsc(ASK.busy) + '</span>' : out.status === 'answer' ? askLinks(out.answer) : allEsc(ASK[out.status] ?? ASK.failed)
+    askDlg.querySelector('.askans').innerHTML = !out ? '<span class="askwait">' + allEsc(ASK.busy) + '</span>' : out.status === 'answer' ? askLinks(out.answer) : allEsc((ASK[out.status] ?? ASK.failed).replace('{n}', out.n))
     const note = askDlg.querySelector('.asknote'), go = askDlg.querySelector('.tgo')
     note.hidden = out?.status !== 'answer'
     note.textContent = out?.common ? ASK.known : ASK.note
@@ -1621,7 +1621,8 @@ window.HousingMap = (() => {
     let out = {}
     try {
       const res = await fetch(ASK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify({ q: q.slice(0, 200), calendar: 3 }), signal: AbortSignal.timeout(60000) })
-      out = res.status === 429 ? { status: 'limit' } : res.ok ? await res.json() : {}
+      out = res.ok || res.status === 429 ? await res.json() : {}
+      if (res.status === 429) out.status = 'limit_' + out.why
     } catch {}
     if (run === askRun && askDlg.open) askShow(q, out)
   }
