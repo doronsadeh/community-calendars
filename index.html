@@ -703,8 +703,8 @@
   .vpre.shut .vprel { display: none; }
   .vprel { display: flex; flex-wrap: wrap; gap: 6px; }
   /* the prompt bar, first under the tools' buttons, stands out as the place to start */
-  .vform { display: flex; gap: 8px; align-items: flex-end; padding: 8px; border: 2px solid var(--sea); border-radius: 16px; background: color-mix(in srgb, var(--sea) 10%, var(--panel)); box-shadow: 0 2px 12px color-mix(in srgb, var(--sea) 22%, transparent); }
-  .vform:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--sea) 28%, transparent); }
+  .vform { display: flex; gap: 8px; align-items: flex-end; padding: 10px; border-radius: 16px; background: color-mix(in srgb, var(--sea) 20%, var(--panel)); }
+  .vform:focus-within { background: color-mix(in srgb, var(--sea) 28%, var(--panel)); }
   .vform textarea:focus { outline: none; }
   .vform textarea { flex: 1; font: inherit; font-size: 15px; resize: none; min-height: 44px; max-height: 160px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg); }
   .vform .btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
