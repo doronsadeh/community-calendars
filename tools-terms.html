@@ -677,7 +677,7 @@
   .tools h3 { font-family: var(--display); font-weight: 400; font-size: 19px; margin: 0 0 6px; }
   .tools .intro { margin: 0 0 8px; }
   .tools .privacy { color: var(--muted); font-size: 12.5px; margin: 0 0 12px; }
-  .vchat { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .vchat { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
   .vlog { display: flex; flex-direction: column; gap: 10px; max-height: 60vh; overflow-y: auto; }
   .vlog:empty { display: none; }
   .vmsg { padding: 10px 12px; border-radius: 14px; line-height: 1.5; font-size: 14.5px; overflow-wrap: anywhere; max-width: 92%; }
@@ -689,6 +689,9 @@
   .vmsg.err { align-self: stretch; background: transparent; border: 1px dashed #c0392b; color: #c0392b; font-size: 13.5px; }
   .vmsg.wait { color: var(--muted); font-style: italic; }
   .vmsg.wait::after { content: ''; display: inline-block; width: 1em; animation: vdots 1.2s steps(4) infinite; overflow: hidden; vertical-align: bottom; }
+  .vact { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .vact button { font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .vact button:disabled { opacity: .6; cursor: default; }
   @keyframes vdots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
   .vfiles { display: flex; flex-wrap: wrap; gap: 8px; }
   .vfiles:empty { display: none; }
@@ -702,7 +705,10 @@
   .vpret::before { content: '▾ '; } .vpre.shut .vpret::before { content: '▸ '; }
   .vpre.shut .vprel { display: none; }
   .vprel { display: flex; flex-wrap: wrap; gap: 6px; }
-  .vform { display: flex; gap: 8px; align-items: flex-end; }
+  /* the prompt bar, first under the tools' buttons, stands out as the place to start */
+  .vform { display: flex; gap: 8px; align-items: flex-end; padding: 8px; border: 2px solid var(--sea); border-radius: 16px; background: color-mix(in srgb, var(--sea) 10%, var(--panel)); box-shadow: 0 2px 12px color-mix(in srgb, var(--sea) 22%, transparent); }
+  .vform:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--sea) 28%, transparent); }
+  .vform textarea:focus { outline: none; }
   .vform textarea { flex: 1; font: inherit; font-size: 15px; resize: none; min-height: 44px; max-height: 160px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg); }
   .vform .btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
   .vform .btn:disabled, .vbar button:disabled { opacity: .5; cursor: default; }
