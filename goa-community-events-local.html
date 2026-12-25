@@ -194,10 +194,15 @@
   .add-mobile p { margin: 0 0 18px; line-height: 1.5; }
   .add-mobile button { font: inherit; font-weight: 600; background: var(--mango); color: var(--mango-fg); border: 0; border-radius: 999px; padding: 8px 20px; cursor: pointer; }
   .add-mobile button:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+  .add-mobile > p:last-child { margin-bottom: 0; }
+  /* The X that closes a window (closeX) */
+  dialog .dx { position: sticky; top: -12px; z-index: 2; float: right; float: inline-end; margin: -12px 0 4px 8px; margin-inline: 8px -12px; }
+  dialog .dx button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--panel); color: var(--fg); cursor: pointer; }
+  dialog .dx button:hover { background: color-mix(in srgb, var(--fg) 12%, var(--panel)); }
+  dialog .dx button:focus-visible { outline: 3px solid var(--mango); outline-offset: -2px; }
   /* A ticker headline's note: its date, the headline, what to know, and a way to the tab it belongs to */
   .topicdlg .tdate { margin: 0 0 4px; font-size: 13px; opacity: .7; }
   :is(.topicdlg, .wdlg) .tbtns { display: flex; flex-wrap: wrap; gap: 8px; }
-  :is(.topicdlg, .wdlg) .tclose { background: transparent; color: inherit; border: 1.5px solid currentColor; }
   .installdlg .install-hint { font-size: 14px; background: rgb(127 127 127 / .14); border-radius: 10px; padding: 8px 12px; }
   .installno { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; font-size: 14px; cursor: pointer; }
   .btn:focus-visible, .links a:focus-visible, .tabs button:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
@@ -2705,8 +2710,8 @@
         <div class="chips fspresets"><button class="chip" type="button" data-fspreset tabindex="-1">ארוחת ערב טבעונית</button><button class="chip" type="button" data-fspreset tabindex="-1">צהריים זול ומהיר</button><button class="chip" type="button" data-fspreset tabindex="-1">משהו מתוק לקינוח</button><button class="chip" type="button" data-fspreset tabindex="-1">ארוחת בוקר בריאה</button><button class="chip" type="button" data-fspreset tabindex="-1">אוכל ביתי עם משלוח</button><button class="chip" type="button" data-fspreset tabindex="-1">ללא גלוטן</button></div>
         <p class="fsstatus" role="status" hidden></p>
       </form>
-      <dialog class="add-mobile fssoondlg" aria-labelledby="fssoon-title"><h2 id="fssoon-title">⏳ בקרוב</h2><p>הצעות חכמות איפה לאכול יגיעו בקרוב. בינתיים אפשר לחפש בתיבת החיפוש למעלה, או לסנן לפי סוג אוכל ותזונה.</p><form method="dialog"><button>הבנתי</button></form></dialog>
-      <dialog class="add-mobile fsnone" aria-labelledby="fsnone-title"><h2 id="fsnone-title">🍽️ לא נמצאה התאמה</h2><p>לא מצאנו מקום שמתאים טוב ל: <b class="fsnone-q" dir="auto"></b></p><p>נסו לנסח אחרת, או לבקש משהו כללי יותר.</p><form method="dialog"><button>הבנתי</button></form></dialog>
+      <dialog class="add-mobile fssoondlg" aria-labelledby="fssoon-title"><form method="dialog" class="dx"><button aria-label="סגירה" title="סגירה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><h2 id="fssoon-title">⏳ בקרוב</h2><p>הצעות חכמות איפה לאכול יגיעו בקרוב. בינתיים אפשר לחפש בתיבת החיפוש למעלה, או לסנן לפי סוג אוכל ותזונה.</p></dialog>
+      <dialog class="add-mobile fsnone" aria-labelledby="fsnone-title"><form method="dialog" class="dx"><button aria-label="סגירה" title="סגירה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><h2 id="fsnone-title">🍽️ לא נמצאה התאמה</h2><p>לא מצאנו מקום שמתאים טוב ל: <b class="fsnone-q" dir="auto"></b></p><p>נסו לנסח אחרת, או לבקש משהו כללי יותר.</p></dialog>
       <div class="mcats chips"><button class="chip" type="button" aria-pressed="true" data-fcat="">הכול</button><button class="chip" type="button" aria-pressed="false" data-fcat="bread">לחם וחלות</button><button class="chip" type="button" aria-pressed="false" data-fcat="cakes">עוגות ומתוקים</button><button class="chip" type="button" aria-pressed="false" data-fcat="meals">ארוחות</button><button class="chip" type="button" aria-pressed="false" data-fcat="snacks">חטיפים וממרחים</button><button class="chip" type="button" aria-pressed="false" data-fcat="drinks">משקאות</button><button class="chip" type="button" aria-pressed="false" data-fcat="produce">ביצים, תוצרת וחלב</button><button class="chip" type="button" aria-pressed="false" data-fcat="other">אחר</button></div>
       <div class="mcats chips" role="group" aria-label="תזונה"><span class="label">תזונה:</span><button class="chip" type="button" aria-pressed="true" data-fdiet="">הכול</button><button class="chip" type="button" aria-pressed="false" data-fdiet="vegan">טבעוני</button><button class="chip" type="button" aria-pressed="false" data-fdiet="gluten_free">ללא גלוטן</button></div>
       <div class="fgrid"></div>
@@ -2741,14 +2746,14 @@
     </section>
 </div>
 <dialog class="add-mobile additem"></dialog>
-<dialog class="add-mobile topicdlg askdlg" aria-labelledby="askdlg-title"><h2 id="askdlg-title" dir="auto"></h2><p class="askans" dir="auto" aria-live="polite"></p><p class="asknote" hidden></p><form method="dialog" class="tbtns"><button type="button" class="tgo" hidden>לשאלה דומה באתר</button><button class="tclose">סגירה</button></form></dialog>
-<dialog class="add-mobile installdlg" aria-labelledby="installdlg-title" data-open-chrome="פתיחה ב-Chrome להתקנה"><h2 id="installdlg-title">להתקין כאפליקציה?</h2><p>הלוח, השאלות, האוכל, המגורים והמטפלים ייפתחו ישר ממסך הבית, כמו אפליקציה, בלי לחפש את הקישור.</p>
+<dialog class="add-mobile topicdlg askdlg" aria-labelledby="askdlg-title"><form method="dialog" class="dx"><button aria-label="סגירה" title="סגירה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><h2 id="askdlg-title" dir="auto"></h2><p class="askans" dir="auto" aria-live="polite"></p><p class="asknote" hidden></p><form method="dialog" class="tbtns"><button type="button" class="tgo" hidden>לשאלה דומה באתר</button></form></dialog>
+<dialog class="add-mobile installdlg" aria-labelledby="installdlg-title" data-open-chrome="פתיחה ב-Chrome להתקנה"><form method="dialog" class="dx"><button aria-label="סגירה" title="סגירה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><h2 id="installdlg-title">להתקין כאפליקציה?</h2><p>הלוח, השאלות, האוכל, המגורים והמטפלים ייפתחו ישר ממסך הבית, כמו אפליקציה, בלי לחפש את הקישור.</p>
 <p class="install-hint" hidden data-ios="באייפון אפל לא מאפשרת להתקין מכפתור באתר. זה לוקח שתי נגיעות: כפתור השיתוף (הריבוע עם החץ למעלה, בתחתית או בראש המסך), ואז &quot;הוספה למסך הבית&quot;." data-android="באנדרואיד: פתחו את התפריט ⋮ של Chrome ובחרו &quot;התקנת אפליקציה&quot; או &quot;הוספה למסך הבית&quot;. אם הדף נפתח מתוך וואטסאפ, בחרו קודם בתפריט &quot;פתיחה ב-Chrome&quot;. אם האפליקציה כבר מותקנת, היא נמצאת במסך הבית." data-other="בדפדפן הזה אי אפשר להתקין. פתחו את האתר ב-Chrome או Edge, או בטלפון."></p>
 <label class="installno"><input type="checkbox"> אל תציע לי יותר</label>
 <div class="abtns"><button type="button" class="installgo">התקנה כאפליקציה</button><button type="button" class="acancel installlater">לא עכשיו</button></div></dialog>
-<dialog class="add-mobile" aria-labelledby="add-mobile-title"><h2 id="add-mobile-title">ההוספה אפשרית רק ממחשב</h2><p>גוגל מאפשרת להוסיף את היומן רק מדפדפן במחשב. פתחו את העמוד הזה במחשב והוסיפו אותו שם; אחרי זה הוא יופיע גם ביומן בטלפון, באותו חשבון גוגל.</p><form method="dialog"><button>הבנתי</button></form></dialog>
-<dialog class="add-mobile wdlg" aria-labelledby="wdlg-title"><div class="wbody"></div><form method="dialog" class="tbtns"><a class="wgo">📅 פתיחה ביומן</a><a class="wsave" target="_blank" rel="noopener">＋ שמירה ביומן שלי</a><button class="tclose">סגירה</button></form></dialog>
-<dialog class="add-mobile topicdlg" aria-labelledby="topicdlg-title"><p class="tdate"></p><h2 id="topicdlg-title" dir="auto"></h2><p class="tsum" dir="auto"></p><form method="dialog" class="tbtns"><button type="button" class="tgo" hidden></button><button class="tclose">סגירה</button></form></dialog>
+<dialog class="add-mobile" aria-labelledby="add-mobile-title"><form method="dialog" class="dx"><button aria-label="סגירה" title="סגירה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><h2 id="add-mobile-title">ההוספה אפשרית רק ממחשב</h2><p>גוגל מאפשרת להוסיף את היומן רק מדפדפן במחשב. פתחו את העמוד הזה במחשב והוסיפו אותו שם; אחרי זה הוא יופיע גם ביומן בטלפון, באותו חשבון גוגל.</p></dialog>
+<dialog class="add-mobile wdlg" aria-labelledby="wdlg-title"><form method="dialog" class="dx"><button aria-label="סגירה" title="סגירה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><div class="wbody"></div><form method="dialog" class="tbtns"><a class="wgo">📅 פתיחה ביומן</a><a class="wsave" target="_blank" rel="noopener">＋ שמירה ביומן שלי</a></form></dialog>
+<dialog class="add-mobile topicdlg" aria-labelledby="topicdlg-title"><form method="dialog" class="dx"><button aria-label="סגירה" title="סגירה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><p class="tdate"></p><h2 id="topicdlg-title" dir="auto"></h2><p class="tsum" dir="auto"></p><form method="dialog" class="tbtns"><button type="button" class="tgo" hidden></button></form></dialog>
 <footer dir="ltr"><div class="wrap">© 2026 <a href="https://doronsadeh.me/" target="_blank" rel="noopener">Doron Sadeh Consulting</a></div></footer>
 <script>// The housing map, shared by the viewer (served as /housing-map.js) and the public website (inlined by site.mjs).
 // Google Maps when a key is given (GOOGLE_MAPS_KEY), otherwise Leaflet with OpenStreetMap. Both offer the same calls:
@@ -4640,7 +4645,8 @@ var Matching = (() => {
     if (location.hash === '#treasures' && !matchMedia('(pointer: fine) and (hover: hover)').matches) setTimeout(() => gem?.click(), 0)
     // Collecting: the position first (and a word when it's too far), then the question, then the card
     const dlg = gsec.querySelector('.gdlg')
-    const say = (html) => { dlg.innerHTML = html + '<p class="gbtns"><button type="button" class="chip" data-gclose>' + gEsc(G.close) + '</button></p>'; if (!dlg.open) dlg.showModal() }
+    const G_X = "<form method=\"dialog\" class=\"dx\"><button aria-label=\"סגירה\" title=\"סגירה\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></form>"
+    const say = (html) => { dlg.innerHTML = G_X + html; if (!dlg.open) dlg.showModal() }
     dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-gclose]')) dlg.close() })
     async function collect(key) {
       const d = DROPS.find((x) => x.key === key)
@@ -4651,7 +4657,7 @@ var Matching = (() => {
       drawAll()
       const m = meters(here, d)
       if (m > CLAIM_M + Math.min(here.accuracy || 0, SLACK_M)) return say('<p>' + gEsc(fill(G.err['too far'], { d: dist(m) })) + '</p><p class="gbtns">' + navBtn(d) + '</p>')
-      dlg.innerHTML = '<form class="gask" method="dialog">' + gCard(d, false) + '<p><b>' + gEsc(fill(d.kind === 'event' ? G.askEvent : G.ask, { name: d.name })) + '</b></p>'
+      dlg.innerHTML = G_X + '<form class="gask" method="dialog">' + gCard(d, false) + '<p><b>' + gEsc(fill(d.kind === 'event' ? G.askEvent : G.ask, { name: d.name })) + '</b></p>'
         + '<p class="gbtns"><button type="button" class="gbtn" data-gans="open">' + gEsc(d.kind === 'event' ? G.openEvent : G.open) + '</button><button type="button" class="chip" data-gans="closed">' + gEsc(d.kind === 'event' ? G.closedEvent : G.closed) + '</button><button type="button" class="chip" data-gans="changed">' + gEsc(G.changed) + '</button></p>'
         + '<div class="gnote" hidden><textarea rows="3" maxlength="500" placeholder="' + gEsc(G.notePh) + '"></textarea><p class="gbtns"><button type="button" class="gbtn" data-gans="changed" data-gsend>' + gEsc(G.send) + '</button></p></div>'
         + '<p class="aerr"></p><p class="gbtns"><button type="button" class="chip" data-gclose>' + gEsc(G.cancel) + '</button></p></form>'
@@ -5156,6 +5162,7 @@ var Matching = (() => {
 
 
   const addDlg = document.querySelector('dialog.additem')
+  const A_X = "<form method=\"dialog\" class=\"dx\"><button aria-label=\"סגירה\" title=\"סגירה\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></form>"
   if (addDlg) {
     const A = {"add":{"housing":"פרסום דירה או חיפוש","market":"פרסום מודעה","therapists":"הוספת מטפל/ת","food":"הוספת אוכל","places":"הוספת מקום","drivers":"המלצה על נהג","events":"הוספת אירוע"},"title":{"housing":"פרסום במגורים","market":"פרסום ביד שנייה","therapists":"הוספת מטפל או מטפלת","food":"הוספת אוכל","places":"הוספת מקום למפה","drivers":"המלצה על נהג או השכרה","events":"הוספת אירוע ליומן"},"introEvents":"האירוע יופיע ביומן אחרי שמנהל/ת יאשרו אותו. מספר הוואטסאפ, אם תוסיפו, יופיע בפרטי האירוע כדי שאפשר יהיה לפנות אליכם.","introDrivers":"נהג, ריקשה או השכרת קטנועים ורכבים שנסעתם איתם והייתם ממליצים. ההמלצה תופיע באתר אחרי שמנהל/ת יאשרו אותה, בלי השם שלכם. כפתור הוואטסאפ יוביל למספר של הנהג.","intro":"המודעה תופיע באתר אחרי שמנהל/ת יאשרו אותה. מספר הוואטסאפ ישמש לכפתור \"וואטסאפ\" במודעה.","introPlaces":"המקום יופיע על המפה אחרי שמנהל/ת יאשרו אותו, בדיוק איפה שהקישור למפות גוגל מראה. אפשר לסמן אותו על המפה כאן, או בגוגל מפות: לפתוח את המקום, \"שיתוף\" ו\"העתקת קישור\".","pick":{"open":"📍 סימון על המפה","close":"סגירת המפה","find":"🔎 חיפוש בגוגל מפות","hint":"הקישו על המפה במקום המדויק. אפשר להזיז את הסימון בהקשה נוספת."},"kind":{"housing":{"offer":"מציעים מקום","ask":"מחפשים מקום"},"market":{"sell":"מוכרים","buy":"מחפשים לקנות"}},"term":{"sublet":"סאבלט","rental":"השכרה"},"f":{"kind":"סוג","term":"סאבלט או השכרה","category":"קטגוריה","title":"כותרת","description":"פרטים","menu":"מה מציעים (תפריט, גדלים, מחירים)","name":"שם המטפל/ת","cook":"שם המבשל/ת או העסק","location":"איפה (כפר או חוף, בלי כתובת מדויקת)","price":"מחיר","date_from":"מתאריך","date_to":"עד תאריך","bedrooms":"חדרי שינה","online":"אפשר גם אונליין","delivery":"משלוח או איסוף","phone":"מספר וואטסאפ (עם קידומת מדינה)","photos":"תמונות (עד 4)","place_category":"סוג המקום","place_name":"שם המקום","place_location":"איפה (כפר, חוף או ציון דרך)","place_description":"מה יש שם, שעות, טיפים","map":"קישור למקום במפות גוגל","place_phone":"הטלפון של המקום (לא חובה)","food_phone":"מספר וואטסאפ (לא חובה, עם קידומת מדינה)","shoot":"📷 צילום","pickPhotos":"🖼️ מהטלפון","unpick":"הסרת התמונה","driver_category":"סוג","driver_name":"שם הנהג או העסק","driver_phone":"מספר הוואטסאפ של הנהג (עם קידומת מדינה)","driver_location":"איפה עובד (כפרים, חופים)","driver_price":"מחירים (למשל משדה התעופה לפלולם ₹2,500)","driver_description":"למה אתם ממליצים","event_category":"סוג האירוע","event_title":"שם האירוע","start_date":"תאריך","start_time":"שעת התחלה","end_time":"שעת סיום","event_location":"איפה (המקום והכפר או החוף)","event_description":"פרטים (מה קורה, מחיר, מה להביא, איך נרשמים)","event_phone":"מספר וואטסאפ לפרטים (לא חובה)","event_photos":"תמונה או פלאייר (לא חובה)"},"send":"שליחה לאישור","cancel":"ביטול","sending":"שולח…","done":"תודה! המודעה תופיע באתר אחרי אישור.","doneEvents":"תודה! האירוע יופיע ביומן אחרי אישור.","close":"סגירה","err":{"map":"לא הצלחנו לקרוא את הקישור למפה. סמנו את המקום ב\"סימון על המפה\", או בגוגל מפות פתחו את המקום, \"שיתוף\" ו\"העתקת קישור\", והדביקו אותו כאן.","phone":"מספר הוואטסאפ לא נראה תקין.","missing":"חסרים פרטים.","too many":"נשלחו יותר מדי מודעות. נסו שוב בעוד שעה.","date":"בחרו תאריך מהיום ועד שנה קדימה.","photo":"אחת התמונות לא נקראה.","":"השליחה לא הצליחה. נסו שוב מאוחר יותר."}}, CATS = {"market":{"vehicles":"רכב ודו-גלגלי","electronics":"אלקטרוניקה","furniture":"רהיטים","home":"בית ומטבח","clothing":"ביגוד","kids":"ילדים ותינוקות","sports":"ספורט ופנאי","other":"שונות"},"therapists":{"massage":"עיסוי","bodywork":"טיפולי גוף","energy":"אנרגיה וריפוי","emotional":"טיפול רגשי ואימון","medicine":"רפואה משלימה","other":"אחר"},"food":{"bread":"לחם וחלות","cakes":"עוגות ומתוקים","meals":"ארוחות","snacks":"חטיפים וממרחים","drinks":"משקאות","produce":"ביצים, תוצרת וחלב","other":"אחר"},"places":{"atm":"כספומטים והמרה","shop":"חנויות","food":"מסעדות ובתי קפה","restaurant":"מסעדות מומלצות","pharmacy":"בתי מרקחת","health":"מרפאות ורופאים","beach":"חופים וטבע","wellness":"יוגה וספא","activity":"פעילויות","service":"שירותים","transport":"תחבורה ודלק","other":"אחר"},"drivers":{"taxi":"מונית","rickshaw":"ריקשה","minibus":"מיניבוס","transfer":"הסעות לשדה התעופה","scooter_rental":"השכרת קטנועים","car_rental":"השכרת רכב","other":"אחר"},"events":{"yoga":"יוגה","movement":"ריקוד ותנועה","music":"מוזיקה ומסיבות","wellness":"מדיטציה וריפוי","workshop":"סדנאות ושיעורים","community":"קהילה וחגים","kids":"ילדים ומשפחה","food":"אוכל ושווקים","talks":"הרצאות והקרנות","outdoors":"ספורט וטבע","other":"אחר"}}
     const FIELDS = {
@@ -5279,15 +5286,16 @@ var Matching = (() => {
     let tab = ''
     const open = (which) => {
       tab = which
-      addDlg.innerHTML = '<form class="addform"><h2>' + aEsc(A.title[tab]) + '</h2><p class="sub">' + aEsc(tab === 'places' ? A.introPlaces : tab === 'drivers' ? A.introDrivers : tab === 'events' ? A.introEvents : A.intro) + '</p><div class="afields">'
+      addDlg.innerHTML = A_X + '<form class="addform"><h2>' + aEsc(A.title[tab]) + '</h2><p class="sub">' + aEsc(tab === 'places' ? A.introPlaces : tab === 'drivers' ? A.introDrivers : tab === 'events' ? A.introEvents : A.intro) + '</p><div class="afields">'
         + FIELDS[tab].map((f) => field(tab, f)).join('')
         + '<input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"></div><p class="aerr" role="alert"></p>'
         + '<div class="abtns"><button type="submit" class="asend">' + aEsc(A.send) + '</button><button type="button" class="acancel">' + aEsc(A.cancel) + '</button></div></form>'
       addDlg.showModal()
+      addDlg.querySelector('.afields :is(select, input:not(.hp), textarea)')?.focus() // rather than the X
       addDlg.querySelector('.acancel').onclick = () => addDlg.close()
-      if (addDlg.querySelector('.apick')) pickOnMap(addDlg.querySelector('form'))
-      const photos = photoPicker(addDlg.querySelector('form'))
-      addDlg.querySelector('form').onsubmit = async (e) => {
+      if (addDlg.querySelector('.apick')) pickOnMap(addDlg.querySelector('.addform'))
+      const photos = photoPicker(addDlg.querySelector('.addform'))
+      addDlg.querySelector('.addform').onsubmit = async (e) => {
         e.preventDefault()
         const form = e.target, btn = form.querySelector('.asend'), err = form.querySelector('.aerr')
         const v = Object.fromEntries(new FormData(form).entries())
@@ -5301,7 +5309,7 @@ var Matching = (() => {
           const r = await fetch("https://grom.tail08781e.ts.net/submit", { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify(body) })
           const out = await r.json().catch(() => ({}))
           if (!r.ok) throw new Error(out.error || '')
-          addDlg.innerHTML = '<form method="dialog"><h2>' + aEsc(A.title[tab]) + '</h2><p>' + aEsc(tab === 'events' ? A.doneEvents : A.done) + '</p><button>' + aEsc(A.close) + '</button></form>'
+          addDlg.innerHTML = A_X + '<h2>' + aEsc(A.title[tab]) + '</h2><p>' + aEsc(tab === 'events' ? A.doneEvents : A.done) + '</p>'
           window.goatcounter?.count?.({ path: 'submit/' + tab, title: 'Website submission', event: true })
         } catch (x) {
           err.textContent = A.err[x.message] ?? A.err['']
