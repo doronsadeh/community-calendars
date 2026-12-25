@@ -552,6 +552,8 @@
   .wdlg .tbtns { margin-top: 16px; }
   .wdlg .wgo { font-weight: 600; background: var(--mango); color: var(--mango-fg); border-radius: 999px; padding: 8px 20px; text-decoration: none; }
   .wdlg .wgo[hidden] { display: none; }
+  .wdlg .wsave { font-weight: 600; color: inherit; border: 1.5px solid var(--mango); border-radius: 999px; padding: 6.5px 18px; text-decoration: none; }
+  .wdlg :is(.wgo, .wsave):focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .market { margin: 12px 0 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   .market > h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
   .mcats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
@@ -853,7 +855,7 @@
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) gcEvent('open/app/' + GC_PAGE, 'Opened in the app')
 </script>
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<meta name="qa-version" content="e9ef5f0bc954">
+<meta name="qa-version" content="c4a85e95b65d">
 <meta name="events-version" content="c2e80f6f4c6b">
 <script>try { const s = sessionStorage.getItem('swipe-in'); if (s) { document.documentElement.dataset.swipeIn = s; addEventListener('DOMContentLoaded', () => setTimeout(() => { sessionStorage.removeItem('swipe-in'); delete document.documentElement.dataset.swipeIn }, 400)) } } catch {}</script>
 <link rel="alternate" hreflang="en" href="goa-community-events-local.en.html">
@@ -1188,7 +1190,7 @@
     </details>
     <details id="q-254" data-cat="קניות" data-asked="1">
       <summary><span dir="auto">איפה אפשר לקנות בדרום גואה פירות יבשים ואגוזים (צימוקים, חמוציות, גוג׳י, משמשים ועוד)?</span></summary>
-      <p class="answer" dir="auto">יש חנות עם אגוזים למיניהם וקצת פירות יבשים בצ&#39;אודי מול הסופר הגדול. גם ב-Sai Fortune בצומת טין ראסטה (שחלק קוראים לו ניצת) יש כל מיני. את הפירות היבשים המיוחדים יותר אפשר למצוא אונליין.</p>
+      <p class="answer" dir="auto">יש חנות עם אגוזים למיניהם וקצת פירות יבשים בצ&#39;אודי מול הסופר הגדול. גם ב-Sai Fortune בצומת טין ראסטה (שחלק קוראים לו ניצת) יש כל מיני. אמיר המליץ על חנות בשם Royal Kaju &amp; Dry Fruits (रॉयल काजू &amp; ड्राई फ्रूट्स). את הפירות היבשים המיוחדים יותר אפשר למצוא אונליין.</p>
       <div class="src">👥 מהקבוצה <a href="https://chat.whatsapp.com/HKqb0QRu17qFqOSV4A1kmv" target="_blank" rel="noopener" dir="auto" title="פתיחת הקבוצה בוואטסאפ או הצטרפות אליה" data-goatcounter-click="group/goa-community-events-local.html" data-goatcounter-title="Group link">הקהילה! חיים בדרום גואה❤</a></div>
       <div class="meta">נשאלה פעם אחת · קניות · עודכנה 25 בדצמ׳ 2026<button class="share" type="button" data-share data-goatcounter-click="share/goa-community-events-local.html" data-goatcounter-title="Copy question link">🔗 העתקת קישור</button></div>
       
@@ -2739,7 +2741,7 @@
 <label class="installno"><input type="checkbox"> אל תציע לי יותר</label>
 <div class="abtns"><button type="button" class="installgo">התקנה כאפליקציה</button><button type="button" class="acancel installlater">לא עכשיו</button></div></dialog>
 <dialog class="add-mobile" aria-labelledby="add-mobile-title"><h2 id="add-mobile-title">ההוספה אפשרית רק ממחשב</h2><p>גוגל מאפשרת להוסיף את היומן רק מדפדפן במחשב. פתחו את העמוד הזה במחשב והוסיפו אותו שם; אחרי זה הוא יופיע גם ביומן בטלפון, באותו חשבון גוגל.</p><form method="dialog"><button>הבנתי</button></form></dialog>
-<dialog class="add-mobile wdlg" aria-labelledby="wdlg-title"><div class="wbody"></div><form method="dialog" class="tbtns"><a class="wgo" target="_blank" rel="noopener">📅 פתיחה ביומן</a><button class="tclose">סגירה</button></form></dialog>
+<dialog class="add-mobile wdlg" aria-labelledby="wdlg-title"><div class="wbody"></div><form method="dialog" class="tbtns"><a class="wgo" target="_blank" rel="noopener">📅 פתיחה ביומן</a><a class="wsave" target="_blank" rel="noopener">＋ שמירה ביומן שלי</a><button class="tclose">סגירה</button></form></dialog>
 <dialog class="add-mobile topicdlg" aria-labelledby="topicdlg-title"><p class="tdate"></p><h2 id="topicdlg-title" dir="auto"></h2><p class="tsum" dir="auto"></p><form method="dialog" class="tbtns"><button type="button" class="tgo" hidden></button><button class="tclose">סגירה</button></form></dialog>
 <footer dir="ltr"><div class="wrap">© 2026 <a href="https://doronsadeh.me/" target="_blank" rel="noopener">Doron Sadeh Consulting</a></div></footer>
 <script>// The housing map, shared by the viewer (served as /housing-map.js) and the public website (inlined by site.mjs).
@@ -3774,6 +3776,15 @@ window.HousingMap = (() => {
   const dayFmt = new Intl.DateTimeFormat("he-IL", { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
   const todayHere = () => new Intl.DateTimeFormat('en-CA', { timeZone: "Asia/Calcutta" }).format(new Date())
   const escHtml = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+  // An event's day in the page's public calendar. Google's link to the event itself (e.link) only works signed out: with
+  // a Google account it looks the event up in the visitor's own calendars, and says it's not found
+  function dayLink(date) {
+    const next = new Date(Date.parse(date + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10)
+    const u = new URL(frame.dataset.src)
+    u.searchParams.set('mode', 'AGENDA')
+    u.searchParams.set('dates', (date + '/' + next).replaceAll('-', ''))
+    return u.href
+  }
   // The list replaces the calendar while event types are chosen or something is searched
   function renderList() {
     const ts = terms(input.value)
@@ -3794,7 +3805,7 @@ window.HousingMap = (() => {
       if (e.date !== day) { day = e.date; html += '<h3>' + dayFmt.format(new Date(e.date + 'T00:00:00Z')) + '</h3>' }
       // Kept left to right so a Hebrew page doesn't show 07:00–19:00 as 19:00–07:00
       const when = (e.time ? '⁦' + e.time + (e.endTime ? '–' + e.endTime : '') + '⁩' : "כל היום") + (e.end ? ' · ' + "עד" + ' ' + dayFmt.format(new Date(e.end + 'T00:00:00Z')) : '')
-      html += '<div class="ev"' + (linked.has(e.id) ? '' : ' id="ev-' + e.id + '"') + '><a href="' + escHtml(e.link || '#') + '" target="_blank" rel="noopener" style="--c:' + (e.color || '') + '">'
+      html += '<div class="ev"' + (linked.has(e.id) ? '' : ' id="ev-' + e.id + '"') + '><a href="' + escHtml(e.link ? dayLink(e.date) : '#') + '" target="_blank" rel="noopener" style="--c:' + (e.color || '') + '">'
         + '<div class="when">' + escHtml(when) + '</div><div class="what" dir="auto">' + escHtml(e.title) + '</div>'
         + (e.place ? '<div class="where" dir="auto">' + escHtml(e.place) + '</div>' : '')
         + '<div class="kinds">' + e.tags.map((k) => escHtml(TAGS[k])).join(' · ') + '</div>'
@@ -4162,8 +4173,30 @@ var Matching = (() => {
     }
     SEARCH.workshops = (ts) => { wTerms = ts; return wDraw() }
     // A card opens a window with all there is about the event; only from there, a click anywhere in it (or its button)
-    // opens the event in Google Calendar. Opening the window counts as opening the card (the visitor analytics)
-    const wDlg = document.querySelector('.wdlg'), wBody = wDlg.querySelector('.wbody'), wGo = wDlg.querySelector('.wgo')
+    // opens the event's day in the public calendar. Opening the window counts as opening the card (the visitor analytics)
+    const wDlg = document.querySelector('.wdlg'), wBody = wDlg.querySelector('.wbody'), wGo = wDlg.querySelector('.wgo'), wSave = wDlg.querySelector('.wsave')
+    // Google Calendar's new event form, filled in with the event on the date the card shows, for the visitor to save in
+    // their own calendar. Without contact details, which the page doesn't have: a link to where they are instead
+    const wSaveLink = (e) => {
+      const day = (d) => d.replaceAll('-', ''), after = (d) => new Date(wD(d).getTime() + 864e5).toISOString().slice(0, 10)
+      const last = e.end || e.date
+      let dates
+      if (e.time && (e.endTime || !e.end)) {
+        const at = (d, time) => day(d) + 'T' + time.replace(':', '') + '00'
+        // No end time: an hour, as in the public calendar. One that isn't after the start is on the next day
+        let to = e.endTime, toDay = last
+        if (!to) to = String((Number(e.time.slice(0, 2)) + 1) % 24).padStart(2, '0') + e.time.slice(2)
+        if (toDay === e.date && to <= e.time) toDay = after(toDay)
+        dates = at(e.date, e.time) + '/' + at(toDay, to)
+      } else dates = day(e.date) + '/' + day(after(last)) // all day: Google's end date isn't included
+      const u = new URL('https://calendar.google.com/calendar/render?action=TEMPLATE')
+      u.searchParams.set('text', e.title)
+      u.searchParams.set('dates', dates)
+      u.searchParams.set('ctz', "Asia/Calcutta")
+      if (e.place) u.searchParams.set('location', e.place)
+      u.searchParams.set('details', [e.description, e.contact && e.link && "פרטי ההתקשרות נמצאים ביומן." + '\n' + dayLink(e.date), location.origin + location.pathname + '#w-' + e.id].filter(Boolean).join('\n\n'))
+      return u.href
+    }
     const wLinks = (s) => wEsc(s).replace(/https?:\/\/[^\s<]*[^\s<.,;:!?)\]]/g, (u) => '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>')
     wsec.addEventListener('click', (ev) => {
       const card = ev.target.closest('[data-wopen]'), e = card && wShown.get(Number(card.dataset.wopen))
@@ -4172,7 +4205,8 @@ var Matching = (() => {
       wBody.innerHTML = wInfo(e, wNow()) + (e.description ? '<p class="wdesc" dir="auto">' + wLinks(e.description) + '</p>' : '') + (e.contact && e.link ? '<p class="wcontact">' + "פרטי ההתקשרות נמצאים ביומן." + '</p>' : '')
       wBody.querySelector('.what').id = 'wdlg-title'
       wGo.hidden = !e.link
-      if (e.link) wGo.href = e.link
+      if (e.link) wGo.href = dayLink(e.date)
+      wSave.href = wSaveLink(e)
       wBody.classList.toggle('wlink', !!e.link)
       wDlg.showModal()
       wDlg.scrollTop = 0
