@@ -228,7 +228,7 @@
   .searchrow .topsearch { flex: 1; min-width: 0; margin-top: 0; }
   /* What the search finds in every tab, by category, under the search box */
   .allres { position: absolute; z-index: 60; background: var(--panel); color: var(--fg); border-radius: 12px; box-shadow: 0 10px 30px rgb(0 0 0 / .28); max-height: min(70vh, 560px); overflow: auto; overscroll-behavior: contain; padding: 4px 0 8px; }
-  .allres section + section { border-top: 1px solid var(--line); }
+  .allres section + section, .allres .arrel:not(:first-child) section { border-top: 1px solid var(--line); }
   .allres h3 { font-size: 14px; margin: 12px 16px 4px; }
   .allres h3 span { color: var(--muted); font-weight: 400; }
   .allres ul { list-style: none; margin: 0; padding: 0; }
@@ -237,6 +237,7 @@
   .allres .art { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .allres .ars { display: block; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .allres .armore { font: inherit; font-size: 14px; background: none; border: 0; padding: 4px 16px 10px; color: var(--fg); text-decoration: underline; text-decoration-color: var(--mango); text-underline-offset: 3px; cursor: pointer; }
+  .allres .arnote { margin: 8px 16px 4px; font-size: 12.5px; color: var(--muted); }
   .allres .arnone { margin: 12px 16px; color: var(--muted); }
   .askdlg .askans { white-space: pre-line; overflow-wrap: anywhere; }
   .askdlg .asknote { font-size: 13px; opacity: .75; }
