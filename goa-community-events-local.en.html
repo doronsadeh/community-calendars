@@ -358,18 +358,40 @@
   .src a:hover { text-decoration-color: currentColor; }
   .hpop { font: 14px/1.45 var(--body); color: #14302f; max-width: 280px; --bg: #f6f7f4; --fg: #14302f; --muted: #5b6f6d; }
   .leaflet-popup-content { margin: 10px 12px; }
-  /* Calendar / Questions / Housing: a bar at the top (it stays there while scrolling) that shows one of them at a time */
+  /* The page's sections: a bar of icon tiles at the top (it stays there while scrolling) that shows one section at a
+     time. A tile's name (.tl) is there for screen readers; the eye gets it under the icon on a phone, and otherwise in a
+     bubble (.tabtip) under the mouse, on keyboard focus, or while a finger is on the tile */
   .tabs { display: flex; gap: 6px; padding-block: 16px 10px; position: sticky; top: 0; z-index: 10; background: var(--bg); }
-  .tabs button { flex: 0 1 200px; font: inherit; font-weight: 500; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
-  .tabs button:hover { border-color: var(--sea); }
+  .tabs button { position: relative; flex: 1 1 0; min-width: 0; height: 48px; display: grid; place-items: center; padding: 0; font: inherit; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer;
+    touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; transition: background .15s ease, border-color .15s ease; }
+  .tabs button:hover { border-color: var(--fg); background: color-mix(in srgb, var(--sea) 12%, var(--panel)); }
   .tabs button[aria-selected="true"] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
-  /* Tools: one of the tabs, in gold (mango); on a phone, a full-width row of its own under the others */
-  .tabs button[data-tab="tools"] { background: var(--mango); color: var(--mango-fg); border-color: var(--mango); font-weight: 600; }
-  @media (max-width: 900px) { .tabs button[data-tab="tools"] { flex: 1 1 100%; order: 1; } }
+  /* --sea is dark on the dark theme too: a light edge marks the open one */
+  :root[data-theme="dark"] .tabs button[aria-selected="true"] { border-color: var(--sea-fg); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tabs button[aria-selected="true"] { border-color: var(--sea-fg); } }
+  .tabs .ti { width: 24px; height: 24px; }
+  .tabs .tl, .tabs .tx, .tabs .tn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Tools: one of the tiles, in gold (mango) */
+  .tabs button[data-tab="tools"] { background: var(--mango); color: var(--mango-fg); border-color: var(--mango); }
   .tabs button[data-tab="tools"][aria-selected="true"] { background: color-mix(in srgb, var(--mango) 75%, #000); color: #fff; border-color: color-mix(in srgb, var(--mango) 75%, #000); }
-  .tabs { flex-wrap: wrap; }
-  .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding-inline: 12px; }
-  .tabs .ti { width: 18px; height: 18px; flex: none; }
+  .tabtip { position: fixed; z-index: 30; pointer-events: none; background: #14302f; color: #f3fbf9; font: 500 14px/1.3 var(--body); padding: 6px 12px; border-radius: 8px; white-space: nowrap; box-shadow: 0 0 0 1px rgb(255 255 255 / .18), 0 4px 14px rgb(0 0 0 / .3); }
+  .tabtip[hidden] { display: none; }
+  /* On a phone, rows of up to five tiles (--cols and --rows are set by the page's script), with the name under the icon: without its
+     number, and only the first word of a long one (.tx is the rest). Once the page is scrolled under the bar it becomes
+     one row of icons, and the margin stands in for the height it lost, so nothing below it moves */
+  @media (max-width: 600px) {
+    .tabs { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); padding-block: 12px 8px; }
+    .tabs:not(.stuck) button { height: 54px; align-content: center; gap: 3px; }
+    .tabs:not(.stuck) .tl { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: 11.5px; line-height: 1.2; }
+    .tabs:not(.stuck) button[data-tab="tools"] { grid-column: 1 / -1; grid-auto-flow: column; justify-content: center; gap: 8px; }
+    .tabs:not(.stuck) button[data-tab="tools"] .tl { font-size: 14px; }
+    .tabs .ti { width: 22px; height: 22px; }
+    .tabs.stuck { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 3px; margin-bottom: calc(var(--rows, 2) * 60px - 54px); }
+    .tabs.stuck button { border-radius: 9px; }
+    .tabs.stuck .ti { width: 20px; height: 20px; }
+  }
+  @media (max-width: 370px) { .tabs { column-gap: 3px; } .tabs:not(.stuck) .tl { font-size: 10.5px; letter-spacing: -.03em; } }
+  @media (prefers-reduced-motion: reduce) { .tabs button { transition: none; } }
   main { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
   main[data-tab="calendar"] aside, main[data-tab="questions"] .cal { display: none; }
   main:not([data-tab="housing"]) + .housing, main[data-tab="housing"] .cal, main[data-tab="housing"] aside { display: none; }
@@ -498,7 +520,6 @@
   main[data-tab="market"] { padding-block: 0; }
   /* Workshops & retreats: retreats and courses beside one-day workshops, as the market's paper cards, on a light blue;
      a card opens a window about its event */
-  .tabs button[data-tab="workshops"] { white-space: nowrap; flex-basis: auto; }
   main:not([data-tab="workshops"]) ~ .workshops, main[data-tab="workshops"] .cal, main[data-tab="workshops"] aside { display: none; }
   main[data-tab="workshops"] { padding-block: 0; }
   .workshops .wbody { display: grid; grid-template-columns: 3fr 2fr; gap: 22px; align-items: start; }
@@ -688,13 +709,6 @@
   .index { padding-block: 26px 40px; display: grid; gap: 12px; max-width: 560px; }
   .index a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-decoration: none; font-weight: 500; }
   @media (max-width: 900px) {
-    /* Up to seven tabs on a phone: each as wide as its name (never broken mid-word), wrapping onto a second row when
-       they don't fit, and the rows filled edge to edge */
-    .tabs { gap: 4px; flex-wrap: wrap; }
-    .tabs button { flex: 1 1 auto; min-width: 0; padding: 6px 10px; font-size: 14px; line-height: 1.25; }
-    .tabs .tn { font-size: .9em; opacity: .85; }
-    .tabs button { gap: 4px; }
-    .tabs .ti { width: 15px; height: 15px; }
     .housing { padding: 12px; }
     .hbody { grid-template-columns: 1fr; grid-template-areas: "map" "offer" "ask"; }
     .mbody { grid-template-columns: 1fr; }
@@ -871,7 +885,7 @@
   <div class="visits" hidden><div class="stat-visits" hidden><b></b><span></span></div><div class="stat-adds" hidden><b></b><span></span></div><div class="stat-installs" hidden><b></b><span></span></div><div class="budget" hidden></div></div></div>
 </div><div class="ticker" role="region" aria-label="What the groups are talking about most"><div class="tview"><ul class="ttrack"><li><button type="button" class="tlink" data-faqs="248,199,251" data-date="23 Dec" data-sum="Police at several points on the Palolem road and in the village film riders without helmets and fine parked cars and scooters. Always wear a helmet." title="Questions about this · 9 messages from 9 people"><span class="thl" dir="auto">Police checks: helmets and parking fines around Palolem</span> <span class="tmeta">23 Dec · 💬 9</span></button></li><li><button type="button" class="tlink" data-faqs="233,208,189" data-date="21 Dec" data-sum="Visa-run returnees were questioned about work, income and onward tickets. Prepare an onward ticket and refundable hotel booking; others passed without trouble." title="Questions about this · 14 messages from 8 people"><span class="thl" dir="auto">Tough immigration questioning on return from visa runs</span> <span class="tmeta">21 Dec · 💬 14</span></button></li><li><button type="button" class="tlink" data-date="23 Dec" data-sum="Cows with calves at the start of Colomb are aggressive, especially toward strollers. Take care and keep your distance." title="Details · 5 messages from 5 people"><span class="thl" dir="auto">Aggressive cows in Colomb and Patnem</span> <span class="tmeta">23 Dec · 💬 5</span></button></li><li><button type="button" class="tlink" data-faqs="227,195,238" data-date="22 Dec" data-sum="The Mount&#39;s Naughty Santa and Cozy Nook on Christmas Eve, Wigwam on the day, Kala Bahia for NYE. Live shows at Pahadi Roots and Mad South." data-tab="calendar" title="Questions about this · 9 messages from 6 people"><span class="thl" dir="auto">Christmas and NYE parties in South Goa</span> <span class="tmeta">22 Dec · 💬 9</span></button></li><li><button type="button" class="tlink" data-faqs="207,81" data-date="21 Dec" data-sum="No connection is perfectly stable; Jio is seen as best. Palm House has strong internet and places with generators avoid power-cut drops." title="Questions about this · 7 messages from 6 people"><span class="thl" dir="auto">Stable internet for work: Jio, coworking and power cuts</span> <span class="tmeta">21 Dec · 💬 7</span></button></li></ul></div></div></header>
 <div class="wrap">
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar</button><button role="tab" aria-selected="false" data-tab="questions"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.2M12 16.3h.01"/></svg>Questions <span class="tn">(244)</span></button><button role="tab" aria-selected="false" data-tab="workshops"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-1.8 2.6-1.8 5.4 0 8 1.8-2.6 1.8-5.4 0-8z"/><path d="M4 14c2.2 0 5.5 1 8 4 2.5-3 5.8-4 8-4M4 18.5h16"/></svg>Workshops & retreats <span class="tn">(47)</span></button><button role="tab" aria-selected="false" data-tab="food"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v5M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg>Food <span class="tn">(102)</span></button><button role="tab" aria-selected="false" data-tab="housing"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>Housing <span class="tn">(56)</span></button><button role="tab" aria-selected="false" data-tab="market"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Market <span class="tn">(104)</span></button><button role="tab" aria-selected="false" data-tab="therapists"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Therapists <span class="tn">(56)</span></button><button role="tab" aria-selected="false" data-tab="drivers"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V12l2-5h10l2 5v4M3.5 16h17v2.5h-17z"/><path d="M5 12h14"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg>Drivers <span class="tn">(15)</span></button><button role="tab" aria-selected="false" data-tab="places"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Places <span class="tn">(96)</span></button><button role="tab" aria-selected="false" data-tab="jokes"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>Jokes <span class="tn">(61)</span></button><button role="tab" aria-selected="false" data-tab="tools"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.3-.7-.7-2.3z"/></svg>Tools</button><button role="tab" aria-selected="false" data-tab="game"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>Treasures</button></div><script>(() => {
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="calendar"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="tl">Calendar</span></button><button role="tab" aria-selected="false" data-tab="questions"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.2M12 16.3h.01"/></svg><span class="tl">Questions <span class="tn">(244)</span></span></button><button role="tab" aria-selected="false" data-tab="workshops"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.8" r="2.3"/><path d="m4 14.5 3.2-.8L9 9.8c.4-.7 1-1 1.8-1h2.4c.8 0 1.4.3 1.8 1l1.8 3.9 3.2.8"/><path d="M9.5 12.5v3L5 17.5c-1.4.7-1 2.5.5 2.5h13c1.5 0 1.9-1.8.5-2.5l-4.5-2v-3"/></svg><span class="tl">Workshops<span class="tx"> & retreats</span> <span class="tn">(47)</span></span></button><button role="tab" aria-selected="false" data-tab="food"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v5M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg><span class="tl">Food <span class="tn">(102)</span></span></button><button role="tab" aria-selected="false" data-tab="housing"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg><span class="tl">Housing <span class="tn">(56)</span></span></button><button role="tab" aria-selected="false" data-tab="market"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><span class="tl">Market <span class="tn">(104)</span></span></button><button role="tab" aria-selected="false" data-tab="therapists"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 10.5 11 7.2a2.3 2.3 0 0 1 3.5-3 2.3 2.3 0 0 1 3.5 3z"/><path d="M3 13v8M3 14.5h3.5c1.5 0 2.5 1.5 4 1.5H13a1.5 1.5 0 0 1 0 3H9.5M14.3 17l4.7-2.8a1.5 1.5 0 0 1 1.6 2.5L15 20.3c-.7.4-1.3.7-2.2.7H3"/></svg><span class="tl">Therapists <span class="tn">(56)</span></span></button><button role="tab" aria-selected="false" data-tab="drivers"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V12l2-5h10l2 5v4M3.5 16h17v2.5h-17z"/><path d="M5 12h14"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg><span class="tl">Drivers <span class="tn">(15)</span></span></button><button role="tab" aria-selected="false" data-tab="places"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="tl">Places <span class="tn">(96)</span></span></button><button role="tab" aria-selected="false" data-tab="jokes"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg><span class="tl">Jokes <span class="tn">(61)</span></span></button><button role="tab" aria-selected="false" data-tab="tools"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.3-.7-.7-2.3z"/></svg><span class="tl">Tools</span></button><button role="tab" aria-selected="false" data-tab="game"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><span class="tl">Treasures</span></button></div><script>(() => {
   let on = new URLSearchParams(location.search).has('tools')
   try { if (on) sessionStorage.setItem('tools', '1'); else on = sessionStorage.getItem('tools') === '1' } catch {}
   if (!on) document.querySelector('.tabs [data-tab="tools"]')?.remove()
@@ -3466,6 +3480,47 @@ window.HousingMap = (() => {
       scrollTo({ top: document.querySelector('.tabs').getBoundingClientRect().top + scrollY, behavior: 'smooth' })
     }
   })
+  // The tiles' names, in one bubble: under the mouse, on keyboard focus, or while a finger is on a tile and a moment after
+  ;(() => {
+    const bar = document.querySelector('.tabs'), tiles = [...bar.querySelectorAll('button')].filter((b) => b.offsetWidth)
+    // A phone's rows: five tiles at most, as the longest names need, and Tools in a row of its own
+    const plain = tiles.filter((b) => b.dataset.tab !== 'tools').length, rows = Math.ceil(plain / 5)
+    bar.style.setProperty('--rows', rows + (plain < tiles.length))
+    bar.style.setProperty('--cols', Math.ceil(plain / rows))
+    // Scrolled under the bar: what's before it is out of view
+    const edge = document.createElement('div')
+    bar.before(edge)
+    new IntersectionObserver(([e]) => bar.classList.toggle('stuck', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(edge)
+    const tip = document.createElement('div')
+    tip.className = 'tabtip'
+    tip.hidden = true
+    tip.setAttribute('aria-hidden', 'true') // the tile already has its name
+    document.body.append(tip)
+    let timer = 0
+    const hide = () => { clearTimeout(timer); tip.hidden = true }
+    const show = (b, above) => {
+      clearTimeout(timer)
+      const name = b.querySelector('.tl')
+      if (getComputedStyle(name).position === 'static') return // written on the tile (a phone, not scrolled)
+      tip.textContent = name.textContent
+      tip.hidden = false
+      const r = b.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight
+      tip.style.left = Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'
+      // Above a finger, which would cover it, when there's room
+      tip.style.top = (above && r.top > h + 14 ? r.top - h - 10 : r.bottom + 8) + 'px'
+    }
+    for (const b of tiles) {
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(b) })
+      b.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') hide() })
+      b.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') show(b, true) })
+      b.addEventListener('pointerup', (e) => { if (e.pointerType === 'touch') timer = setTimeout(hide, 1400) })
+      b.addEventListener('pointercancel', hide)
+      b.addEventListener('focus', () => { if (b.matches(':focus-visible')) show(b) })
+      b.addEventListener('blur', hide)
+    }
+    addEventListener('scroll', hide, { passive: true })
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') hide() })
+  })()
   for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
     // Another tab starts with an empty search, so what was typed for the last one doesn't filter it (the same tab
     // keeps it)

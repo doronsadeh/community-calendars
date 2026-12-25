@@ -351,18 +351,40 @@
   .src a:hover { text-decoration-color: currentColor; }
   .hpop { font: 14px/1.45 var(--body); color: #14302f; max-width: 280px; --bg: #f6f7f4; --fg: #14302f; --muted: #5b6f6d; }
   .leaflet-popup-content { margin: 10px 12px; }
-  /* Calendar / Questions / Housing: a bar at the top (it stays there while scrolling) that shows one of them at a time */
+  /* The page's sections: a bar of icon tiles at the top (it stays there while scrolling) that shows one section at a
+     time. A tile's name (.tl) is there for screen readers; the eye gets it under the icon on a phone, and otherwise in a
+     bubble (.tabtip) under the mouse, on keyboard focus, or while a finger is on the tile */
   .tabs { display: flex; gap: 6px; padding-block: 16px 10px; position: sticky; top: 0; z-index: 10; background: var(--bg); }
-  .tabs button { flex: 0 1 200px; font: inherit; font-weight: 500; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
-  .tabs button:hover { border-color: var(--sea); }
+  .tabs button { position: relative; flex: 1 1 0; min-width: 0; height: 48px; display: grid; place-items: center; padding: 0; font: inherit; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer;
+    touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; transition: background .15s ease, border-color .15s ease; }
+  .tabs button:hover { border-color: var(--fg); background: color-mix(in srgb, var(--sea) 12%, var(--panel)); }
   .tabs button[aria-selected="true"] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
-  /* Tools: one of the tabs, in gold (mango); on a phone, a full-width row of its own under the others */
-  .tabs button[data-tab="tools"] { background: var(--mango); color: var(--mango-fg); border-color: var(--mango); font-weight: 600; }
-  @media (max-width: 900px) { .tabs button[data-tab="tools"] { flex: 1 1 100%; order: 1; } }
+  /* --sea is dark on the dark theme too: a light edge marks the open one */
+  :root[data-theme="dark"] .tabs button[aria-selected="true"] { border-color: var(--sea-fg); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tabs button[aria-selected="true"] { border-color: var(--sea-fg); } }
+  .tabs .ti { width: 24px; height: 24px; }
+  .tabs .tl, .tabs .tx, .tabs .tn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Tools: one of the tiles, in gold (mango) */
+  .tabs button[data-tab="tools"] { background: var(--mango); color: var(--mango-fg); border-color: var(--mango); }
   .tabs button[data-tab="tools"][aria-selected="true"] { background: color-mix(in srgb, var(--mango) 75%, #000); color: #fff; border-color: color-mix(in srgb, var(--mango) 75%, #000); }
-  .tabs { flex-wrap: wrap; }
-  .tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding-inline: 12px; }
-  .tabs .ti { width: 18px; height: 18px; flex: none; }
+  .tabtip { position: fixed; z-index: 30; pointer-events: none; background: #14302f; color: #f3fbf9; font: 500 14px/1.3 var(--body); padding: 6px 12px; border-radius: 8px; white-space: nowrap; box-shadow: 0 0 0 1px rgb(255 255 255 / .18), 0 4px 14px rgb(0 0 0 / .3); }
+  .tabtip[hidden] { display: none; }
+  /* On a phone, rows of up to five tiles (--cols and --rows are set by the page's script), with the name under the icon: without its
+     number, and only the first word of a long one (.tx is the rest). Once the page is scrolled under the bar it becomes
+     one row of icons, and the margin stands in for the height it lost, so nothing below it moves */
+  @media (max-width: 600px) {
+    .tabs { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); padding-block: 12px 8px; }
+    .tabs:not(.stuck) button { height: 54px; align-content: center; gap: 3px; }
+    .tabs:not(.stuck) .tl { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: 11.5px; line-height: 1.2; }
+    .tabs:not(.stuck) button[data-tab="tools"] { grid-column: 1 / -1; grid-auto-flow: column; justify-content: center; gap: 8px; }
+    .tabs:not(.stuck) button[data-tab="tools"] .tl { font-size: 14px; }
+    .tabs .ti { width: 22px; height: 22px; }
+    .tabs.stuck { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 3px; margin-bottom: calc(var(--rows, 2) * 60px - 54px); }
+    .tabs.stuck button { border-radius: 9px; }
+    .tabs.stuck .ti { width: 20px; height: 20px; }
+  }
+  @media (max-width: 370px) { .tabs { column-gap: 3px; } .tabs:not(.stuck) .tl { font-size: 10.5px; letter-spacing: -.03em; } }
+  @media (prefers-reduced-motion: reduce) { .tabs button { transition: none; } }
   main { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
   main[data-tab="calendar"] aside, main[data-tab="questions"] .cal { display: none; }
   main:not([data-tab="housing"]) + .housing, main[data-tab="housing"] .cal, main[data-tab="housing"] aside { display: none; }
@@ -491,7 +513,6 @@
   main[data-tab="market"] { padding-block: 0; }
   /* Workshops & retreats: retreats and courses beside one-day workshops, as the market's paper cards, on a light blue;
      a card opens a window about its event */
-  .tabs button[data-tab="workshops"] { white-space: nowrap; flex-basis: auto; }
   main:not([data-tab="workshops"]) ~ .workshops, main[data-tab="workshops"] .cal, main[data-tab="workshops"] aside { display: none; }
   main[data-tab="workshops"] { padding-block: 0; }
   .workshops .wbody { display: grid; grid-template-columns: 3fr 2fr; gap: 22px; align-items: start; }
@@ -681,13 +702,6 @@
   .index { padding-block: 26px 40px; display: grid; gap: 12px; max-width: 560px; }
   .index a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-decoration: none; font-weight: 500; }
   @media (max-width: 900px) {
-    /* Up to seven tabs on a phone: each as wide as its name (never broken mid-word), wrapping onto a second row when
-       they don't fit, and the rows filled edge to edge */
-    .tabs { gap: 4px; flex-wrap: wrap; }
-    .tabs button { flex: 1 1 auto; min-width: 0; padding: 6px 10px; font-size: 14px; line-height: 1.25; }
-    .tabs .tn { font-size: .9em; opacity: .85; }
-    .tabs button { gap: 4px; }
-    .tabs .ti { width: 15px; height: 15px; }
     .housing { padding: 12px; }
     .hbody { grid-template-columns: 1fr; grid-template-areas: "map" "offer" "ask"; }
     .mbody { grid-template-columns: 1fr; }
