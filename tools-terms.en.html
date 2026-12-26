@@ -221,8 +221,13 @@
   /* An event's share button sits in its card's top corner, outside the link to the event */
   .evlist .ev { position: relative; border-radius: 10px; }
   .evlist .ev a { padding-inline-end: 96px; }
+  .evlist .ev > a:first-child { padding-bottom: 42px; }
+  .evlist .ev .evsave { position: absolute; bottom: 14px; inset-inline-start: 14px; margin: 0; padding: 2px 10px; font-size: 12px; color: var(--sea); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; }
+  .evlist .ev .evsave:hover { border-color: var(--sea); outline: none; }
+  .evlist .ev .evsave:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   /* One day's list, with the event it was opened for marked */
   .evlist .evmark a { background: color-mix(in srgb, var(--mango) 24%, var(--panel)); outline: 3px solid var(--mango); outline-offset: -1px; margin-block: 8px 12px; }
+  .evlist .evmark .evsave { bottom: 20px; }
   .evlist .evmark .what { font-weight: 700; }
   .evlist .daybar { position: sticky; top: -4px; z-index: 1; background: var(--panel); display: flex; flex-wrap: wrap; gap: 8px; margin-inline: -14px; padding: 10px 14px; }
   .evlist .daybar :is(a, button) { display: inline-block; font: inherit; font-size: 13px; line-height: 1.4; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; margin: 0; cursor: pointer; }
@@ -246,6 +251,10 @@
   .allres ul { list-style: none; margin: 0; padding: 0; }
   .allres a { display: block; padding: 7px 16px; color: inherit; text-decoration: none; }
   .allres a:hover, .allres a:focus-visible { background: color-mix(in srgb, var(--mango) 16%, transparent); outline: none; }
+  /* An event's row ends with a button that saves it to the visitor's own calendar */
+  .allres li { display: flex; align-items: center; }
+  .allres li > [data-allgo] { flex: 1; min-width: 0; }
+  .allres .arsave { flex: none; margin-inline: 4px 12px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; line-height: 1.2; white-space: nowrap; }
   .allres .art { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .allres .ars { display: block; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .allres .armore { font: inherit; font-size: 14px; background: none; border: 0; padding: 4px 16px 10px; color: var(--fg); text-decoration: underline; text-decoration-color: var(--mango); text-underline-offset: 3px; cursor: pointer; }

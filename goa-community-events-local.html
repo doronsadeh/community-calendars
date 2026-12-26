@@ -228,8 +228,13 @@
   /* An event's share button sits in its card's top corner, outside the link to the event */
   .evlist .ev { position: relative; border-radius: 10px; }
   .evlist .ev a { padding-inline-end: 96px; }
+  .evlist .ev > a:first-child { padding-bottom: 42px; }
+  .evlist .ev .evsave { position: absolute; bottom: 14px; inset-inline-start: 14px; margin: 0; padding: 2px 10px; font-size: 12px; color: var(--sea); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; }
+  .evlist .ev .evsave:hover { border-color: var(--sea); outline: none; }
+  .evlist .ev .evsave:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   /* One day's list, with the event it was opened for marked */
   .evlist .evmark a { background: color-mix(in srgb, var(--mango) 24%, var(--panel)); outline: 3px solid var(--mango); outline-offset: -1px; margin-block: 8px 12px; }
+  .evlist .evmark .evsave { bottom: 20px; }
   .evlist .evmark .what { font-weight: 700; }
   .evlist .daybar { position: sticky; top: -4px; z-index: 1; background: var(--panel); display: flex; flex-wrap: wrap; gap: 8px; margin-inline: -14px; padding: 10px 14px; }
   .evlist .daybar :is(a, button) { display: inline-block; font: inherit; font-size: 13px; line-height: 1.4; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; margin: 0; cursor: pointer; }
@@ -253,6 +258,10 @@
   .allres ul { list-style: none; margin: 0; padding: 0; }
   .allres a { display: block; padding: 7px 16px; color: inherit; text-decoration: none; }
   .allres a:hover, .allres a:focus-visible { background: color-mix(in srgb, var(--mango) 16%, transparent); outline: none; }
+  /* An event's row ends with a button that saves it to the visitor's own calendar */
+  .allres li { display: flex; align-items: center; }
+  .allres li > [data-allgo] { flex: 1; min-width: 0; }
+  .allres .arsave { flex: none; margin-inline: 4px 12px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; line-height: 1.2; white-space: nowrap; }
   .allres .art { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .allres .ars { display: block; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .allres .armore { font: inherit; font-size: 14px; background: none; border: 0; padding: 4px 16px 10px; color: var(--fg); text-decoration: underline; text-decoration-color: var(--mango); text-underline-offset: 3px; cursor: pointer; }
@@ -3421,6 +3430,7 @@ window.HousingMap = (() => {
     allres.style.left = r.left + scrollX + 'px'
     allres.style.width = r.width + 'px'
   }
+  const allSave = (x) => x.save ? '<a class="arsave" href="' + allEsc(x.save()) + '" target="_blank" rel="noopener" title="' + "שמירה ביומן שלי" + '" aria-label="' + "שמירה ביומן שלי" + ': ' + allEsc(x.title) + '">＋ 📅</a>' : ''
   function searchAll() {
     const ts = terms(input.value)
     if (!ts.length) { allres.hidden = true; return }
@@ -3431,7 +3441,7 @@ window.HousingMap = (() => {
       total += found.length
       html += '<section><h3>' + allEsc(ALL[tab]) + ' <span>(' + found.length + ')</span></h3><ul>'
         + found.slice(0, ALL_SHOWN).map((x) => '<li><a href="#' + x.id + '" data-allgo="' + x.id + '"><span class="art" dir="auto">' + allEsc(x.title) + '</span>'
-          + (x.sub ? '<span class="ars" dir="auto">' + allEsc(x.sub) + '</span>' : '') + '</a></li>').join('') + '</ul>'
+          + (x.sub ? '<span class="ars" dir="auto">' + allEsc(x.sub) + '</span>' : '') + '</a>' + allSave(x) + '</li>').join('') + '</ul>'
         + (found.length > ALL_SHOWN ? '<button type="button" class="armore" data-allmore="' + tab + '">' + allEsc(ALL.more.replace('{n}', found.length).replace('{tab}', ALL[tab])) + '</button>' : '')
         + '</section>'
     }
@@ -3476,7 +3486,7 @@ window.HousingMap = (() => {
     }
     const list = relatedTo.get(q).filter((id) => all.has(id) && !found.has(id)).slice(0, RELATED_SHOWN).map((id) => all.get(id))
     box.innerHTML = list.length ? '<section><h3>' + allEsc(ALL.related) + '</h3><ul>' + list.map((x) => '<li><a href="#' + x.id + '" data-allgo="' + x.id + '"><span class="art" dir="auto">' + allEsc(x.title) + '</span>'
-      + '<span class="ars" dir="auto">' + allEsc(findSub(ALL[x.tab], x.sub)) + '</span></a></li>').join('') + '</ul></section>' : ''
+      + '<span class="ars" dir="auto">' + allEsc(findSub(ALL[x.tab], x.sub)) + '</span></a>' + allSave(x) + '</li>').join('') + '</ul></section>' : ''
   }
   // Asking the groups' history (qa-ask.mjs on the guest server): the answer opens in a window over the page
   const ASK_URL = "https://grom.tail08781e.ts.net/questions/ask"
@@ -3863,6 +3873,28 @@ window.HousingMap = (() => {
     u.searchParams.set('dates', (date + '/' + next).replaceAll('-', ''))
     return u.href
   }
+  // Google Calendar's new event form, filled in with the event on the date shown, for the visitor to save in their own
+  // calendar. hash: the event's link on this page, put after the other details
+  function saveLink(e, hash, details = []) {
+    const day = (d) => d.replaceAll('-', ''), after = (d) => new Date(Date.parse(d + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10)
+    const last = e.end || e.date
+    let dates
+    if (e.time && (e.endTime || !e.end)) {
+      const at = (d, time) => day(d) + 'T' + time.replace(':', '') + '00'
+      // No end time: an hour, as in the public calendar. One that isn't after the start is on the next day
+      let to = e.endTime, toDay = last
+      if (!to) to = String((Number(e.time.slice(0, 2)) + 1) % 24).padStart(2, '0') + e.time.slice(2)
+      if (toDay === e.date && to <= e.time) toDay = after(toDay)
+      dates = at(e.date, e.time) + '/' + at(toDay, to)
+    } else dates = day(e.date) + '/' + day(after(last)) // all day: Google's end date isn't included
+    const u = new URL('https://calendar.google.com/calendar/render?action=TEMPLATE')
+    u.searchParams.set('text', e.title)
+    u.searchParams.set('dates', dates)
+    u.searchParams.set('ctz', "Asia/Calcutta")
+    if (e.place) u.searchParams.set('location', e.place)
+    u.searchParams.set('details', [...details, location.origin + location.pathname + '#' + hash].filter(Boolean).join('\n\n'))
+    return u.href
+  }
   // One day's events, with one of them marked: what a workshop's window opens (Google's own view can't mark an event).
   // Until another tab, a type or a search is chosen. What started earlier and is still on that day is listed first
   let dayOnly = null // { date, id: the marked event, card: the workshop's card to go back to }
@@ -3916,7 +3948,7 @@ window.HousingMap = (() => {
         + (e.place ? '<div class="where" dir="auto">' + escHtml(e.place) + '</div>' : '')
         + '<div class="kinds">' + e.tags.map((k) => escHtml(TAGS[k])).join(' · ') + '</div>'
         + (OTHERS[e.from] ? '<div class="where">📅 <bdi>' + escHtml(OTHERS[e.from].name) + '</bdi></div>' : '')
-        + (e.photo ? '<img class="evphoto" src="' + escHtml(e.photo) + '" alt="" loading="lazy">' : '') + '</a>' + shareBtn('ev-' + e.id) + '</div>'
+        + (e.photo ? '<img class="evphoto" src="' + escHtml(e.photo) + '" alt="" loading="lazy">' : '') + '</a><a class="evsave" href="' + escHtml(saveLink(e, 'ev-' + e.id)) + '" target="_blank" rel="noopener">＋ ' + "שמירה ביומן שלי" + '</a>' + shareBtn('ev-' + e.id) + '</div>'
       linked.add(e.id)
     }
     list.innerHTML = html || '<p class="empty">' + (ts.length ? "אין אירועים קרובים שמתאימים לחיפוש." : "אין אירועים קרובים מהסוגים שנבחרו.") + '</p>'
@@ -3926,7 +3958,7 @@ window.HousingMap = (() => {
   FIND.calendar = (ts) => {
     const now = todayHere(), seen = new Set()
     return EVENTS.filter((e) => e.date >= now && !seen.has(e.id) && seen.add(e.id) && hit(ts, [e.title, e.orig?.title, e.place, ...e.tags.map((k) => TAGS[k])].join(' ')))
-      .map((e) => ({ id: 'ev-' + e.id, title: e.title, sub: findSub(dayFmt.format(new Date(e.date + 'T00:00:00Z')), e.place, OTHERS[e.from]?.name) }))
+      .map((e) => ({ id: 'ev-' + e.id, title: e.title, sub: findSub(dayFmt.format(new Date(e.date + 'T00:00:00Z')), e.place, OTHERS[e.from]?.name), save: () => saveLink(e, 'ev-' + e.id) }))
   }
   OPEN.ev = (id) => { dayOnly = null; evOnly = id; renderList(); return document.getElementById('ev-' + id) }
   input.addEventListener('input', () => { evOnly = dayOnly = null }, true)
@@ -4283,28 +4315,6 @@ var Matching = (() => {
     // opens the Calendar tab on the event's day, with the event marked. Opening the window counts as opening the card (the visitor analytics)
     const wDlg = document.querySelector('.wdlg'), wBody = wDlg.querySelector('.wbody'), wGo = wDlg.querySelector('.wgo'), wSave = wDlg.querySelector('.wsave')
     let wEvent = null // the one in the window
-    // Google Calendar's new event form, filled in with the event on the date the card shows, for the visitor to save in
-    // their own calendar. Without contact details, which the page doesn't have: a link to where they are instead
-    const wSaveLink = (e) => {
-      const day = (d) => d.replaceAll('-', ''), after = (d) => new Date(wD(d).getTime() + 864e5).toISOString().slice(0, 10)
-      const last = e.end || e.date
-      let dates
-      if (e.time && (e.endTime || !e.end)) {
-        const at = (d, time) => day(d) + 'T' + time.replace(':', '') + '00'
-        // No end time: an hour, as in the public calendar. One that isn't after the start is on the next day
-        let to = e.endTime, toDay = last
-        if (!to) to = String((Number(e.time.slice(0, 2)) + 1) % 24).padStart(2, '0') + e.time.slice(2)
-        if (toDay === e.date && to <= e.time) toDay = after(toDay)
-        dates = at(e.date, e.time) + '/' + at(toDay, to)
-      } else dates = day(e.date) + '/' + day(after(last)) // all day: Google's end date isn't included
-      const u = new URL('https://calendar.google.com/calendar/render?action=TEMPLATE')
-      u.searchParams.set('text', e.title)
-      u.searchParams.set('dates', dates)
-      u.searchParams.set('ctz', "Asia/Calcutta")
-      if (e.place) u.searchParams.set('location', e.place)
-      u.searchParams.set('details', [e.description, e.contact && e.link && "פרטי ההתקשרות נמצאים ביומן." + '\n' + dayLink(e.date), location.origin + location.pathname + '#w-' + e.id].filter(Boolean).join('\n\n'))
-      return u.href
-    }
     const wLinks = (s) => wEsc(s).replace(/https?:\/\/[^\s<]*[^\s<.,;:!?)\]]/g, (u) => '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>')
     wsec.addEventListener('click', (ev) => {
       const card = ev.target.closest('[data-wopen]'), e = card && wShown.get(Number(card.dataset.wopen))
@@ -4314,7 +4324,8 @@ var Matching = (() => {
       wBody.querySelector('.what').id = 'wdlg-title'
       wEvent = e
       wGo.href = '#ev-' + (e.evId ?? e.id)
-      wSave.href = wSaveLink(e)
+      // Without contact details, which the page doesn't have: a link to where they are instead
+      wSave.href = saveLink(e, 'w-' + e.id, [e.description, e.contact && e.link && "פרטי ההתקשרות נמצאים ביומן." + '\n' + dayLink(e.date)])
       wDlg.showModal()
       wDlg.scrollTop = 0
       gcUse('open', 'workshops')
