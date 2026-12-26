@@ -875,6 +875,7 @@
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) gcEvent('open/app/' + GC_PAGE, 'Opened in the app')
 </script>
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>try { if (performance.getEntriesByType('navigation')[0]?.type === 'reload') { history.scrollRestoration = 'manual'; if (location.hash) history.replaceState(null, '', location.pathname + location.search) } } catch {}</script>
 <meta name="qa-version" content="9f1fdac4dc4c">
 <meta name="events-version" content="3cf5e772140f">
 <script>try { const s = sessionStorage.getItem('swipe-in'); if (s) { document.documentElement.dataset.swipeIn = s; addEventListener('DOMContentLoaded', () => setTimeout(() => { sessionStorage.removeItem('swipe-in'); delete document.documentElement.dataset.swipeIn }, 400)) } } catch {}</script>
