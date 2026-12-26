@@ -867,7 +867,7 @@
 </script>
 <script data-goatcounter="https://doronsadeh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <meta name="qa-version" content="9f1fdac4dc4c">
-<meta name="events-version" content="368abad0711e">
+<meta name="events-version" content="092dcbd91b61">
 <script>try { const s = sessionStorage.getItem('swipe-in'); if (s) { document.documentElement.dataset.swipeIn = s; addEventListener('DOMContentLoaded', () => setTimeout(() => { sessionStorage.removeItem('swipe-in'); delete document.documentElement.dataset.swipeIn }, 400)) } } catch {}</script>
 <link rel="alternate" hreflang="he" href="south-goa-events-international.he.html">
 <script>
@@ -2129,6 +2129,8 @@ window.HousingMap = (() => {
 
 
   let EVENTS = JSON.parse(document.getElementById('events-data').textContent)
+  // The other calendars the search covers: their events have from, and show only when searched for or opened by a link
+  const OTHERS = {}
   const list = document.querySelector('.evlist')
   const chosen = new Set()
   let evOnly = null // an event a link opened (page.html#ev-12): the list shows only it, until a search or a type is chosen
@@ -2138,9 +2140,10 @@ window.HousingMap = (() => {
   const escHtml = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
   // An event's day in the page's public calendar. Google's link to the event itself (e.link) only works signed out: with
   // a Google account it looks the event up in the visitor's own calendars, and says it's not found
-  function dayLink(date) {
+  function dayLink(date, gcal) {
     const next = new Date(Date.parse(date + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10)
     const u = new URL(frame.dataset.src)
+    if (gcal) u.searchParams.set('src', gcal)
     u.searchParams.set('mode', 'AGENDA')
     u.searchParams.set('dates', (date + '/' + next).replaceAll('-', ''))
     return u.href
@@ -2181,7 +2184,7 @@ window.HousingMap = (() => {
     try { localStorage.setItem('types', JSON.stringify([...chosen])) } catch {}
     if (!on) return 0
     const now = todayHere()
-    const shown = dayOnly ? EVENTS.filter((e) => e.date === dayOnly.date || (e.end && e.date < dayOnly.date && e.end >= dayOnly.date)) : EVENTS.filter((e) => e.date >= now && (evOnly != null ? e.id === evOnly : (!chosen.size || e.tags.some((k) => chosen.has(k)))
+    const shown = dayOnly ? EVENTS.filter((e) => !e.from && (e.date === dayOnly.date || (e.end && e.date < dayOnly.date && e.end >= dayOnly.date))) : EVENTS.filter((e) => e.date >= now && (evOnly != null ? e.id === evOnly : (!e.from || ts.length) && (!chosen.size || e.tags.some((k) => chosen.has(k)))
       && (!ts.length || hit(ts, [e.title, e.orig?.title, e.place, ...e.tags.map((k) => TAGS[k])].join(' ')))))
     let html = '', day = ''
     if (dayOnly) {
@@ -2193,10 +2196,11 @@ window.HousingMap = (() => {
       if (!dayOnly && e.date !== day) { day = e.date; html += '<h3>' + dayFmt.format(new Date(e.date + 'T00:00:00Z')) + '</h3>' }
       // Kept left to right so a Hebrew page doesn't show 07:00–19:00 as 19:00–07:00
       const when = (e.time ? '⁦' + e.time + (e.endTime ? '–' + e.endTime : '') + '⁩' : "All day") + (e.end ? ' · ' + "until" + ' ' + dayFmt.format(new Date(e.end + 'T00:00:00Z')) : '')
-      html += '<div class="ev' + (dayOnly?.id === e.id ? ' evmark' : '') + '"' + (linked.has(e.id) ? '' : ' id="ev-' + e.id + '"') + '><a href="' + escHtml(e.link ? dayLink(dayOnly ? dayOnly.date : e.date) : '#') + '" target="_blank" rel="noopener" style="--c:' + (e.color || '') + '">'
+      html += '<div class="ev' + (dayOnly?.id === e.id ? ' evmark' : '') + '"' + (linked.has(e.id) ? '' : ' id="ev-' + e.id + '"') + '><a' + (e.from && !OTHERS[e.from]?.gcal ? '' : ' href="' + escHtml(e.link ? dayLink(dayOnly ? dayOnly.date : e.date, OTHERS[e.from]?.gcal) : '#') + '" target="_blank" rel="noopener"') + ' style="--c:' + (e.color || '') + '">'
         + '<div class="when">' + escHtml(when) + '</div><div class="what" dir="auto">' + escHtml(e.title) + '</div>'
         + (e.place ? '<div class="where" dir="auto">' + escHtml(e.place) + '</div>' : '')
         + '<div class="kinds">' + e.tags.map((k) => escHtml(TAGS[k])).join(' · ') + '</div>'
+        + (OTHERS[e.from] ? '<div class="where">📅 <bdi>' + escHtml(OTHERS[e.from].name) + '</bdi></div>' : '')
         + (e.photo ? '<img class="evphoto" src="' + escHtml(e.photo) + '" alt="" loading="lazy">' : '') + '</a>' + shareBtn('ev-' + e.id) + '</div>'
       linked.add(e.id)
     }
@@ -2207,7 +2211,7 @@ window.HousingMap = (() => {
   FIND.calendar = (ts) => {
     const now = todayHere(), seen = new Set()
     return EVENTS.filter((e) => e.date >= now && !seen.has(e.id) && seen.add(e.id) && hit(ts, [e.title, e.orig?.title, e.place, ...e.tags.map((k) => TAGS[k])].join(' ')))
-      .map((e) => ({ id: 'ev-' + e.id, title: e.title, sub: findSub(dayFmt.format(new Date(e.date + 'T00:00:00Z')), e.place) }))
+      .map((e) => ({ id: 'ev-' + e.id, title: e.title, sub: findSub(dayFmt.format(new Date(e.date + 'T00:00:00Z')), e.place, OTHERS[e.from]?.name) }))
   }
   OPEN.ev = (id) => { dayOnly = null; evOnly = id; renderList(); return document.getElementById('ev-' + id) }
   input.addEventListener('input', () => { evOnly = dayOnly = null }, true)
