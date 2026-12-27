@@ -466,6 +466,10 @@ function ownPage({ T, LANG, PRESETS }) {
     }
   } catch {}
 
+  // Which button was used, for the site's visitor counts (site.mjs TRACK_JS): only a fixed word goes to the page around
+  // the frame, never what was typed. The words are ANALYTICS.toolUses in analytics.mjs
+  const used = (what) => { try { if (parent !== window) parent.dispatchEvent(new parent.CustomEvent('visatool', { detail: what })) } catch {} }
+
   function add(kind, ...kids) {
     const d = el('div', { className: `vmsg ${kind}`, dir: 'auto' }, ...kids)
     log.append(d)
@@ -492,12 +496,15 @@ function ownPage({ T, LANG, PRESETS }) {
   // How to add the plugin, until "Do not display this again" (remembered in this browser); then only a short link
   const name = $('[data-vname]'), KEY = 'visaPluginHidden'
   copyButton(name.dataset.vname, name)
+  name.addEventListener('click', () => used('pluginname'))
+  for (const a of document.querySelectorAll('.setup .vgo, .setupshort')) a.addEventListener('click', () => used('plugin'))
   const hideSetup = () => { $('.setup').hidden = true; $('.setupshort').hidden = false }
   try { if (localStorage.getItem(KEY)) hideSetup() } catch {}
   $('[data-vhide]').onclick = () => { hideSetup(); try { localStorage.setItem(KEY, '1') } catch {} }
 
   // A question, or a form to fill in there: copied, and opened in the person's own Claude
-  async function ask(shown, question) {
+  async function ask(shown, question, what = 'ask') {
+    used(what)
     const text = `${T.prompt}\n\n${question}`, { url, filled } = claudeLink(text)
     add('me', shown)
     const copied = await copy(text)
@@ -518,7 +525,7 @@ function ownPage({ T, LANG, PRESETS }) {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer: fine)').matches) { e.preventDefault(); form.requestSubmit() }
   })
   box.addEventListener('input', () => { box.style.height = ''; box.style.height = `${Math.min(box.scrollHeight, 160)}px` })
-  for (const b of document.querySelectorAll('[data-vex]')) b.onclick = () => { box.value = b.textContent; form.requestSubmit() }
+  for (const b of document.querySelectorAll('[data-vex]')) b.onclick = () => ask(b.textContent, b.textContent, 'suggested')
   restart.onclick = () => { if (confirm(T.restartAsk)) { log.replaceChildren(); restart.hidden = true } }
 
   for (const p of document.querySelectorAll('.vpre')) {
@@ -527,8 +534,8 @@ function ownPage({ T, LANG, PRESETS }) {
   }
   for (const b of document.querySelectorAll('[data-vpreset]')) b.onclick = () => {
     const id = b.dataset.vpreset
-    if (id in LETTERS) letterForm(id, b.textContent.trim())
-    else ask(b.textContent.trim(), PRESETS[id])
+    if (id in LETTERS) { used('letters'); letterForm(id, b.textContent.trim()) }
+    else ask(b.textContent.trim(), PRESETS[id], 'forms')
   }
 
   // One labelled field, with room for its error
@@ -565,6 +572,7 @@ function ownPage({ T, LANG, PRESETS }) {
       const text = letterText(id, values, day)
       const save = el('button', { type: 'button', textContent: T.word })
       save.onclick = async () => {
+        used('word')
         const url = URL.createObjectURL(await letterFile(text))
         el('a', { href: url, download: LETTERS[id].file }).click()
         setTimeout(() => URL.revokeObjectURL(url), 60_000)
@@ -578,6 +586,7 @@ function ownPage({ T, LANG, PRESETS }) {
 
   // The date checker: visa-dates.mjs does the counting, as in the visa helper
   $('[data-vdates]').onclick = () => {
+    used('dates')
     const d = add('bot vdet', el('h4', { textContent: T.dates }))
     d.dir = LANG === 'he' ? 'rtl' : 'ltr'
     const visa = field(T.dVisa, 'pick', ['short', 'long'], [T.dShortName, T.dLongName]), arrival = field(T.dArrival, 'date'), expiry = field(T.dExpiry, 'date?'), limit = field(T.dLimit, 'number?')
