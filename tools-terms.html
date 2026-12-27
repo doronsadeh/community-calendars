@@ -239,8 +239,6 @@
   aside { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
   aside h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0 0 10px; }
   .topsearch { margin-top: 16px; max-width: 640px; position: relative; }
-  /* The treasure game's button: just above the search bar, at its far end; its tab is left out of the row */
-  /* The search bar shares its row with the treasure game's 💎 button, at its far end */
   .searchrow { display: flex; align-items: center; gap: 8px; max-width: 640px; margin-top: 16px; }
   .searchrow .topsearch { flex: 1; min-width: 0; margin-top: 0; }
   /* What the search finds in every tab, by category, under the search box */
@@ -268,21 +266,6 @@
   .arask .arhow { font-size: 12.5px; color: var(--muted); }
   .arask .btn { font: inherit; font-weight: 600; border: 0; cursor: pointer; }
   .arask .btn:disabled { opacity: .7; cursor: default; }
-  /* A bare gem, no button around it: large, lifted off the page by a shadow and a glow, gently pulsing so it reads as
-     something to tap; it grows a little under the finger. The tap area stays 46px. */
-  .gembtn { flex: none; width: 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center; font-size: 34px; line-height: 1; cursor: pointer; padding: 0;
-    background: none; border: 0; border-radius: 50%; -webkit-tap-highlight-color: transparent;
-    filter: drop-shadow(0 2px 3px rgb(0 0 0 / .45)) drop-shadow(0 0 8px rgb(140 210 255 / .9));
-    transition: transform .15s ease; animation: gempulse 2.4s ease-in-out infinite; }
-  .gembtn:active { transform: scale(1.18); }
-  .gembtn:focus-visible { outline: 2px solid var(--mango); outline-offset: 2px; }
-  .gembtn[aria-pressed="true"] { animation: none; transform: scale(1.12); filter: drop-shadow(0 2px 3px rgb(0 0 0 / .45)) drop-shadow(0 0 10px var(--mango)); }
-  @keyframes gempulse { 50% { transform: scale(1.1); filter: drop-shadow(0 2px 3px rgb(0 0 0 / .45)) drop-shadow(0 0 14px rgb(170 225 255 / 1)); } }
-  @media (prefers-reduced-motion: reduce) { .gembtn { animation: none; } }
-  .tabs [data-tab="game"] { display: none; }
-  /* The game is played walking around: not on a computer (its main pointer a mouse). Phones are told apart by their
-     touch screen alone: some (Samsung's) also report hovering */
-  @media (pointer: fine) and (hover: hover) { .gembtn, .game { display: none !important; } }
   .topsearch input { width: 100%; font: inherit; padding: 12px 16px; padding-inline-end: 96px; border: 0; border-radius: 12px; background: var(--panel); color: var(--fg); box-shadow: 0 2px 10px rgb(0 0 0 / .15); }
   .topsearch input:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .topsearch .count { position: absolute; inset-inline-end: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--muted); pointer-events: none; }
@@ -434,93 +417,6 @@
   .pcard .plinks a { font-size: 13px; }
   .pcard .pmen { font-size: 12px; color: var(--muted); margin-top: 4px; }
   @media (max-width: 900px) { .pbody { grid-template-columns: 1fr; } .plist { max-height: none; } }
-  /* Treasures: the game's map and list (laid out like Places), the player's line, and the cards */
-  main:not([data-tab="game"]) ~ .game, main[data-tab="game"] .cal, main[data-tab="game"] aside { display: none; }
-  main[data-tab="game"] { padding-block: 0; }
-  .game { margin: 12px 0 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-  .game .gintro { margin: 4px 0 10px; }
-  .gjoin[hidden] { display: none; }
-  .gjoin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
-  .gjoin label { font-weight: 600; }
-  .gjoin input { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; min-width: 0; flex: 1 1 140px; max-width: 240px; }
-  .gjoin .aerr { flex-basis: 100%; margin: 0; }
-  .gme { font-weight: 700; color: var(--sea); margin: 8px 0; }
-  .gbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; }
-  .gstatus { font-size: 13px; color: var(--muted); }
-  .gbtn { font: inherit; font-weight: 600; font-size: 14px; background: var(--mango); color: var(--mango-fg); border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
-  .gbtn:disabled, .gdlg .chip:disabled { opacity: .5; cursor: default; }
-  .gcount { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
-  .glist { max-height: min(64vh, 560px); overflow-y: auto; padding-inline-end: 4px; }
-  .grow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-bottom: 6px; border-radius: 10px; background: var(--bg); border-inline-start: 4px solid var(--k); }
-  .grow .gemo { font-size: 22px; }
-  .gtop .gemo { font-size: 18px; }
-  .gload { display: flex; justify-content: center; padding: 18px 0; margin: 0; }
-  .gload .fspin { width: 26px; height: 26px; border-width: 3px; }
-  .gprizes { margin: 14px 0 4px; max-width: 520px; padding: 4px 12px 6px; border: 2px solid var(--mango); border-radius: 14px; background: color-mix(in srgb, var(--mango) 10%, transparent); }
-  .gprizes h3 { margin: 8px 0 0; }
-  .gprizes .note { margin: 2px 0 4px; }
-  .gprizes .gpfound { margin: 4px 0 6px; font-size: 14px; }
-  .gprizes .gpfound b { letter-spacing: 2px; }
-  .gtop .gspot { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--mango); text-underline-offset: 3px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
-  .gtop .gspot:hover { text-decoration-thickness: 2px; }
-  /* The leaders and the top places: two tabs in one spot */
-  .gtabs { display: flex; gap: 4px; margin: 18px 0 4px; border-bottom: 2px solid var(--line); max-width: 520px; }
-  .gtabs button { font: inherit; font-weight: 700; font-size: 15px; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 8px 10px; color: var(--muted); cursor: pointer; }
-  .gtabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--mango); }
-  .gtabs button:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
-  .grow .gname { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  .grow .gname small { color: var(--muted); font-size: 12px; }
-  .ggot { font-size: 12px; color: #0e8a5f; font-weight: 600; white-space: nowrap; }
-  .game h3 { margin: 22px 0 6px; }
-  .gset h4 { margin: 14px 0 8px; font-size: 15px; }
-  .gcrowns { margin: 0 0 8px; font-weight: 600; }
-  .glist .grow { cursor: pointer; }
-  /* margin all round, so its focus ring isn't cut off by the popup's edges */
-  a.gnav, .hpop a.gnav { display: inline-block; margin: 8px 6px 6px; text-decoration: none; font-size: 12px; padding: 3px 10px; background: #fff; color: #0e5c5a; border: 1.5px solid var(--mango); }
-  a.gnav:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-  a.gnav:hover { background: color-mix(in srgb, var(--mango) 15%, #fff); }
-  .gtop { list-style: none; margin: 8px 0; padding: 0; max-width: 520px; }
-  .gtop li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; }
-  .gtop li:nth-child(odd) { background: color-mix(in srgb, var(--sea) 6%, transparent); }
-  .gtop li.gmine { background: color-mix(in srgb, var(--mango) 28%, transparent); }
-  .gtop .gpos { width: 26px; text-align: center; font-weight: 700; }
-  .gtop b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .gtop .gpts { font-weight: 700; color: var(--sea); white-space: nowrap; }
-  .gset h4 span { color: var(--muted); font-weight: 400; }
-  .ggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
-  /* The rest of a set: a closed deck (cards stacked behind it), opened by a tap */
-  .gdeck { position: relative; font: inherit; min-height: 150px; border: 0; border-radius: 12px; cursor: pointer; color: var(--sea-fg);
-    background: repeating-linear-gradient(45deg, var(--sea), var(--sea) 8px, color-mix(in srgb, var(--sea) 80%, #fff) 8px, color-mix(in srgb, var(--sea) 80%, #fff) 16px);
-    box-shadow: 4px 4px 0 -1px var(--panel), 4px 4px 0 0 var(--sea), 8px 8px 0 -1px var(--panel), 8px 8px 0 0 var(--sea);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: 0 8px 8px 0; }
-  .gdeck .gdeckn { font-size: 26px; font-weight: 800; background: var(--sea); padding: 0 10px; border-radius: 10px; }
-  .gdeck .gdeckt { font-size: 12px; font-weight: 700; background: var(--sea); padding: 1px 8px; border-radius: 8px; }
-  .gdeck:hover { transform: translateY(-2px); }
-  /* Stacking an open deck back: the same card, outlined */
-  .gdeck.gstack { background: transparent; color: var(--fg); border: 2px dashed var(--muted); box-shadow: none; margin: 0; }
-  .gdeck.gstack .gdeckn, .gdeck.gstack .gdeckt { background: transparent; }
-  .gdeck:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
-  .gcard { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 14px 8px 10px; border-radius: 12px; min-height: 150px; box-sizing: border-box;
-    color: #fff; background: linear-gradient(160deg, color-mix(in srgb, var(--k) 70%, #fff), var(--k) 55%, color-mix(in srgb, var(--k) 70%, #000)); box-shadow: 0 2px 8px rgb(0 0 0 / .25), inset 0 0 0 3px rgb(255 255 255 / .35); overflow: hidden; }
-  .gcard .gemo { font-size: 32px; line-height: 1.2; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .3)); }
-  .gcard b { font-size: 13px; line-height: 1.2; overflow-wrap: anywhere; }
-  .gcard .gsub { font-size: 11px; opacity: .9; }
-  .gcard .grar { margin-top: auto; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; background: rgb(0 0 0 / .25); border-radius: 999px; padding: 1px 8px; }
-  .gcard.gno { filter: grayscale(1); opacity: .45; }
-  .gcard.grare { box-shadow: 0 2px 10px rgb(201 138 0 / .55), inset 0 0 0 3px #ffd75e; }
-  .gcard.grare .grar { background: #ffd75e; color: #5a3d00; font-weight: 700; }
-  .grow.gev { background: color-mix(in srgb, #ffd75e 18%, var(--bg)); }
-  .gdlg { width: min(92vw, 380px); border: 0; border-radius: 16px; padding: 18px; text-align: center; background: var(--panel); color: var(--fg); }
-  .gdlg::backdrop { background: rgb(0 0 0 / .5); }
-  .gdlg .gcard { width: 150px; min-height: 200px; margin: 0 auto 10px; }
-  .gdlg .gcard .gemo { font-size: 44px; }
-  .gdlg .gcard b { font-size: 15px; }
-  .gdlg textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: inherit; }
-  .gbtns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .gwon { font-size: 18px; font-weight: 700; color: var(--sea); }
-  .gflip .gcard { animation: gflip .9s ease-out; }
-  @keyframes gflip { 0% { transform: perspective(600px) rotateY(180deg) scale(.6); opacity: 0; } 60% { transform: perspective(600px) rotateY(-12deg) scale(1.05); opacity: 1; } 100% { transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .gflip .gcard { animation: none; } }
   /* Drivers: the same cards and grid, on a light gray */
   main:not([data-tab="drivers"]) ~ .drivers, main[data-tab="drivers"] .cal, main[data-tab="drivers"] aside { display: none; }
   main[data-tab="drivers"] { padding-block: 0; }
