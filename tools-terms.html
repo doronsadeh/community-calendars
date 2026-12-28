@@ -295,6 +295,7 @@
   .meta { font-size: 12px; color: var(--muted); margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
   .share { font: inherit; color: var(--sea); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; cursor: pointer; margin-inline-start: auto; }
   .share:hover { border-color: var(--sea); }
+  .expire + .share { margin-inline-start: 0; }
   /* On the dark theme --sea stays dark, so the button takes its card's own ink */
   :root[data-theme="dark"] .share { color: var(--fg); }
   :root[data-theme="dark"] .share:hover { border-color: currentColor; }
