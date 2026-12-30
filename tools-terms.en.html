@@ -752,6 +752,12 @@
   .soshead { flex: none; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 12px; background: #c81e1e; color: #fff; }
   .soshead h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0; }
   .soshead form { margin: 0; }
+  /* Floats over the list like the SOS button, on the side away from the Call buttons, so it never covers one */
+  .sosround { position: absolute; z-index: 1; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); inset-inline-start: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 60px; height: 60px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: #17605c; color: #fff; font: inherit; font-size: 12px; font-weight: 700; line-height: 1.1; text-align: center; cursor: pointer; box-shadow: 0 4px 16px rgb(0 0 0 / .4); }
+  .sosround span { font-size: 19px; line-height: 1.1; }
+  .sosround:hover { background: #114a47; }
+  .sosdlg:has(.sosround) .sosbody { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  .sosround:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .sosx { display: grid; place-items: center; width: 44px; height: 44px; margin-inline-end: -8px; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
   .sosx:hover { background: rgb(0 0 0 / .2); }
   .sossearch { grid-column: 1 / -1; width: 100%; min-width: 0; font: inherit; font-size: 16px; padding: 10px 14px; border: 0; border-radius: 10px; background: var(--panel); color: var(--fg); }
