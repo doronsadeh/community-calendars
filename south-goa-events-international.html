@@ -265,7 +265,7 @@
   .allres .armore { font: inherit; font-size: 14px; background: none; border: 0; padding: 4px 16px 10px; color: var(--fg); text-decoration: underline; text-decoration-color: var(--mango); text-underline-offset: 3px; cursor: pointer; }
   .allres .arnote { margin: 8px 16px 4px; font-size: 12.5px; color: var(--muted); }
   .allres .arnone { margin: 12px 16px; color: var(--muted); }
-  .askdlg .askans { white-space: pre-line; overflow-wrap: anywhere; }
+  .askdlg .askans { overflow-wrap: anywhere; }
   .askdlg .asknote { font-size: 13px; opacity: .75; }
   .askdlg .askwait { opacity: .75; }
   .arask { padding: 10px 14px 12px; display: grid; gap: 6px; justify-items: start; border-top: 1px solid var(--line); }
@@ -298,7 +298,18 @@
   .cflash { animation: cflash 2.4s ease-out; }
   @keyframes cflash { 0%, 35% { box-shadow: 0 0 0 4px #e0a526; } 100% { box-shadow: 0 0 0 2px var(--sea); } }
   @keyframes qflash { 0%, 35% { box-shadow: inset 3px 0 0 var(--sea), 0 0 0 3px #e0a526; } 100% { box-shadow: inset 3px 0 0 var(--sea), 0 0 0 3px transparent; } }
-  .answer { margin: 6px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+  .answer { margin: 6px 0 0; overflow-wrap: anywhere; }
+  /* Formatted text (public/rich-text.js) */
+  .rt > * { margin: 0 0 8px; } .rt > :last-child { margin-bottom: 0; }
+  .rt h4 { font-size: 1em; font-weight: 700; }
+  .rt ul, .rt ol { padding-inline-start: 1.5em; }
+  .rt blockquote { border-inline-start: 3px solid var(--line); padding-inline-start: 10px; color: var(--muted); }
+  .rt hr { border: 0; border-top: 1px solid var(--line); }
+  .rt code { font-size: .9em; background: color-mix(in srgb, currentColor 9%, transparent); border-radius: 4px; padding: 1px 4px; }
+  .rt .rt-scroll { overflow-x: auto; }
+  .rt table { border-collapse: collapse; font-size: .94em; overflow-wrap: normal; }
+  .rt th, .rt td { border: 1px solid var(--line); padding: 4px 9px; text-align: start; vertical-align: top; }
+  .rt th { background: color-mix(in srgb, currentColor 7%, transparent); font-weight: 600; }
   .meta { font-size: 12px; color: var(--muted); margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
   .share { font: inherit; color: var(--sea); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; cursor: pointer; margin-inline-start: auto; }
   .share:hover { border-color: var(--sea); }
@@ -837,90 +848,94 @@
       <section><h2>All questions <span class="n">(12)</span></h2><div class="list">
     <details id="q-325" data-cat="Transport" data-asked="1">
       <summary><span dir="auto">Where can I rent a scooter in South Goa for several days (until 5 January)?</span></summary>
-      <p class="answer" dir="auto">A scooter and bike rental in Canacona offers daily, weekly and monthly options, with well-maintained, serviced vehicles and a helmet included. Contact details are in the group (ad last seen 21 December). It isn&#39;t known whether they have a scooter free until 5 January or what it costs.</p>
+      <div class="answer rt" dir="auto"><p dir="auto">A scooter and bike rental in Canacona offers daily, weekly and monthly options, with well-maintained, serviced vehicles and a helmet included. Contact details are in the group (ad last seen 21 December). It isn&#39;t known whether they have a scooter free until 5 January or what it costs.</p></div>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Transport · Updated 29 Dec 2026<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
       
     </details>
     <details id="q-322" data-cat="Shopping" data-asked="1">
       <summary><span dir="auto">Where can I buy or rent a harmonium for the season?</span></summary>
-      <p class="answer" dir="auto">One member suggested contacting someone who can help (contact details are in the group).</p>
+      <div class="answer rt" dir="auto"><p dir="auto">One member suggested contacting someone who can help (contact details are in the group).</p></div>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Shopping · Updated 29 Dec 2026<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
       
     </details>
     <details id="q-287" data-cat="Activities" data-asked="1">
       <summary><span dir="auto">Is there a group in South Goa where people come together to run or work out on the beach or elsewhere in the morning or evening?</span></summary>
-      <p class="answer" dir="auto">There is a free community social run, Run-Dip-Sip (walk, jog or run, 3–6 km, then a swim and coffee, all levels): it was announced for Sunday 13 December at 7:30am, meeting at the Root&amp;Bloom Café sign, Palolem beach; bring water, a towel, swimwear and a hat. For morning workouts, Power &amp; Core was held at 9:15 at Sushi Café, Colomb (24 December, bring your own mat). Calisthenics classes were announced Monday–Friday 9:30–10:30 at Brahma Yoga, ₹700 drop-in, limited spots (21 December), and a women-only class on Fridays 8–9am at Yoke, Agonda (10 December). No evening running or workout group was found.</p>
+      <div class="answer rt" dir="auto"><p dir="auto">There is a free community social run, Run-Dip-Sip (walk, jog or run, 3–6 km, then a swim and coffee, all levels): it was announced for Sunday 13 December at 7:30am, meeting at the Root&amp;Bloom Café sign, Palolem beach; bring water, a towel, swimwear and a hat. For morning workouts, Power &amp; Core was held at 9:15 at Sushi Café, Colomb (24 December, bring your own mat). Calisthenics classes were announced Monday–Friday 9:30–10:30 at Brahma Yoga, ₹700 drop-in, limited spots (21 December), and a women-only class on Fridays 8–9am at Yoke, Agonda (10 December). No evening running or workout group was found.</p></div>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Activities · Updated 27 Dec 2026<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
       
     </details>
     <details id="q-80" data-cat="Services" data-asked="1" data-tr>
       <summary><span dir="auto" data-alt="מי יכול להמליץ על מעסה, מומחה עיסוי או פיזיותרפיסט טוב בדרום גואה (עיסוי עמוק/פאשיה, עזרה בכאבי גב)?">Who can recommend a good masseur, massage therapist or physiotherapist in South Goa (deep tissue/fascia massage, help with back pain)?</span></summary>
-      <p class="answer" dir="auto" data-alt="כמה חברות בקבוצה ממליצות על שג׳יני (רוני, ובהמשך גם גילי ודניאלה הצטרפו להמלצה). תמר הוסיפה שהיא מעולה לנשים, כנראה בהתייחס לאותה מעסה. לשג׳יני לא נמסרו פרטי יצירת קשר או מחירים.
-המלצות נוספות:
-• Marketa Massage: (פרטי הקשר בקבוצה)
-• KP, מעסה תאילנדי מקצועי מאוד שעובד על רקמות עמוקות ופאשיה (מומלץ בחום): (פרטי הקשר בקבוצה)">Several group members recommend Sajini (Roni, and later Gili and Daniela also joined the recommendation). Tamar added that she is excellent for women, apparently referring to the same masseur. No contact details or prices were given for Sajini.
-Additional recommendations:
-• Marketa Massage: (contact details in the group)
-• KP, a very professional Thai masseur who works on deep tissue and fascia (warmly recommended): (contact details in the group)</p>
+      <div class="answer rt" dir="auto" data-alt="&lt;p dir=&quot;auto&quot;&gt;כמה חברות בקבוצה ממליצות על שג׳יני (רוני, ובהמשך גם גילי ודניאלה הצטרפו להמלצה). תמר הוסיפה שהיא מעולה לנשים, כנראה בהתייחס לאותה מעסה. לשג׳יני לא נמסרו פרטי יצירת קשר או מחירים.&lt;br&gt;
+המלצות נוספות:&lt;/p&gt;
+&lt;ul dir=&quot;auto&quot;&gt;
+&lt;li&gt;Marketa Massage: (פרטי הקשר בקבוצה)&lt;/li&gt;
+&lt;li&gt;KP, מעסה תאילנדי מקצועי מאוד שעובד על רקמות עמוקות ופאשיה (מומלץ בחום): (פרטי הקשר בקבוצה)&lt;/li&gt;
+&lt;/ul&gt;"><p dir="auto">Several group members recommend Sajini (Roni, and later Gili and Daniela also joined the recommendation). Tamar added that she is excellent for women, apparently referring to the same masseur. No contact details or prices were given for Sajini.<br>
+Additional recommendations:</p>
+<ul dir="auto">
+<li>Marketa Massage: (contact details in the group)</li>
+<li>KP, a very professional Thai masseur who works on deep tissue and fascia (warmly recommended): (contact details in the group)</li>
+</ul></div>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Services · Updated 27 Dec 2026<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
       <button class="trbtn" type="button" data-orig>🌐 Translated automatically · Show original</button>
     </details>
     <details id="q-232" data-cat="Events" data-asked="1">
       <summary><span dir="auto">Is there a kirtan at Canteen Indian (Cantine Indienne) tonight, and what time?</span></summary>
-      <p class="answer" dir="auto">Yes, the kirtan at Cantine Indienne on 23 December is at 7pm.</p>
+      <div class="answer rt" dir="auto"><p dir="auto">Yes, the kirtan at Cantine Indienne on 23 December is at 7pm.</p></div>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Events · Updated 23 Dec 2026<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
       
     </details>
     <details id="q-210" data-cat="Health" data-asked="1">
       <summary><span dir="auto">Is there a virus going around in South Goa, and what should I do about prolonged symptoms like headaches, fatigue and body aches?</span></summary>
-      <p class="answer" dir="auto">One member said that if symptoms have lasted a few weeks, you should get medical attention instead of waiting. Nobody confirmed whether a virus is going around.</p>
+      <div class="answer rt" dir="auto"><p dir="auto">One member said that if symptoms have lasted a few weeks, you should get medical attention instead of waiting. Nobody confirmed whether a virus is going around.</p></div>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Health · Updated 21 Dec 2026<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
       
     </details>
     <details id="q-8" data-cat="Services" data-asked="1" data-tr>
       <summary><span dir="auto" data-alt="מי יכול להמליץ על תופר או תופרת לתיקוני בגדים ופריטי טקסטיל (כמו מכפלת או סוגר שבור במנשא תינוק) בדרום גואה?">Who can recommend a tailor or seamstress for repairing clothes and textile items (like a blanket or a broken buckle on a baby carrier) in South Goa?</span></summary>
-      <p class="answer" dir="auto" data-alt="טליה המליצה על מקום מול הקארמה, שם עשו לה תפרים מצוין. מירב הוסיפה שיש תופרת מול הקארמה ועוד אחת בצ&amp;#39;אודי (לא בטוחה איפה בדיוק). לתיקון סוגר שבור במנשא, הסיכוי גדול יותר למצוא את הסוגר באמזון ולהביא אותו לתופרת או לחייט שיתקנו. משי: אם זה מנשא של ארגו בייבי, לא תמיד צריך לתפור, אפשר פשוט להזמין חלק חדש. אידו סיפר שבסרי לנקה נתקלו באותה בעיה: הם מצאו את הסוגר בחנות, ואת התפירה עשו אצל חייט שעמדו לידו והסבירו לו בדיוק איפה לפרום ואיפה לתפור. זה עבד מצוין. בנוסף, לנה המליצה על Royal Tailor בקולומב.">Talia recommended a place opposite Karma, where they did her stitching excellently. Meirav added that there&#39;s a tailor opposite Karma and another one in Chaudi (not sure exactly where). For fixing a broken buckle on a carrier, the chance of finding the buckle on Amazon and bringing it to a tailor or seamstress to fix it is greater. Shai: if it&#39;s an Ergo Baby carrier, you don&#39;t always need to sew, you can simply order a new part. Ido told that in Sri Lanka they ran into the same problem: they found the buckle in a shop, and the sewing was done by a tailor who was next to them, and they explained to him exactly where to unpick and where to sew. It worked excellently. In addition, Lena recommended Royal Tailor in Colva.</p>
+      <div class="answer rt" dir="auto" data-alt="&lt;p dir=&quot;auto&quot;&gt;טליה המליצה על מקום מול הקארמה, שם עשו לה תפרים מצוין. מירב הוסיפה שיש תופרת מול הקארמה ועוד אחת בצ&amp;#39;אודי (לא בטוחה איפה בדיוק). לתיקון סוגר שבור במנשא, הסיכוי גדול יותר למצוא את הסוגר באמזון ולהביא אותו לתופרת או לחייט שיתקנו. משי: אם זה מנשא של ארגו בייבי, לא תמיד צריך לתפור, אפשר פשוט להזמין חלק חדש. אידו סיפר שבסרי לנקה נתקלו באותה בעיה: הם מצאו את הסוגר בחנות, ואת התפירה עשו אצל חייט שעמדו לידו והסבירו לו בדיוק איפה לפרום ואיפה לתפור. זה עבד מצוין. בנוסף, לנה המליצה על Royal Tailor בקולומב.&lt;/p&gt;"><p dir="auto">Talia recommended a place opposite Karma, where they did her stitching excellently. Meirav added that there&#39;s a tailor opposite Karma and another one in Chaudi (not sure exactly where). For fixing a broken buckle on a carrier, the chance of finding the buckle on Amazon and bringing it to a tailor or seamstress to fix it is greater. Shai: if it&#39;s an Ergo Baby carrier, you don&#39;t always need to sew, you can simply order a new part. Ido told that in Sri Lanka they ran into the same problem: they found the buckle in a shop, and the sewing was done by a tailor who was next to them, and they explained to him exactly where to unpick and where to sew. It worked excellently. In addition, Lena recommended Royal Tailor in Colva.</p></div>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Services · Updated 21 Dec 2026<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
       <button class="trbtn" type="button" data-orig>🌐 Translated automatically · Show original</button>
     </details>
     <details id="q-171" data-cat="Services" data-asked="1">
       <summary><span dir="auto">Can anyone recommend an electrician in South Goa?</span></summary>
-      <p class="answer" dir="auto">Simran shared the contact of Sarvesh, an electrician: contact details are in the group.</p>
+      <div class="answer rt" dir="auto"><p dir="auto">Simran shared the contact of Sarvesh, an electrician: contact details are in the group.</p></div>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Services · Updated 18 Dec 2026<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
       
     </details>
     <details id="q-84" data-cat="Transport" data-asked="1">
       <summary><span dir="auto">Is there a delivery or courier service for sending items from Margao to Chaudi (Canacona)?</span></summary>
-      <p class="answer" dir="auto">At the Kadamba bus stand in Madgaon (Margao) there is a service running between Madgaon bus stand and Canacona bus stand, which could be used to send items.</p>
+      <div class="answer rt" dir="auto"><p dir="auto">At the Kadamba bus stand in Madgaon (Margao) there is a service running between Madgaon bus stand and Canacona bus stand, which could be used to send items.</p></div>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Transport · Updated 11 Dec 2026<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
       
     </details>
     <details id="q-70" data-cat="Activities" data-asked="1">
       <summary><span dir="auto">Can anyone recommend a Hindi tutor or Hindi classes in the Patnem area?</span></summary>
-      <p class="answer" dir="auto">Lana shared an ad for Hindi classes taught by Jan Robert, aimed at Western learners. There are batches of 1 class/week or 3 classes/week. The next 1 class/week batches (advanced beginners, and total beginners) each need one more person to start. Contact: contact details are in the group, so ask there.</p>
+      <div class="answer rt" dir="auto"><p dir="auto">Lana shared an ad for Hindi classes taught by Jan Robert, aimed at Western learners. There are batches of 1 class/week or 3 classes/week. The next 1 class/week batches (advanced beginners, and total beginners) each need one more person to start. Contact: contact details are in the group, so ask there.</p></div>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Activities · Updated 9 Dec 2026<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
       
     </details>
     <details id="q-62" data-cat="Services" data-asked="1">
       <summary><span dir="auto">Can anyone share the phone number of a snake catcher in South Goa?</span></summary>
-      <p class="answer" dir="auto">Simon Neoness gave the contact: Pritam, contact details are in the group.</p>
+      <div class="answer rt" dir="auto"><p dir="auto">Simon Neoness gave the contact: Pritam, contact details are in the group.</p></div>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Services · Updated 8 Dec 2026<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
       
     </details>
     <details id="q-58" data-cat="Community" data-asked="1">
       <summary><span dir="auto">Can regular members pin a message in the group?</span></summary>
-      <p class="answer" dir="auto">No. Only a group admin can pin messages. Mor Shavit tried and couldn&#39;t pin one, and Lana and Anouk explained that pinning is limited to admins.</p>
+      <div class="answer rt" dir="auto"><p dir="auto">No. Only a group admin can pin messages. Mor Shavit tried and couldn&#39;t pin one, and Lana and Anouk explained that pinning is limited to admins.</p></div>
       <div class="src">👥 From <span dir="auto">SGC1 | Community Collective South Goa</span></div>
       <div class="meta">Asked once · Community · Updated 7 Dec 2026<button class="share" type="button" data-share data-goatcounter-click="share/south-goa-events-international.html" data-goatcounter-title="Copy question link">🔗 Copy link</button></div>
       
@@ -1017,7 +1032,7 @@ Additional recommendations:
     </section>
 </div>
 <dialog class="add-mobile additem"></dialog>
-<dialog class="add-mobile topicdlg askdlg" aria-labelledby="askdlg-title"><form method="dialog" class="dx"><button aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><h2 id="askdlg-title" dir="auto"></h2><p class="askans" dir="auto" aria-live="polite"></p><p class="asknote" hidden></p><form method="dialog" class="tbtns"><button type="button" class="tgo" hidden>A similar question on the site</button></form></dialog>
+<dialog class="add-mobile topicdlg askdlg" aria-labelledby="askdlg-title"><form method="dialog" class="dx"><button aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><h2 id="askdlg-title" dir="auto"></h2><div class="askans rt" dir="auto" aria-live="polite"></div><p class="asknote" hidden></p><form method="dialog" class="tbtns"><button type="button" class="tgo" hidden>A similar question on the site</button></form></dialog>
 <dialog class="add-mobile installdlg" aria-labelledby="installdlg-title" data-open-chrome="Open in Chrome to install"><form method="dialog" class="dx"><button aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><h2 id="installdlg-title">Install as an app?</h2><p>The calendar, questions, food, housing and therapists open straight from your home screen, like an app, without looking for the link.</p>
 <p class="install-hint" hidden data-ios="On iPhone, Apple doesn&#39;t let a site install itself from a button. It takes two taps: the Share button (the square with an arrow up, at the bottom or top of the screen), then &quot;Add to Home Screen&quot;." data-android="On Android: open Chrome&#39;s ⋮ menu and choose &quot;Install app&quot; or &quot;Add to Home screen&quot;. If the page opened inside WhatsApp, first choose &quot;Open in Chrome&quot; from the menu. If the app is already installed, it&#39;s on your home screen." data-other="This browser can&#39;t install it. Open the site in Chrome or Edge, or on your phone."></p>
 <label class="installno"><input type="checkbox"> Don't offer this again</label>
@@ -1693,12 +1708,128 @@ window.HousingMap = (() => {
   const ASK = {"button":"Look for an answer in the groups","busy":"Reading the groups’ messages… This takes about 10 seconds.","how":"Claude looks for an answer in what was written in the groups and shows it here.","note":"This answer was put together automatically from what was written in the groups, and no one has checked it yet. Make sure before you rely on it.","known":"From the common questions on this site.","open":"A similar question on the site","close":"Close","none":"Nothing written in the groups answers this. You can ask in the group.","not_question":"We didn’t get the question. Try a full sentence, for example: where can I buy fresh fish?","limit_day":"Today’s searches are used up. This search is still a trial, and there’s no funding at the moment for running the AI behind it, so it’s limited to {n} questions a day, all visitors together. It starts again at midnight (India time). Until then, look through the common questions on this site or ask in the group.","limit_month":"This month’s searches are used up. Each one costs money, so their number is limited, all visitors together. It starts again at the beginning of next month. Until then, look through the common questions on this site or ask in the group.","limit_hour":"You can search the groups up to {n} times an hour. Please try again in an hour.","limit_busy":"A few searches are running right now. Please try again in a minute.","failed":"Searching the groups isn’t available right now. Please try again later."}
   const askBox = () => '<div class="arask"><button type="button" class="btn" data-askgroups>' + allEsc(ASK.button) + '</button><p class="arhow">' + allEsc(ASK.how) + '</p></div>'
   const askDlg = document.querySelector('.askdlg')
-  const askLinks = (s) => allEsc(s).replace(/https?:\/\/[^\s<]*[^\s<.,;:!?)\]]/g, (u) => '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>')
+  // Formatted text in questions and answers, written as a little Markdown. The viewer loads this file, and site.mjs runs it
+// for the website's pages and puts it in them, so it must not use anything outside itself (nor contain a closing script tag).
+//   html(text)     tables, headings, lists, quotes, lines, **bold**, *italic*, ~~struck~~, `code`, [links](https://…)
+//   inline(text)   only what fits in one line (a question)
+//   plain(text)    without the marks, for titles
+//   whatsapp(text) in WhatsApp's own formatting; it has no tables, so each row becomes a line
+// A table is Markdown's (| a | b | with a | --- | --- | line under the first row), or rows with tabs between the cells, as a
+// table copied from a page or a spreadsheet pastes as plain text.
+const RichText = (() => {
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+  const CODE = /`([^`\n]+)`/
+  const NAMED = /\[([^\]\n]+)\]\((https?:\/\/[^\s()]*(?:\([^\s()]*\)[^\s()]*)*)\)/
+  const URL = /https?:\/\/[^\s<>|]*[^\s<>|.,;:!?)\]*~'"]/
+  // Taken out before the rest, so a * or _ inside an address or code stays as it is
+  const FIXED = new RegExp(`${CODE.source}|${NAMED.source}|${URL.source}`, 'g')
+  const BOLD = /\*\*(?!\s)(.+?)(?<!\s)\*\*/g
+  const STRUCK = /~~(?!\s)(.+?)(?<!\s)~~/g
+  const ITALIC = /(?<![\p{L}\p{N}*])\*(?![\s*])([^*\n]+?)(?<!\s)\*(?![\p{L}\p{N}*])/gu
+  const marks = (s, bold, italic, struck) => s.replace(BOLD, bold).replace(STRUCK, struck).replace(ITALIC, italic)
+
+  // Runs the marks over the text around the fixed parts; they may also go around one (**https://…**)
+  function spans(text, fixed, outside, bold, italic, struck) {
+    const kept = []
+    const rest = String(text ?? '').replace(/[\uE000\uE001]/g, '').replace(FIXED, (all, code, name, url) => `\uE000${kept.push(fixed(all, code, name, url)) - 1}\uE001`)
+    return marks(outside(rest), bold, italic, struck).replace(/\uE000(\d+)\uE001/g, (_, i) => kept[i])
+  }
+  const link = (url, name) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${name}</a>`
+  const inline = (text) => spans(text, (all, code, name, url) => code ? `<code>${esc(code)}</code>` : name ? link(url, esc(name)) : link(all, esc(all)),
+    esc, '<b>$1</b>', '<i>$1</i>', '<s>$1</s>')
+  const plainLine = (text) => spans(text, (all, code, name, url) => code || (name ? `${name} (${url})` : all), (s) => s, '$1', '$1', '$1')
+  const waLine = (text) => spans(text, (all, code, name, url) => code ? all : name ? `${name} (${url})` : all, (s) => s, '\uE002$1\uE002', '_$1_', '~$1~').replace(/\uE002/g, '*')
+
+  // A row's cells; \| is a | inside a cell
+  const cells = (line) => line.trim().replace(/^\|/, '').replace(/(?<!\\)\|$/, '').split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'))
+  const isRule = (line) => line != null && line.includes('-') && line.includes('|') && cells(line).every((c) => /^:?-+:?$/.test(c))
+  const isTable = (lines, i) => lines[i].includes('|') && isRule(lines[i + 1]) && cells(lines[i]).length === cells(lines[i + 1]).length
+
+  const tabbed = (line) => line.split('\t').map((c) => c.trim())
+  const isTabbed = (lines, i) => lines[i].includes('\t') && lines[i + 1]?.includes('\t') && lines[i + 1].trim() !== '' && tabbed(lines[i]).length === tabbed(lines[i + 1]).length
+
+  // The text as blocks: { type: p | h | ul | ol | quote | hr | table, … }
+  function blocks(text) {
+    const lines = String(text ?? '').replace(/\r\n?/g, '\n').split('\n')
+    const out = []
+    let gap = true // a blank line, or another kind of block, ends a paragraph
+    const add = (type, line, extra) => {
+      const last = out.at(-1)
+      if (last?.type === type && (!gap || type === 'ul' || type === 'ol')) last.lines.push(line)
+      else out.push({ type, lines: [line], ...extra })
+      gap = false
+    }
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim()
+      let m
+      if (!line) { gap = true; continue }
+      if (isTable(lines, i)) {
+        const head = cells(lines[i])
+        const align = cells(lines[i + 1]).map((c) => (/^:-+:$/.test(c) ? 'center' : /-:$/.test(c) ? 'end' : ''))
+        const rows = []
+        for (i += 2; i < lines.length && lines[i].includes('|') && lines[i].trim(); i++) rows.push(head.map((_, n) => cells(lines[i])[n] ?? ''))
+        i--
+        out.push({ type: 'table', head, align, rows })
+        gap = true
+      } else if (isTabbed(lines, i)) {
+        const head = tabbed(lines[i]), rows = []
+        for (i++; i < lines.length && lines[i].includes('\t') && lines[i].trim(); i++) rows.push(head.map((_, n) => tabbed(lines[i])[n] ?? ''))
+        i--
+        out.push({ type: 'table', head, align: [], rows })
+        gap = true
+      } else if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) { out.push({ type: 'hr' }); gap = true }
+      else if ((m = line.match(/^#{1,6}\s+(.+)/))) { out.push({ type: 'h', lines: [m[1]] }); gap = true }
+      else if ((m = line.match(/^[-*•]\s+(.+)/))) add('ul', m[1])
+      else if ((m = line.match(/^(\d{1,3})[.)]\s+(.+)/))) add('ol', m[2], { start: Number(m[1]) })
+      else if ((m = line.match(/^>\s?(.*)/))) add('quote', m[1])
+      else add('p', line)
+    }
+    return out
+  }
+
+  // Line breaks between the blocks and cells keep the words apart for the website's search, which reads the text. Each
+  // block takes its direction from its own first letter; a table takes it from the whole table, so its columns run that way.
+  function html(text) {
+    return blocks(text).map((b) => {
+      if (b.type === 'hr') return '<hr>'
+      if (b.type === 'h') return `<h4 dir="auto">${inline(b.lines[0])}</h4>`
+      if (b.type === 'ul' || b.type === 'ol') return `<${b.type}${b.start > 1 ? ` start="${b.start}"` : ''} dir="auto">\n${b.lines.map((l) => `<li>${inline(l)}</li>`).join('\n')}\n</${b.type}>`
+      if (b.type === 'table') {
+        const dir = /[\u0590-\u05FF]/.test([b.head, ...b.rows].flat().join(' ')) ? 'rtl' : 'ltr'
+        const row = (tag, r) => `<tr>${r.map((c, n) => `<${tag}${b.align[n] ? ` style="text-align:${b.align[n]}"` : ''}><bdi>${inline(c)}</bdi></${tag}>`).join('\n')}</tr>`
+        return `<div class="rt-scroll" dir="${dir}"><table>\n<thead>${row('th', b.head)}</thead>\n<tbody>${b.rows.map((r) => row('td', r)).join('\n')}</tbody>\n</table></div>`
+      }
+      const tag = b.type === 'quote' ? 'blockquote' : 'p'
+      return `<${tag} dir="auto">${b.lines.map(inline).join('<br>\n')}</${tag}>`
+    }).join('\n')
+  }
+
+  function written(text, line, bold) {
+    return blocks(text).map((b) => {
+      if (b.type === 'hr') return '──────────'
+      if (b.type === 'h') return bold(b.lines[0])
+      if (b.type === 'ul') return b.lines.map((l) => `- ${line(l)}`).join('\n')
+      if (b.type === 'ol') return b.lines.map((l, n) => `${b.start + n}. ${line(l)}`).join('\n')
+      if (b.type === 'quote') return b.lines.map((l) => `> ${line(l)}`).join('\n')
+      // "*Beach Hut* – Price: 1200, Rooms: 4"
+      if (b.type === 'table') return b.rows.map((r) => {
+        const rest = r.slice(1).map((c, n) => c && (b.head[n + 1] ? `${line(b.head[n + 1])}: ${line(c)}` : line(c))).filter(Boolean).join(', ')
+        return [r[0] && bold(r[0]), rest].filter(Boolean).join(' – ')
+      }).join('\n')
+      return b.lines.map(line).join('\n')
+    }).join('\n\n')
+  }
+  const plain = (text) => written(text, plainLine, plainLine)
+  const whatsapp = (text) => written(text, waLine, (s) => { const p = plainLine(s); return /https?:/.test(p) ? p : `*${p.replace(/\*/g, '')}*` })
+
+  return { html, inline, plain, whatsapp }
+})()
+
   let askRun = 0 // the question the window is for: an answer to an earlier one is dropped
   function askShow(q, out) {
     const known = out?.id && document.getElementById('q-' + out.id)
-    askDlg.querySelector('h2').textContent = out?.question || q
-    askDlg.querySelector('.askans').innerHTML = !out ? '<span class="askwait">' + allEsc(ASK.busy) + '</span>' : out.status === 'answer' ? askLinks(out.answer) : allEsc((ASK[out.status] ?? ASK.failed).replace('{n}', out.n))
+    askDlg.querySelector('h2').textContent = out?.question ? RichText.plain(out.question) : q
+    askDlg.querySelector('.askans').innerHTML = !out ? '<span class="askwait">' + allEsc(ASK.busy) + '</span>' : out.status === 'answer' ? RichText.html(out.answer) : allEsc((ASK[out.status] ?? ASK.failed).replace('{n}', out.n))
     const note = askDlg.querySelector('.asknote'), go = askDlg.querySelector('.tgo')
     note.hidden = out?.status !== 'answer'
     note.textContent = out?.common ? ASK.known : ASK.note
