@@ -778,7 +778,36 @@
   .soscall:hover { filter: brightness(.9); }
   .soscall:focus-visible, .sosalt a:focus-visible, .sosguide:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .sosfoot { flex: none; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; font-size: 12.5px; line-height: 1.35; color: var(--muted); padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
-  .sosguide { display: block; width: 100%; padding: 11px 16px; border-radius: 999px; background: var(--sea); color: var(--sea-fg); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .sosdlg [hidden] { display: none !important; }
+  .sosback { margin-inline: -10px 0; }
+  .soshead:has(.sosback:not([hidden])) { grid-template-columns: auto 1fr auto; }
+  [dir="rtl"] .sosback svg { transform: scaleX(-1); }
+  .soschat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .sosurgent { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; font-size: 14px; font-weight: 600; background: color-mix(in srgb, #c81e1e 14%, var(--panel)); }
+  .sosurgent span { flex: 1; }
+  .sosurgent a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: #c81e1e; color: #fff; font-size: 17px; text-decoration: none; direction: ltr; }
+  .soslog { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; outline: none; }
+  .soshello { margin: 0 0 12px; }
+  .sosex { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
+  .sosex button { font: inherit; font-size: 15px; text-align: start; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--fg); cursor: pointer; }
+  .sosme { width: fit-content; max-width: 88%; margin: 0 0 12px; margin-inline-start: auto; padding: 8px 14px; border-radius: 16px; background: var(--sea); color: var(--sea-fg); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .sosbot { margin: 0 0 16px; line-height: 1.5; overflow-wrap: anywhere; }
+  .sosbot p { margin: 0 0 8px; }
+  .sosbot ul, .sosbot ol { margin: 0 0 8px; padding-inline-start: 22px; }
+  .sosbot li { margin-bottom: 5px; }
+  .sosbot a[href^="tel:"] { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #147a3d; color: #fff; font-weight: 600; text-decoration: none; direction: ltr; white-space: nowrap; }
+  .sosbot .sosunk { color: var(--muted); font-size: .85em; }
+  .sosbot .soswait { color: var(--muted); }
+  .soserr { margin: 0 0 14px; padding: 10px 14px; border: 1px solid #c81e1e; border-radius: 12px; }
+  .soserr button { display: block; margin-top: 8px; font: inherit; font-weight: 600; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--sea); color: var(--sea-fg); cursor: pointer; }
+  .sosask { flex: none; display: flex; align-items: flex-end; gap: 8px; margin: 0; padding: 10px 16px 6px; border-top: 1px solid var(--line); }
+  .sosask textarea { flex: 1; min-width: 0; resize: none; max-height: 132px; font: inherit; font-size: 16px; line-height: 1.4; padding: 11px 14px; border: 1px solid var(--muted); border-radius: 18px; background: var(--bg); color: var(--fg); }
+  .sosask button { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--sea); color: var(--sea-fg); cursor: pointer; }
+  .sosask button:disabled { opacity: .45; cursor: default; }
+  .sosfresh { flex: none; align-self: center; font: inherit; font-size: 13px; min-height: 32px; padding: 0 12px; margin-bottom: env(safe-area-inset-bottom, 0px); border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; }
+  .sosask:last-of-type:has(+ .sosfresh[hidden]) { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .soschat :is(button, a, textarea):focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+  .sosguide { display: block; border: 0; font-family: inherit; cursor: pointer; width: 100%; padding: 11px 16px; border-radius: 999px; background: var(--sea); color: var(--sea-fg); font-size: 15px; font-weight: 600; text-decoration: none; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sosbody .sostop h3 { color: #ff8a80; } }
   :root[data-theme="dark"] .sosbody .sostop h3 { color: #ff8a80; }
 </style>
