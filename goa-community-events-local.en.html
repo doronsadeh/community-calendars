@@ -3888,8 +3888,8 @@ Additional recommendations:</p>
 </script>
 <dialog class="add-mobile additem"></dialog><style>
   /* Beside the budget gauge, at the end of the counters' row; on phones the counters are smaller, so all of it fits on one line */
-  .supbtn { display: inline-flex; align-items: center; align-self: center; gap: 6px; min-height: 40px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; color: #0b3f3d; text-shadow: none; cursor: pointer;
-    padding: 5px 16px; border: 0; border-radius: 999px; background: #bfe8c4; }
+  .supbtn { display: inline-flex; align-items: center; align-self: center; gap: 6px; min-height: 40px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; color: #fff; text-shadow: none; cursor: pointer;
+    padding: 5px 16px; border: 0; border-radius: 999px; background: #0052CC; }
   .visits .supbtn span { margin: 0; font-size: inherit; opacity: 1; }
   .supbtn[hidden], .supdlg [hidden] { display: none; }
   /* With the button the row is wider, so it goes beside the search box, made narrower, only from 1240px; below that it's under it */
@@ -3908,7 +3908,7 @@ Additional recommendations:</p>
   }
   /* The labels stay on one line, so the numbers line up; the button's text wraps instead */
   @media (min-width: 360px) and (max-width: 639px) { .visits:has(.supbtn:not([hidden])) > div span { white-space: nowrap; } }
-  .supbtn:hover { background: #d5f3d8; }
+  .supbtn:hover { background: #1a66db; }
   .supbtn:focus-visible, .supdlg button:focus-visible, .supdlg input:focus-visible, .supopt:has(input:focus-visible) { outline: 3px solid var(--mango); outline-offset: 2px; }
   .supdlg { border: 0; padding: 20px 22px 22px; width: min(94vw, 440px); max-height: calc(100dvh - 24px); overflow-y: auto; border-radius: 16px; background: var(--panel); color: var(--fg); box-shadow: 0 12px 40px rgb(0 0 0 / .3); }
   .supdlg::backdrop { background: rgb(0 0 0 / .6); }
