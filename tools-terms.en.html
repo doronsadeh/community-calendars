@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Terms and refund policy</title>
+<title>Terms of use</title>
 <link rel="manifest" href="index.webmanifest">
 <meta name="theme-color" content="#0e5c5a">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Terms and refund policy">
+<meta name="apple-mobile-web-app-title" content="Terms of use">
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -704,6 +704,7 @@
   .vpick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
   .vpick button { font: inherit; font-weight: 600; cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
   .vpick button[aria-pressed=true] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
+  .vnote { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--muted); } .vnote a { color: var(--sea); }
   .vcredit { position: relative; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
   .vcredit .bal { font-weight: 600; }
   /* how credit works: a pop-up when the balance is pointed at, or its (i) is pressed (phones have no hover) */
@@ -804,7 +805,7 @@
   .sosbot p { margin: 0 0 8px; }
   .sosbot ul, .sosbot ol { margin: 0 0 8px; padding-inline-start: 22px; }
   .sosbot li { margin-bottom: 5px; }
-  .sosbot a[href^="tel:"] { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #147a3d; color: #fff; font-weight: 600; text-decoration: none; direction: ltr; white-space: nowrap; }
+  .sosbot a[href^="tel:"] { display: inline-block; margin-block: 4px; padding: 3px 10px; border-radius: 999px; background: #147a3d; color: #fff; font-weight: 600; text-decoration: none; direction: ltr; white-space: nowrap; }
   .sosbot .sosunk { color: var(--muted); font-size: .85em; }
   .sosbot .soswait { color: var(--muted); }
   .soserr { margin: 0 0 14px; padding: 10px 14px; border: 1px solid #c81e1e; border-radius: 12px; }
@@ -814,7 +815,9 @@
   .sosask textarea { flex: 1; min-width: 0; resize: none; max-height: 132px; font: inherit; font-size: 16px; line-height: 1.4; padding: 11px 14px; border: 1px solid var(--muted); border-radius: 18px; background: var(--bg); color: var(--fg); }
   .sosask button { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--sea); color: var(--sea-fg); cursor: pointer; }
   .sosask button:disabled { opacity: .45; cursor: default; }
-  .sosfresh { flex: none; align-self: center; font: inherit; font-size: 13px; min-height: 32px; padding: 0 12px; margin-bottom: env(safe-area-inset-bottom, 0px); border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; }
+  .sosfresh { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-size: 16px; font-weight: 600; min-height: 46px; padding: 0 16px; margin: 4px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border: 2px solid var(--sea); border-radius: 999px; background: var(--panel); color: var(--fg); cursor: pointer; }
+  .sosfresh[hidden] { display: none; }
+  .sosfresh:hover { background: color-mix(in srgb, var(--sea) 14%, var(--panel)); }
   .sosask:last-of-type:has(+ .sosfresh[hidden]) { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
   .soschat :is(button, a, textarea):focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .sosguide { display: block; border: 0; font-family: inherit; cursor: pointer; width: 100%; padding: 11px 16px; border-radius: 999px; background: var(--sea); color: var(--sea-fg); font-size: 15px; font-weight: 600; text-decoration: none; }
@@ -825,46 +828,27 @@
 </head>
 <body>
 <main class="wrap terms">
-<h1>Terms of use and refund policy: the website's tools</h1>
-<p class="sub">Updated 22 December 2026 · <a href="tools-terms.html" lang="he">עברית</a></p>
+<h1>Terms of use: the website's tools</h1>
+<p class="sub">Updated 1 January 2027 · <a href="tools-terms.html" lang="he">עברית</a></p>
 
 <h2>Who we are</h2>
-<p>The tools (the visa and FRRO helper and the India bank account helper) are run by <bdi>Doron Sadeh Consulting</bdi> (business no. <bdi>022791206</bdi>). For questions and refunds: <a href="mailto:doron.shamia@gmail.com">doron.shamia@gmail.com</a>.</p>
+<p>The tools (the visa and FRRO helper and the banking and UPI helper) are run by <bdi>Doron Sadeh Consulting</bdi> (business no. <bdi>022791206</bdi>). For questions: <a href="mailto:doron.shamia@gmail.com">doron.shamia@gmail.com</a>.</p>
 
 <h2>What the tools do</h2>
 <ul>
-<li>They answer questions and fill in forms using AI (Gemini, by Google).</li>
+<li>They answer questions and fill in forms using AI (Claude, by Anthropic).</li>
 <li>This is general information, not legal, immigration or financial advice. Answers can contain mistakes, and India's rules change.</li>
 <li>Check every detail against your passport and the official websites before you submit anything.</li>
 <li>We aren't connected to the Government of India, the Bureau of Immigration (BOI/FRRO), any embassy or any bank, and we aren't responsible for their decisions.</li>
 <li>A form someone else must sign (an employer, landlord or hospital) is only a draft. It's valid only once they have checked and signed it.</li>
 </ul>
 
-<h2>Payment and prices</h2>
-<ul>
-<li>You buy a credit pack in US dollars on the payment company's (Cardcom's) secure page. Your card details never reach us, and the receipt comes from the payment company.</li>
-<li>Each answer or filled form takes its actual processing cost from your credit. Your balance is shown after each step, and a chat stops when the credit runs out.</li>
-<li>Credit is held on a credit code, like a gift card. There are no user accounts. Keep the code safe: whoever has it can use the credit.</li>
-<li><b>Not for profit:</b> the credit only covers the tools' running costs: processing questions and forms (Gemini), payment fees, VAT, the server and upkeep.</li>
-<li>Credit doesn't expire. Prices for future use may change.</li>
-</ul>
-
-<h2>Cancellation and refunds</h2>
-<ul>
-<li><b>Unused credit:</b> you can ask for a full refund of your unused balance within 14 days of buying it, with no cancellation fee.</li>
-<li><b>Used credit:</b> it isn't refunded, as the service has been given.</li>
-<li><b>Faults:</b> if credit was taken and you got no answer or form because of a fault on our side, we'll return it to your credit or your card, as you prefer.</li>
-<li><b>If the service closes:</b> we'll refund any unused balance on request.</li>
-<li><b>How to ask:</b> write to <a href="mailto:doron.shamia@gmail.com">doron.shamia@gmail.com</a> with your credit code or your receipt (date and amount). If you've lost the code, we can find the purchase from the receipt.</li>
-<li><b>When it arrives:</b> refunds go back to the card you paid with, within 14 days of your request.</li>
-<li>Nothing here limits your rights under Israel's Consumer Protection Law, 1981.</li>
-</ul>
-
+<h2>Price</h2>
+<p>The tools are free. The person who runs the site pays for the AI from a monthly budget. When the budget is used up, the tools stop until there is budget again.</p>
 <h2>Privacy</h2>
 <ul>
 <li>What you type or upload is kept only in the server's memory during the chat. It's deleted when you close the page, after 30 minutes without use, or when you start a new chat.</li>
-<li>It isn't saved to a database or logs. It's sent to Google only to answer you.</li>
-<li>We keep only a hash of your code, its balance and the amounts used. Nothing that identifies you.</li>
+<li>It isn't saved to a database or logs. It's sent to Anthropic only to answer you, and Anthropic may keep it for a limited time under its own terms.</li>
 </ul>
 
 <h2>Acceptable use</h2>
@@ -873,7 +857,6 @@
 <h2>Liability</h2>
 <ul>
 <li>The service is provided as is, and may be unavailable at times.</li>
-<li>Our liability is limited to what you paid for the credit, as far as the law allows.</li>
 <li>These terms are governed by Israeli law.</li>
 </ul></main>
 <footer dir="ltr"><div class="wrap">© 2026 <a href="https://doronsadeh.me/" target="_blank" rel="noopener">Doron Sadeh Consulting</a></div></footer>

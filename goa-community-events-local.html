@@ -711,6 +711,7 @@
   .vpick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
   .vpick button { font: inherit; font-weight: 600; cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
   .vpick button[aria-pressed=true] { background: var(--sea); color: var(--sea-fg); border-color: var(--sea); }
+  .vnote { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--muted); } .vnote a { color: var(--sea); }
   .vcredit { position: relative; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
   .vcredit .bal { font-weight: 600; }
   /* how credit works: a pop-up when the balance is pointed at, or its (i) is pressed (phones have no hover) */
@@ -811,7 +812,7 @@
   .sosbot p { margin: 0 0 8px; }
   .sosbot ul, .sosbot ol { margin: 0 0 8px; padding-inline-start: 22px; }
   .sosbot li { margin-bottom: 5px; }
-  .sosbot a[href^="tel:"] { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #147a3d; color: #fff; font-weight: 600; text-decoration: none; direction: ltr; white-space: nowrap; }
+  .sosbot a[href^="tel:"] { display: inline-block; margin-block: 4px; padding: 3px 10px; border-radius: 999px; background: #147a3d; color: #fff; font-weight: 600; text-decoration: none; direction: ltr; white-space: nowrap; }
   .sosbot .sosunk { color: var(--muted); font-size: .85em; }
   .sosbot .soswait { color: var(--muted); }
   .soserr { margin: 0 0 14px; padding: 10px 14px; border: 1px solid #c81e1e; border-radius: 12px; }
@@ -821,7 +822,9 @@
   .sosask textarea { flex: 1; min-width: 0; resize: none; max-height: 132px; font: inherit; font-size: 16px; line-height: 1.4; padding: 11px 14px; border: 1px solid var(--muted); border-radius: 18px; background: var(--bg); color: var(--fg); }
   .sosask button { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--sea); color: var(--sea-fg); cursor: pointer; }
   .sosask button:disabled { opacity: .45; cursor: default; }
-  .sosfresh { flex: none; align-self: center; font: inherit; font-size: 13px; min-height: 32px; padding: 0 12px; margin-bottom: env(safe-area-inset-bottom, 0px); border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; }
+  .sosfresh { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-size: 16px; font-weight: 600; min-height: 46px; padding: 0 16px; margin: 4px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border: 2px solid var(--sea); border-radius: 999px; background: var(--panel); color: var(--fg); cursor: pointer; }
+  .sosfresh[hidden] { display: none; }
+  .sosfresh:hover { background: color-mix(in srgb, var(--sea) 14%, var(--panel)); }
   .sosask:last-of-type:has(+ .sosfresh[hidden]) { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
   .soschat :is(button, a, textarea):focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .sosguide { display: block; border: 0; font-family: inherit; cursor: pointer; width: 100%; padding: 11px 16px; border-radius: 999px; background: var(--sea); color: var(--sea-fg); font-size: 15px; font-weight: 600; text-decoration: none; }
@@ -871,8 +874,8 @@
   }, true)
   // Opening a question, a listing's messages or the like
   document.addEventListener('toggle', (e) => { if (e.target.tagName === 'DETAILS' && e.target.open) gcUse('open') }, true)
-  // The own-Claude tools, in their frames, say which of their buttons was used: one of these words, never what was typed
-  addEventListener('visatool', (e) => { if (["ask","suggested","forms","plugin","pluginname","dates","letters","word","bank-ask","bank-suggested","bank-forms","bank-plugin","bank-pluginname","bank-letters","bank-word"].includes(e.detail)) gcUse(e.detail, 'tools') })
+  // The Tools (tools-site.mjs, or the own-Claude ones in their frames) say which of their buttons was used: one of these words, never what was typed
+  addEventListener('visatool', (e) => { if (["ask","suggested","forms","plugin","pluginname","dates","letters","word","upload","bank-ask","bank-suggested","bank-forms","bank-plugin","bank-pluginname","bank-letters","bank-word","bank-upload"].includes(e.detail)) gcUse(e.detail, 'tools') })
   // The section the visit starts in (a link to a tab opens that one), and a visit in the installed app
   addEventListener('load', () => setTimeout(() => gcSection(gcTab()), 300))
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) gcEvent('open/app/' + GC_PAGE, 'Opened in the app')
@@ -3404,9 +3407,18 @@
     </section>
   <section class="tools" aria-label="כלים">
       <h2>כלים</h2>
-      <div class="vpick" role="group" aria-label="בחרו כלי"><button type="button" data-vown="own" aria-pressed="true">🛂 ויזה ו־FRRO</button><button type="button" data-vown="ownBank" aria-pressed="false">🏦 בנק ו־UPI</button></div>
-      <iframe class="vown" data-vframe="own" title="🛂 ויזה ו־FRRO" src="visa-own.html" loading="lazy" allow="clipboard-write"></iframe>
-      <iframe class="vown" data-vframe="ownBank" title="🏦 בנק ו־UPI" data-src="bank-own.html" allow="clipboard-write" hidden></iframe>
+      <div class="vpick" role="group" aria-label="בחרו כלי"><span class="vtip"><button type="button" data-vtool="visa" aria-pressed="true" aria-describedby="vtip-visa">🛂 ויזות ו־FRRO</button><span class="vpop" id="vtip-visa" role="tooltip">שאלות על ויזה להודו, רישום ב־FRRO, הארכת ויזה ומסמכים, וגם מילוי טפסים: מעלים טופס או בוחרים טופס מוכן, עונים על כמה שאלות ומקבלים אותו ממולא.</span></span><span class="vtip"><button type="button" data-vtool="bank" aria-pressed="false" aria-describedby="vtip-bank">🏦 כסף, בנקים ו־UPI</button><span class="vpop" id="vtip-bank" role="tooltip">האם אפשר לפתוח חשבון בנק בהודו עם הוויזה שלכם ועם אילו מסמכים, ומה עושים במקום: UPI לתיירים, כרטיסי מט&quot;ח נטענים ועוד. אפשר להעלות מסמך לבדיקה או טופס של הבנק למילוי.</span></span></div>
+      <div class="vchat">
+        <form class="vform"><textarea rows="1" dir="auto" maxlength="4000" placeholder="כתבו שאלה, או העלו קובץ…" aria-label="כתבו שאלה, או העלו קובץ…"></textarea><button class="btn" type="submit">שליחה</button></form>
+        <div class="vex" data-vfor="visa"><button class="chip" type="button" data-vex>הגעתי עם ויזת תייר לשנה. עד מתי אפשר להישאר?</button><button class="chip" type="button" data-vex>מה צריך כדי להירשם ב־FRRO בגואה?</button><button class="chip" type="button" data-vex>תכינו לי דף תשובות לטופס ה־e-Visa</button></div>
+        <div class="vex" data-vfor="bank" hidden><button class="chip" type="button" data-vex>אפשר לפתוח חשבון בנק עם ויזת תייר?</button><button class="chip" type="button" data-vex>איך משלמים ב־UPI בלי חשבון הודי?</button><button class="chip" type="button" data-vex>יש לי ויזת עבודה ורישום ב־FRRO. מה צריך לבנק?</button></div>
+        <div class="vbar"><span><label class="chip"><span data-vfor="visa">📎 העלאת טופס</span><span data-vfor="bank" hidden>📎 העלאת מסמך או טופס</span><input type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label> <span class="hint">PDF או Word (‎.docx), עד 10MB</span></span><span><button class="chip" type="button" data-vpdf hidden>⬇️ הורדת השיחה כ־PDF</button> <button class="chip" type="button" data-vrestart hidden>שיחה חדשה</button></span></div>
+        <div class="vpre shut" data-vfor="visa"><button class="vpret" type="button" aria-expanded="false">טפסים מוכנים: לוחצים, עונים על כמה שאלות ומקבלים את הטופס ממולא</button><div class="vprel"><button class="chip" type="button" data-vpreset="evisa" title="טופס אונליין: מקבלים דף תשובות להעתקה לאתר הרשמי">🌐 טופס e-Visa (תשובות לכל השדות)</button><button class="chip" type="button" data-vpreset="efrro-reg" title="טופס אונליין: מקבלים דף תשובות להעתקה לאתר הרשמי">🌐 רישום ב־e-FRRO (תשובות לכל השדות)</button><button class="chip" type="button" data-vpreset="efrro-ext" title="טופס אונליין: מקבלים דף תשובות להעתקה לאתר הרשמי">🌐 הארכת ויזה ב־e-FRRO (תשובות לכל השדות)</button><button class="chip" type="button" data-vpreset="form-iii" title="טופס אונליין: מקבלים דף תשובות להעתקה לאתר הרשמי">🌐 Form III / Form C לבעל הבית</button><button class="chip" type="button" data-vpreset="frro-letter">📄 מכתב בקשה / הסבר ל־FRRO</button><button class="chip" type="button" data-vpreset="landlord-letter">📄 מכתב מבעל הבית (הוכחת כתובת)</button><button class="chip" type="button" data-vpreset="employer-letter">📄 התחייבות מעסיק (ויזת עבודה)</button><button class="chip" type="button" data-vpreset="bonafide">🏛️ אישור לימודים (Bonafide, נוסח רשמי)</button><button class="chip" type="button" data-vpreset="salary-annual">🏛️ אישור שכר שנתי (נוסח רשמי)</button><button class="chip" type="button" data-vpreset="salary-monthly">🏛️ אישור שכר חודשי (נוסח רשמי)</button><button class="chip" type="button" data-vpreset="mutual-consent">🏛️ הסכמת שני ההורים לוויזה של ילד (נוסח רשמי)</button><button class="chip" type="button" data-vpreset="medical">🏛️ מכתב בית חולים לוויזה רפואית (נוסח רשמי)</button><button class="chip" type="button" data-vpreset="evisa-proforma">🏛️ e-Visa: פרטי המעסיק (Proforma, טופס רשמי)</button></div></div>
+        <div class="vfiles"></div>
+        <div class="vlog" aria-live="polite"></div>
+      </div>
+      <p class="vnote">הכלים חינמיים. התשובות נכתבות על ידי Claude של Anthropic ועלולות להיות שגויות. מה שכותבים או מעלים נשלח ל־Anthropic כדי לענות, וייתכן שיישמר שם לזמן מוגבל. באתר הוא נמחק כשסוגרים את הדף או אחרי חצי שעה בלי שימוש. <a href="tools-terms.html" target="_blank" rel="noopener">תנאי שימוש</a></p>
+      
     </section>
 </div>
 <button type="button" class="sosbtn" aria-haspopup="dialog" aria-label="SOS: מספרי חירום" data-goatcounter-click="sos/goa-community-events-local.html" data-goatcounter-title="Opened the SOS numbers">SOS</button>
@@ -3517,7 +3529,7 @@
 <div class="soslog" role="log" tabindex="-1"><p class="soshello">מה קרה, ואיפה אתם? אפשר לשאול על פציעות ומחלות, נשיכות, הרעלות, פשיעה, משטרה ודרכון אבוד.</p><div class="sosex"><button type="button">כלב שרט אותי. מה עושים?</button><button type="button">חברה שלי שתתה אתמול והיא רואה מטושטש</button><button type="button">שוטרים דורשים ממני כסף</button><button type="button">איבדתי את הדרכון בפאלולם</button></div>
 <p class="sosfine">זו בינה מלאכותית, לא רופא ולא עורך דין: היא יכולה לטעות, ולא יכולה להתקשר לאף אחד. ההודעות נשלחות ל־Claude של Anthropic כדי לענות; האתר לא שומר אותן. אל תכתבו מספר דרכון. <a href="https://claude.ai/plugins/id/bdd4fe18-3654-4748-aa4b-7e4f5b83c584%40anthropic-plugin-directory" target="_blank" rel="noopener">אותו מדריך ב־Claude שלכם ↗</a></p></div>
 <form class="sosask"><textarea rows="1" maxlength="2000" placeholder="כתבו מה קרה…" aria-label="כתבו מה קרה…" dir="auto"></textarea><button type="submit" aria-label="שליחה" title="שליחה"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>
-<button type="button" class="sosfresh" hidden>שיחה חדשה</button>
+<button type="button" class="sosfresh" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>שיחה חדשה</button>
 </div>
 </dialog>
 <script>
@@ -3557,7 +3569,7 @@
   })()
 
   ;(() => {
-    const T = {"title":"מספרי חירום","consult":"יועץ החירום","thinking":"כותב תשובה…","unknown":"לא מאומת","errors":{"limit":"יועץ החירום הגיע למכסה שלו כרגע.","turns":"השיחה ארוכה מדי. התחילו שיחה חדשה.","busy":"יש עומס. נסו שוב בעוד רגע.","refused":"אי אפשר לענות על זה. נסו לנסח אחרת.","down":"אי אפשר להגיע ליועץ כרגע.","cut":"התשובה נקטעה.","offline":"אין אינטרנט, אז היועץ לא יכול לענות. המספרים עדיין עובדים."},"errorCall":"אם זה דחוף, מחייגים 112 או 108.","again":"לנסות שוב","freshAsk":"למחוק את השיחה הזאת?","call":"חיוג"}
+    const T = {"title":"מספרי חירום","consult":"יועץ החירום","thinking":"כותב תשובה…","unknown":"לא מאומת","errors":{"limit":"יועץ החירום הגיע למכסה שלו כרגע.","turns":"השיחה ארוכה מדי. התחילו שיחה חדשה.","busy":"יש עומס. נסו שוב בעוד רגע.","refused":"אי אפשר לענות על זה. נסו לנסח אחרת.","down":"אי אפשר להגיע ליועץ כרגע.","cut":"התשובה נקטעה.","offline":"אין אינטרנט, אז היועץ לא יכול לענות. המספרים עדיין עובדים."},"errorCall":"אם זה דחוף, מחייגים 112 או 108.","again":"לנסות שוב","freshAsk":"להתחיל שיחה חדשה? השיחה הזאת תימחק.","call":"חיוג"}
     const KNOWN = new Set(["112","108","101","1091","1093","1098","1930","1363","1364","14416","181","15100","918322428400","917875756000","918888702222","917875756177","918322494204","1800111363","18008914416","1800116117","911126589391","918322495030","918322458700","918322253244","918322727301","918888884718","918322643339","918322643422","918322727300","918322705664","918322705754","918326728888","918322643910","918322633688","917875756047","918322700142","917875756110","918322632357","917875756201","918322710767","917875756160","918322763234","917875756041","918322633311","918322633500","917391047145","918322714600","918322715825","918382223901","918382223093","918382226550","919480805200","918382226333","919480805230","918382265733","919480805248","918386256133","919480805251","918322247600","917875756166","918322201233","917875756028","918322201249","918322205222","918322273233","917875756027","918322272250","918322272687","918322278284","917875756031","918322489035","918322278100","917875756078","918322262231","917875756026","918322262226","918322417704","917875756030","918322411991","918322428482","917875756022","918322426495","918322421327","918322285301","917875756024","918322285769","918322218000","917875756023","918322512304","917875756049","918322512307","918322500606","918322541506","917875756090","918322914191","917875756178","918322788396","917875756040","918322863237","918322782325","917875756051","918322754036","918322705095","917875756039","918322741000","917875756181","918322715004","918322670216","918322662253","917875756044","918322650568","917875756045","918322662636","918322650566","918322313101","917875756036","918322319006","918322600233","917875756037","918322344221","918322458715","918322262291","918322253387","918322262372","918322705167","918322312116","918322312115","918322541698","918322416250","918322416251","917875756117","918322700143","917875756081","917030949305","918322428992","918322421208","917875756214","918322443201","917875756222","918322426545","917875756083","918322428439","917875756088","917030100000","918322273000","917875756127","918322775513","917875756067","918322794635","918322225383","918322426578","918322252525","442070085000","911124192100","912226724000","12025014444","911124198000","919810368926","912261600500","919167575661","912223633627","918322223220","919769485478","919810004950","918322430793","919167833601","912266694000","917290098954","911141399900","61262613305","911141782000","16139968885","16139098881","911124197600","912222194200","31857737400"])
     function canonical(n) {
   const d = n.replace(/\D/g, '')
@@ -3847,7 +3859,7 @@
     a.textContent = P.what[what] + ' ' + (day ? P.from.replace('{from}', day) : P.later)
     b.textContent = P.rest
   }
-})({"title":"האפשרות הזאת מושהית כרגע","what":{"ask":"כל תשובה לשאלה עולה כסף, ותקציב ה־AI נגמר.","food":"כל הצעה לאוכל עולה כסף, ותקציב ה־AI נגמר.","related":"חיפוש תוצאות קשורות עולה כסף, ותקציב ה־AI נגמר."},"from":"האפשרות תחזור ב־{from}, או קודם אם התמיכה באתר תגדיל את התקציב.","later":"האפשרות תחזור כשהתמיכה באתר תגדיל את התקציב.","rest":"כל מה שכבר באתר עדיין כאן, וגם העזרה במצבי חירום.","short":"מושהה כרגע: תקציב ה־AI נגמר.","why":"למה?","locale":"he-IL"}))</script>
+})({"title":"האפשרות הזאת מושהית כרגע","what":{"ask":"כל תשובה לשאלה עולה כסף, ותקציב ה־AI נגמר.","food":"כל הצעה לאוכל עולה כסף, ותקציב ה־AI נגמר.","related":"חיפוש תוצאות קשורות עולה כסף, ותקציב ה־AI נגמר.","tools":"כל תשובה וכל טופס שמתמלא עולים כסף, ותקציב ה־AI נגמר."},"from":"האפשרות תחזור ב־{from}, או קודם אם התמיכה באתר תגדיל את התקציב.","later":"האפשרות תחזור כשהתמיכה באתר תגדיל את התקציב.","rest":"כל מה שכבר באתר עדיין כאן, וגם העזרה במצבי חירום.","short":"מושהה כרגע: תקציב ה־AI נגמר.","why":"למה?","locale":"he-IL"}))</script>
 <dialog class="add-mobile topicdlg askdlg" aria-labelledby="askdlg-title"><form method="dialog" class="dx"><button aria-label="סגירה" title="סגירה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><h2 id="askdlg-title" dir="auto"></h2><div class="askans rt" dir="auto" aria-live="polite"></div><p class="asknote" hidden></p><form method="dialog" class="tbtns"><button type="button" class="tgo" hidden>לשאלה דומה באתר</button></form></dialog>
 <dialog class="add-mobile installdlg" aria-labelledby="installdlg-title" data-open-chrome="פתיחה ב-Chrome להתקנה"><form method="dialog" class="dx"><button aria-label="סגירה" title="סגירה"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><h2 id="installdlg-title">להתקין כאפליקציה?</h2><p>הלוח, השאלות, האוכל, המגורים והמטפלים ייפתחו ישר ממסך הבית, כמו אפליקציה, בלי לחפש את הקישור.</p>
 <p class="install-hint" hidden data-ios="באייפון אפל לא מאפשרת להתקין מכפתור באתר. זה לוקח שתי נגיעות: כפתור השיתוף (הריבוע עם החץ למעלה, בתחתית או בראש המסך), ואז &quot;הוספה למסך הבית&quot;." data-android="באנדרואיד: פתחו את התפריט ⋮ של Chrome ובחרו &quot;התקנת אפליקציה&quot; או &quot;הוספה למסך הבית&quot;. אם הדף נפתח מתוך וואטסאפ, בחרו קודם בתפריט &quot;פתיחה ב-Chrome&quot;. אם האפליקציה כבר מותקנת, היא נמצאת במסך הבית." data-other="בדפדפן הזה אי אפשר להתקין. פתחו את האתר ב-Chrome או Edge, או בטלפון."></p>
@@ -4483,7 +4495,7 @@ window.HousingMap = (() => {
   // results that have the words. Nothing is shown when the server is offline. "Quoted" searches are only for the words
   const RELATED_URL = "https://grom.tail08781e.ts.net/search/related"
   const RELATED_SHOWN = 5
-  const PAUSED = {"title":"האפשרות הזאת מושהית כרגע","what":{"ask":"כל תשובה לשאלה עולה כסף, ותקציב ה־AI נגמר.","food":"כל הצעה לאוכל עולה כסף, ותקציב ה־AI נגמר.","related":"חיפוש תוצאות קשורות עולה כסף, ותקציב ה־AI נגמר."},"from":"האפשרות תחזור ב־{from}, או קודם אם התמיכה באתר תגדיל את התקציב.","later":"האפשרות תחזור כשהתמיכה באתר תגדיל את התקציב.","rest":"כל מה שכבר באתר עדיין כאן, וגם העזרה במצבי חירום.","short":"מושהה כרגע: תקציב ה־AI נגמר.","why":"למה?"}
+  const PAUSED = {"title":"האפשרות הזאת מושהית כרגע","what":{"ask":"כל תשובה לשאלה עולה כסף, ותקציב ה־AI נגמר.","food":"כל הצעה לאוכל עולה כסף, ותקציב ה־AI נגמר.","related":"חיפוש תוצאות קשורות עולה כסף, ותקציב ה־AI נגמר.","tools":"כל תשובה וכל טופס שמתמלא עולים כסף, ותקציב ה־AI נגמר."},"from":"האפשרות תחזור ב־{from}, או קודם אם התמיכה באתר תגדיל את התקציב.","later":"האפשרות תחזור כשהתמיכה באתר תגדיל את התקציב.","rest":"כל מה שכבר באתר עדיין כאן, וגם העזרה במצבי חירום.","short":"מושהה כרגע: תקציב ה־AI נגמר.","why":"למה?"}
   const relatedTo = new Map() // what was typed → the cards' ids
   let relTimer = 0
   function findRelated() {
@@ -5631,15 +5643,471 @@ var Matching = (() => {
 
 
 ;(() => {
-  const picks = document.querySelectorAll('.tools [data-vown]')
-  for (const b of picks) b.onclick = () => {
-    for (const x of picks) x.setAttribute('aria-pressed', String(x === b))
-    for (const f of document.querySelectorAll('.tools [data-vframe]')) {
-      f.hidden = f.dataset.vframe !== b.dataset.vown
-      if (!f.hidden && f.dataset.src) { f.src = f.dataset.src; delete f.dataset.src }
+  const T = {"tab":"כלים","title":"כלים","visaTitle":"🛂 ויזות ו־FRRO","visaAbout":"שאלות על ויזה להודו, רישום ב־FRRO, הארכת ויזה ומסמכים, וגם מילוי טפסים: מעלים טופס או בוחרים טופס מוכן, עונים על כמה שאלות ומקבלים אותו ממולא.","examples":["הגעתי עם ויזת תייר לשנה. עד מתי אפשר להישאר?","מה צריך כדי להירשם ב־FRRO בגואה?","תכינו לי דף תשובות לטופס ה־e-Visa"],"placeholder":"כתבו שאלה, או העלו קובץ…","send":"שליחה","upload":"📎 העלאת טופס","bankUpload":"📎 העלאת מסמך או טופס","uploadHint":"PDF או Word (‎.docx), עד 10MB","thinking":"חושב… זה יכול לקחת עד דקה","reading":"קורא את הקובץ…","download":"⬇️ הורדת הטופס הממולא","restart":"שיחה חדשה","restartAsk":"להתחיל שיחה חדשה? השיחה הזאת והקבצים יימחקו.","savePdf":"⬇️ הורדת השיחה כ־PDF","copy":"📋 העתקה","copied":"✓ הועתק","copyFail":"ההעתקה לא הצליחה. סמנו את הטקסט והעתיקו ידנית.","onePdf":"⬇️ PDF","onePdfHint":"הורדת התשובה הזאת כ־PDF","making":"מכין…","pdfHint":"בחלון ההדפסה בחרו \"שמירה כ־PDF\".","pdfNote":"מידע כללי, לא ייעוץ משפטי או פיננסי. יש לבדוק מול הדרכון ומול האתרים הרשמיים.","popup":"הדפדפן חסם את החלון. אפשרו חלונות קופצים לאתר ונסו שוב.","you":"את/ה","presets":"טפסים מוכנים: לוחצים, עונים על כמה שאלות ומקבלים את הטופס ממולא","sheetNote":"טופס אונליין: מקבלים דף תשובות להעתקה לאתר הרשמי","bankTitle":"🏦 כסף, בנקים ו־UPI","bankAbout":"האם אפשר לפתוח חשבון בנק בהודו עם הוויזה שלכם ועם אילו מסמכים, ומה עושים במקום: UPI לתיירים, כרטיסי מט\"ח נטענים ועוד. אפשר להעלות מסמך לבדיקה או טופס של הבנק למילוי.","bankExamples":["אפשר לפתוח חשבון בנק עם ויזת תייר?","איך משלמים ב־UPI בלי חשבון הודי?","יש לי ויזת עבודה ורישום ב־FRRO. מה צריך לבנק?"],"ownTitle":"🛂 ויזה ו־FRRO","ownBankTitle":"🏦 בנק ו־UPI","ownBankExamples":["אני בהודו לחמישה שבועות עם ויזת תייר. איך משלמים ב־UPI?","יש לי ויזת עסקים. איזה חשבון בנק אפשר לפתוח?","אני עוזב את הודו בחודש הבא. איך סוגרים את החשבון ומוציאים את הכסף?"],"ownAbout":"שאלות על ויזה ו־FRRO שנפתחות ב־Claude שלכם, בלי לקנות כאן קרדיט. בדיקת תאריכים ומכתבים ל־FRRO ממלאים כאן בעמוד.","pickTool":"בחרו כלי","switchAsk":"לעבור לכלי אחר? השיחה הזאת והקבצים יימחקו.","fill":"שליחת הפרטים","yes":"כן","no":"לא","pick":"בחירה…","sentDetails":"📝 שלחתי את הפרטים","paidIntro":"הכלים בתשלום לפי שימוש: קונים קרדיט, וכל שאלה או טופס יורדים ממנו לפי העלות בפועל (שאלה בערך ‎$0.10–0.60, מילוי טופס בערך ‎$0.30–1.50). הקרדיט מכסה את עלויות ההפעלה בלבד, ואין בו כוונת רווח.","paidPrivacy":"קניית קרדיט נותנת קוד קרדיט, ששמור בדפדפן הזה בלבד. בלי שם, בלי חשבון: שמרו את הקוד כדי להשתמש בקרדיט במכשיר אחר. קוד שאבד לא ניתן לשחזר. התשלום והקבלה דרך חברת הסליקה.","credit":"קרדיט","creditInfo":"איך עובד הקרדיט","buy":"💳 קניית קרדיט","haveCode":"יש לי קוד","codeAsk":"הקלידו את קוד הקרדיט (16 תווים):","codeBad":"הקוד לא נמצא. בדקו שהוקלד נכון.","codeShow":"קוד הקרדיט שלכם (שמרו אותו! הוא שמור רק בדפדפן הזה):","codeCopy":"העתקה","packAsk":"כמה קרדיט לקנות?","terms":"תנאי שימוש והחזרים","termsFree":"תנאי שימוש","free":"הכלים חינמיים.","privacy":"התשובות נכתבות על ידי Claude של Anthropic ועלולות להיות שגויות. מה שכותבים או מעלים נשלח ל־Anthropic כדי לענות, וייתכן שיישמר שם לזמן מוגבל. באתר הוא נמחק כשסוגרים את הדף או אחרי חצי שעה בלי שימוש.","termsAgree":"בקנייה אתם מסכימים ל","toPay":"מעבר לתשלום…","paidOk":"התשלום התקבל. הקרדיט נוסף.","paidWait":"מחכים לאישור התשלום…","needCredit":"כדי להשתמש בעוזר צריך קרדיט.","errors":{"rate":"יותר מדי שיחות חדשות מהכתובת הזאת. אפשר לנסות שוב בעוד שעה.","busy":"יש עכשיו הרבה שימוש. אפשר לנסות שוב בעוד כמה דקות.","gone":"השיחה פגה (אחרי חצי שעה בלי שימוש). התחילו שיחה חדשה.","turns":"השיחה ארוכה מדי. התחילו שיחה חדשה.","files":"אפשר להעלות עד 4 קבצים בשיחה.","quota":"העוזר הגיע למכסה החודשית שלו. הוא יחזור בתחילת החודש הבא.","claude":"הבינה המלאכותית לא זמינה כרגע. אפשר לנסות שוב בעוד דקה.","too-big":"הקובץ גדול מדי (עד 10MB).","file-type":"אפשר להעלות רק PDF או Word (‎.docx).","file-old-word":"זה קובץ Word ישן (‎.doc). שמרו אותו כ־‎.docx או כ־PDF ונסו שוב.","file-locked":"ה־PDF מוגן בסיסמה. הסירו את ההגנה ונסו שוב.","file-broken":"לא הצלחנו לקרוא את הקובץ.","file-pages":"הקובץ ארוך מדי (עד 20 עמודים).","budget":"תקציב ה־AI של האתר נגמר, ולכן הכלים מושהים כרגע.","offline":"אין חיבור לשרת כרגע. אפשר לנסות שוב מאוחר יותר.","pdf":"לא הצלחנו ליצור את ה־PDF. נסו שוב.","pdfs":"נוצרו הרבה קובצי PDF בשיחה הזאת. כדי ליצור עוד, התחילו שיחה חדשה.","convert":"ההמרה לפורמט הזה לא הצליחה. אפשר להוריד בפורמט השני.","no-code":"כדי להשתמש בעוזר צריך קרדיט.","credit":"נגמר הקרדיט. אפשר לקנות עוד ולהמשיך.","pay":"לא הצלחנו להתחיל את התשלום. נסו שוב בעוד רגע.","other":"משהו השתבש. אפשר לנסות שוב."}}
+  const BASE = "https://grom.tail08781e.ts.net/tools"
+  let H = 'visa' // the helper in use
+  const URL_ = () => BASE + '/' + H
+  const LANG = "he"
+  const PAID = false
+  const sec = document.querySelector('.tools')
+  if (!sec || !document.querySelector('.tabs [data-tab="tools"]')) return // hidden (TOOLS_GATE)
+  const log = sec.querySelector('.vlog'), form = sec.querySelector('.vform'), box = form.querySelector('textarea'), sendBtn = form.querySelector('button')
+  const filesEl = sec.querySelector('.vfiles'), fileIn = sec.querySelector('input[type=file]'), restart = sec.querySelector('[data-vrestart]'), pdfBtn = sec.querySelector('[data-vpdf]')
+  const exOf = () => sec.querySelector('.vex[data-vfor="' + H + '"]')
+  let id = null, busy = false, sample = false
+  // What was used, for the visitor counts (site.mjs): one word, never what was typed
+  const used = (what) => dispatchEvent(new CustomEvent('visatool', { detail: (H === 'bank' ? 'bank-' : '') + what }))
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  // Claude's replies: a little Markdown, as HTML and as plain text to copy (tools-md.mjs)
+  const md = function md(text) {
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])\*(?!\s)(.+?)\*(?=[\s).,!?:;]|$)/g, '$1<i>$2</i>').replace(/\x60([^\x60]+)\x60/g, '<code>$1</code>')
+  let out = '', list = null
+  const close = () => { if (list) { out += '</' + list + '>'; list = null } }
+  for (const raw of text.split('\n')) {
+    const line = raw.trimEnd()
+    let m
+    if (!line.trim()) { close(); continue }
+    if ((m = line.match(/^#{1,6}\s+(.*)/))) { close(); out += '<h4>' + inline(m[1]) + '</h4>'; continue }
+    if ((m = line.match(/^\s*[-*•]\s+(.*)/))) { if (list !== 'ul') { close(); out += '<ul>'; list = 'ul' } out += '<li>' + inline(m[1]) + '</li>'; continue }
+    // a list broken off by bullets or a blank line carries on from its own number
+    if ((m = line.match(/^\s*(\d{1,4})[.)]\s+(.*)/))) { if (list !== 'ol') { close(); out += '<ol start="' + Number(m[1]) + '">'; list = 'ol' } out += '<li>' + inline(m[2]) + '</li>'; continue }
+    close()
+    out += '<p>' + inline(line) + '</p>'
+  }
+  close()
+  return out
+}
+  const mdPlain = function mdPlain(text) {
+  return text.split('\n').map((l) => l.trimEnd()
+    .replace(/^#{1,6}\s+/, '')
+    .replace(/^(\s*)[*•]\s+/, '$1- ')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/(^|[\s(])\*(?!\s)(.+?)\*(?=[\s).,!?:;]|$)/g, '$1$2')
+    .replace(/\x60([^\x60]+)\x60/g, '$1')).join('\n').trim()
+}
+  function add(kind, html, text) {
+    const d = document.createElement('div')
+    d.className = 'vmsg ' + kind
+    d.dir = 'auto'
+    if (html != null) d.innerHTML = html
+    else d.textContent = text
+    log.append(d)
+    log.scrollTop = log.scrollHeight
+    return d
+  }
+  // An answer, with its own buttons: copy it, or download it as a PDF
+  const texts = new WeakMap()
+  function answer(text) {
+    const d = add('bot', md(text))
+    texts.set(d, text)
+    const acts = document.createElement('div')
+    acts.className = 'vact'
+    acts.dir = LANG === 'he' ? 'rtl' : 'ltr'
+    const btn = (label, hint) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (hint) { b.title = hint; b.setAttribute('aria-label', hint) } acts.append(b); return b }
+    const c = btn(T.copy)
+    c.onclick = async () => {
+      const ok = await copy(text)
+      if (!ok) return add('err', null, T.copyFail)
+      c.textContent = T.copied
+      setTimeout(() => { c.textContent = T.copy }, 2000)
+    }
+    const p = btn(T.onePdf, T.onePdfHint)
+    p.onclick = () => chatPdf(p, [{ who: 'bot', text }])
+    d.append(acts)
+    log.scrollTop = d.offsetTop - log.offsetTop // a long answer is read from its start
+  }
+  // Formatted for Word or email, plain for WhatsApp and forms: the app it's pasted into picks
+  async function copy(text) {
+    const plain = mdPlain(text)
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([plain], { type: 'text/plain' }), 'text/html': new Blob([md(text)], { type: 'text/html' }) })])
+      return true
+    } catch {}
+    try { await navigator.clipboard.writeText(plain); return true } catch {}
+    const ta = document.createElement('textarea') // older browsers
+    ta.value = plain
+    ta.style.cssText = 'position:fixed;opacity:0'
+    document.body.append(ta)
+    ta.select()
+    let ok = false
+    try { ok = document.execCommand('copy') } catch {}
+    ta.remove()
+    return ok
+  }
+  const errorText = (code) => T.errors[code] || T.errors.other
+  async function call(path, opts) {
+    let res
+    try { res = await fetch(URL_() + '/' + path, { method: 'POST', ...opts, headers: { 'x-lang': LANG, ...(opts.headers || {}) } }) } catch { throw new Error('offline') }
+    if (!res.ok) {
+      let code = 'other', from = null
+      try { ({ error: code = code, from = null } = await res.json()) } catch {}
+      if (code === 'gone') id = null
+      throw Object.assign(new Error(code), { from })
+    }
+    return res
+  }
+  // Credits (paid tools): the code is kept in this browser only
+  const KEY = 'toolsCode'
+  let code = null
+  try { code = localStorage.getItem(KEY) } catch {}
+  const cr = sec.querySelector('.vcredit')
+  const dollars = (a) => '$' + (Math.max(0, a) / 100).toFixed(2)
+  let balanceNow = 0
+  function showBalance(balance) {
+    if (!cr || balance == null) return
+    balanceNow = balance
+    cr.querySelector('.bal').textContent = T.credit + ': ' + dollars(balance)
+    cr.querySelector('.code').textContent = code ? code.slice(0, 4) + '-••••' : ''
+  }
+  async function refresh() {
+    if (!PAID || !code) return showBalance(0)
+    try {
+      const out = await (await call('balance', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) })).json()
+      if (out.balance == null) return
+      showBalance(out.balance)
+      return out.balance
+    } catch {}
+  }
+  function showCode(c) {
+    const b = cr.querySelector('.vcodebox')
+    b.querySelector('b').textContent = c
+    b.hidden = false
+  }
+  if (cr) {
+    const info = cr.querySelector('.vinfo'), infoBtn = info.querySelector('button')
+    const showInfo = (on) => { info.classList.toggle('open', on); infoBtn.setAttribute('aria-expanded', String(on)) }
+    infoBtn.onclick = () => showInfo(!info.classList.contains('open'))
+    document.addEventListener('click', (e) => { if (!info.contains(e.target)) showInfo(false) })
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { showInfo(false); infoBtn.blur() } })
+    cr.querySelector('[data-vbuy]').onclick = () => { const p = cr.querySelector('.vpacks'); p.hidden = !p.hidden }
+    cr.querySelector('[data-vcode]').onclick = async () => {
+      const typed = (prompt(T.codeAsk) || '').trim()
+      if (!typed) return
+      try {
+        const out = await (await call('balance', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: typed, current: code }) })).json()
+        if (out.balance == null) return alert(T.codeBad)
+        if (out.code !== code) id = null // the chat stays with the same credit code
+        code = out.code
+        try { localStorage.setItem(KEY, code) } catch {}
+        showBalance(out.balance)
+      } catch (err) { alert(errorText(err.message)) }
+    }
+    cr.querySelector('[data-vcopy]').onclick = () => { try { navigator.clipboard.writeText(cr.querySelector('.vcodebox b').textContent) } catch {} }
+    for (const b of cr.querySelectorAll('[data-vpack]')) b.onclick = async () => {
+      b.disabled = true
+      try {
+        const out = await (await call('buy', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pack: Number(b.dataset.vpack), code, back: location.href.split('#')[0].split('?')[0] }) })).json()
+        code = out.code
+        try { localStorage.setItem(KEY, code) } catch {}
+        add('bot', null, T.toPay)
+        try { sessionStorage.setItem('toolsBefore', out.isNew ? 0 : balanceNow) } catch {}
+        location.href = out.url
+      } catch (err) { add('err', null, errorText(err.message)); b.disabled = false }
+    }
+    // Back from the payment page (?tools=paid): the notice may take a few seconds to arrive
+    const back = new URLSearchParams(location.search).get('tools')
+    if (back === 'paid' && code) {
+      showCode(code)
+      const before = Number(sessionStorage.getItem('toolsBefore') || 0)
+      add('wait', null, T.paidWait)
+      ;(async () => {
+        for (let i = 0; i < 20; i++) {
+          const bal = await refresh()
+          if (bal != null && bal > before) { log.innerHTML = ''; add('bot', null, T.paidOk); return }
+          await new Promise((r) => setTimeout(r, 3000))
+        }
+        log.innerHTML = ''
+      })()
+      history.replaceState(null, '', location.pathname + '#tools')
+    } else refresh()
+  }
+  function needCredit(err) {
+    if (!cr || !['no-code', 'credit'].includes(err)) return
+    cr.querySelector('.vpacks').hidden = false
+    cr.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }
+  async function session() {
+    if (PAID && !code) throw new Error('no-code')
+    if (!id) {
+      const out = await (await call('start', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) })).json()
+      id = out.id
+      showBalance(out.balance)
+    }
+    restart.hidden = false
+    pdfBtn.hidden = false
+    return id
+  }
+  function setBusy(on) {
+    busy = on
+    sendBtn.disabled = on
+    fileIn.disabled = on
+    for (const b of sec.querySelectorAll('.vex button, [data-vpreset]')) b.disabled = on
+  }
+  function showFiles(files) {
+    filesEl.innerHTML = ''
+    // Each filled form in both formats: Word (to edit or print on a letterhead) and PDF (to upload)
+    for (const f of files || []) {
+      if (!f.ready) continue
+      const row = document.createElement('div')
+      row.className = 'vfile'
+      const name = document.createElement('span')
+      name.className = 'name'
+      name.textContent = T.download + ' · ' + f.name.replace(/\.(pdf|docx)$/i, '') + ':'
+      row.append(name)
+      for (const [as, label] of [['docx', 'Word (.docx)'], ['pdf', 'PDF']]) {
+        const b = document.createElement('button')
+        b.type = 'button'
+        b.className = 'btn'
+        b.textContent = label
+        b.onclick = () => download(f.id, b, as)
+        row.append(b)
+      }
+      filesEl.append(row)
     }
   }
+  async function saveAs(res) {
+    const a = document.createElement('a')
+    a.download = decodeURIComponent((res.headers.get('content-disposition') || '').split("''")[1] || 'filled')
+    a.href = URL.createObjectURL(await res.blob())
+    document.body.append(a)
+    a.click()
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 10000)
+  }
+  // The chat (or one answer) as a PDF made by the server, which keeps nothing. If the chat has expired there or the
+  // server can't make it, the browser prints it instead (printChat), where "Save as PDF" does the same.
+  async function chatPdf(b, parts) {
+    const label = b.textContent
+    b.disabled = true
+    b.textContent = T.making
+    try {
+      if (!id) throw new Error('gone')
+      await saveAs(await call('pdf', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, parts }) }))
+    } catch (err) {
+      if (err.message === 'pdfs') add('err', null, errorText('pdfs'))
+      else printChat(parts)
+    } finally {
+      b.disabled = false
+      b.textContent = label
+    }
+  }
+  async function download(file, b, as) {
+    b.disabled = true
+    try {
+      const res = await call('file', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, file, as }) })
+      await saveAs(res)
+      used('word')
+    } catch (err) {
+      add('err', null, errorText(err.message))
+    } finally {
+      b.disabled = false
+    }
+  }
+  async function run(first, label, send) {
+    if (busy) return
+    setBusy(true)
+    exOf().hidden = true
+    if (label) add('me', null, label)
+    const wait = add('wait', null, first)
+    try {
+      await session()
+      const out = await (await send()).json()
+      wait.remove()
+      if (out.reply) answer(out.reply)
+      if (out.form) askForm(out.form)
+      showFiles(out.files)
+      showBalance(out.balance)
+      return true
+    } catch (err) {
+      wait.remove()
+      add('err', null, errorText(err.message))
+      needCredit(err.message)
+      if (err.message === 'budget') window.supportPaused?.('tools', err.from) // why, and how to help (donate-site.mjs)
+      return false
+    } finally {
+      setBusy(false)
+    }
+  }
+  // The details the helper asks for (its ask_details tool), as a form; answers go back with 'answer'
+  function askForm(spec) {
+    for (const old of log.querySelectorAll('.vdet')) old.setAttribute('aria-disabled', 'true')
+    const f = document.createElement('form')
+    f.className = 'vmsg bot vdet'
+    f.dir = 'auto'
+    const h = document.createElement('h4')
+    h.textContent = spec.title || ''
+    f.append(h)
+    const toIso = (v) => { const m = String(v || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); return m ? m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0') : '' }
+    for (const q of spec.fields || []) {
+      const wrap = document.createElement(q.type === 'yesno' ? 'fieldset' : 'label')
+      const cap = document.createElement(q.type === 'yesno' ? 'legend' : 'span')
+      cap.textContent = q.label
+      if (q.required) cap.className = 'req'
+      wrap.append(cap)
+      let input
+      if (q.type === 'yesno') {
+        input = document.createElement('div')
+        input.className = 'yn'
+        for (const [v, t] of [['Yes', T.yes], ['No', T.no]]) {
+          const l = document.createElement('label'), r = document.createElement('input')
+          r.type = 'radio'; r.name = q.key; r.value = v; r.required = q.required; r.checked = /^(yes|no)$/i.test(q.value) && q.value.toLowerCase() === v.toLowerCase()
+          l.append(r, ' ' + t)
+          input.append(l)
+        }
+      } else if (q.type === 'choice') {
+        input = document.createElement('select')
+        input.name = q.key
+        input.required = q.required
+        input.append(new Option(T.pick, ''))
+        for (const o of q.options || []) input.append(new Option(o, o, false, o === q.value))
+      } else if (q.type === 'long') {
+        input = document.createElement('textarea')
+        input.name = q.key; input.rows = 3; input.required = q.required; input.value = q.value || ''; input.maxLength = 1000
+      } else {
+        input = document.createElement('input')
+        input.name = q.key
+        input.type = { date: 'date', number: 'text', phone: 'tel', email: 'email' }[q.type] || 'text'
+        if (q.type === 'number') input.inputMode = 'numeric'
+        input.required = q.required
+        input.value = q.type === 'date' ? toIso(q.value) : q.value || ''
+        input.maxLength = 300
+        input.dir = 'auto'
+      }
+      wrap.append(input)
+      if (q.hint) { const sm = document.createElement('small'); sm.textContent = q.hint; wrap.append(sm) }
+      f.append(wrap)
+    }
+    const go = document.createElement('button')
+    go.className = 'btn'
+    go.type = 'submit'
+    go.textContent = T.fill
+    f.append(go)
+    f.addEventListener('submit', (e) => {
+      e.preventDefault()
+      if (busy) return
+      const values = {}
+      for (const q of spec.fields || []) {
+        const el = f.elements[q.key]
+        let v = el ? (el.value ?? '') : ''
+        if (q.type === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(v)) v = v.slice(8, 10) + '/' + v.slice(5, 7) + '/' + v.slice(0, 4)
+        values[q.key] = v
+      }
+      f.setAttribute('aria-disabled', 'true')
+      run(T.thinking, T.sentDetails, () => call('answer', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, values }) })).then((ok) => {
+        if (!ok) f.removeAttribute('aria-disabled') // failed: let them send it again
+      })
+    })
+    log.append(f)
+    f.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault()
+    const text = box.value.trim()
+    if (!text || busy) return
+    box.value = ''
+    box.style.height = ''
+    used(sample ? 'suggested' : 'ask')
+    sample = false
+    run(T.thinking, text, () => call('chat', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, text }) }))
+      .then((ok) => { if (!ok && !box.value) box.value = text }) // failed: their words are back, to send again
+  })
+  // Enter sends, Shift+Enter is a new line (on a phone the keyboard's button adds a line; the Send button sends)
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer: fine)').matches) { e.preventDefault(); form.requestSubmit() }
+  })
+  box.addEventListener('input', () => { box.style.height = ''; box.style.height = Math.min(box.scrollHeight, 160) + 'px' })
+  const pre = sec.querySelector('.vpre'), preT = sec.querySelector('.vpret')
+  const shutPresets = (on) => { pre.classList.toggle('shut', on); preT.setAttribute('aria-expanded', String(!on)) }
+  preT.onclick = () => shutPresets(!pre.classList.contains('shut'))
+  for (const b of sec.querySelectorAll('[data-vpreset]')) b.onclick = () => {
+    shutPresets(true)
+    used('forms')
+    run(T.thinking, b.textContent.trim(), () => call('preset', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, preset: b.dataset.vpreset }) }))
+  }
+  for (const b of sec.querySelectorAll('[data-vex]')) b.onclick = () => { box.value = b.textContent; sample = true; form.requestSubmit() }
+  fileIn.addEventListener('change', () => {
+    const f = fileIn.files[0]
+    fileIn.value = ''
+    if (!f) return
+    if (f.size > 10e6) return add('err', null, T.errors['too-big'])
+    used('upload')
+    run(T.reading, '📎 ' + f.name, () => call('upload', { headers: { 'content-type': 'application/octet-stream', 'x-session': id, 'x-filename': encodeURIComponent(f.name) }, body: f }))
+  })
+  const end = () => { if (id) { try { navigator.sendBeacon(URL_() + '/end', new Blob([JSON.stringify({ id })], { type: 'text/plain' })) } catch {} id = null } }
+  restart.onclick = () => {
+    if (busy || !confirm(T.restartAsk)) return
+    end()
+    clear()
+  }
+  function clear() {
+    shutPresets(true)
+    log.innerHTML = ''
+    filesEl.innerHTML = ''
+    exOf().hidden = false
+    restart.hidden = true
+    pdfBtn.hidden = true
+  }
+  // Switching helper starts a new chat with it
+  for (const tip of sec.querySelectorAll('.vtip')) {
+    tip.addEventListener('click', () => tip.classList.add('hush'))
+    tip.addEventListener('mouseleave', () => tip.classList.remove('hush'))
+  }
+  for (const b of sec.querySelectorAll('[data-vtool]')) b.onclick = () => {
+    if (busy || b.dataset.vtool === H) return
+    if (log.children.length && !confirm(T.switchAsk)) return
+    end()
+    clear()
+    H = b.dataset.vtool
+    for (const x of sec.querySelectorAll('[data-vtool]')) x.setAttribute('aria-pressed', String(x === b))
+    for (const x of sec.querySelectorAll('[data-vfor]')) x.hidden = x.dataset.vfor !== H
+    exOf().hidden = false
+  }
+  // What's in the chat, as text: the forms show what was filled in; the waiting line, errors and buttons are left out
+  function chatParts() {
+    const parts = []
+    for (const m of log.children) {
+      if (m.classList.contains('me')) parts.push({ who: 'me', text: m.textContent })
+      else if (texts.has(m)) parts.push({ who: 'bot', text: texts.get(m) })
+      else if (m.classList.contains('vdet')) {
+        const rows = []
+        for (const w of m.querySelectorAll('label, fieldset')) {
+          if (w.closest('.yn')) continue
+          const cap = w.querySelector(':scope > span, :scope > legend')
+          const el = w.querySelector('input:not([type=radio]), select, textarea')
+          let val = el ? el.value : (w.querySelector('input[type=radio]:checked')?.parentElement.textContent.trim() || '')
+          if (el && el.type === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(val)) val = val.slice(8, 10) + '/' + val.slice(5, 7) + '/' + val.slice(0, 4)
+          if (cap) rows.push([cap.textContent, val])
+        }
+        parts.push({ who: 'form', title: m.querySelector('h4')?.textContent || '', rows })
+      }
+    }
+    return parts
+  }
+  pdfBtn.onclick = () => { const parts = chatParts(); if (parts.length) chatPdf(pdfBtn, parts) }
+  // The same as a clean page to print, in the browser alone: for when the server can't make the PDF
+  function printChat(parts) {
+    const title = H === 'bank' ? T.bankTitle : T.visaTitle
+    const when = new Date().toLocaleString(LANG === 'he' ? 'he-IL' : 'en-GB', { dateStyle: 'long', timeStyle: 'short' })
+    let body = ''
+    for (const p of parts) {
+      if (p.who === 'form') body += '<div class="m form" dir="auto"><h4>' + esc(p.title) + '</h4><ul>' + p.rows.map(([k, v]) => '<li><b>' + esc(k) + ':</b> ' + esc(v || '—') + '</li>').join('') + '</ul></div>'
+      else body += '<div class="m ' + p.who + '" dir="auto"><div class="who">' + esc(p.who === 'me' ? T.you : '🤖') + '</div>' + (p.who === 'me' ? '<p>' + esc(p.text) + '</p>' : md(p.text)) + '</div>'
+    }
+    const w = open('', '_blank')
+    if (!w) return add('err', null, T.popup)
+    w.document.write('<!doctype html><html lang="' + LANG + '" dir="' + (LANG === 'he' ? 'rtl' : 'ltr') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' + esc(title) + '</title><style>' +
+      '@page{size:A4;margin:14mm}*{box-sizing:border-box}html,body{width:100%;overflow-wrap:anywhere}body{font:13px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:20px;margin:0 0 4px}.sub{color:#555;font-size:12px;margin:0 0 16px}' +
+      '.m{border:1px solid #ddd;border-radius:10px;padding:8px 12px;margin:0 0 10px;max-width:100%}.m.form,.m.me{page-break-inside:avoid}.m.me{background:#eef6f6}.who{font-size:11px;color:#666;margin-bottom:2px}.m p{margin:0 0 6px}.m ul,.m ol{margin:0 0 6px;padding-inline-start:20px}.m h4{margin:6px 0 4px;font-size:14px}.form ul{list-style:none;padding:0}' +
+      '.note{color:#555;font-size:11px;margin-top:16px;border-top:1px solid #ddd;padding-top:8px}@media print{body{max-width:none;width:auto;margin:0;padding:0}.m{width:auto}}</style></head><body>' +
+      '<h1>' + esc(title) + '</h1><p class="sub">' + esc(location.hostname + ' · ' + when) + '</p>' + body + '<p class="note">' + esc(T.pdfNote) + '</p></body></html>')
+    w.document.close()
+    w.focus()
+    setTimeout(() => w.print(), 300)
+  }
+  // Closing or leaving the page drops the chat on the server too
+  addEventListener('pagehide', end)
 })()
+
 
   const addDlg = document.querySelector('dialog.additem')
   const A_X = "<form method=\"dialog\" class=\"dx\"><button aria-label=\"סגירה\" title=\"סגירה\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></form>"
