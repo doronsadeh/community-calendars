@@ -761,10 +761,10 @@
   .soshead h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0; }
   .soshead form { margin: 0; }
   /* Floats over the list like the SOS button, in the middle: narrow enough not to reach the Call buttons, even on a 320px screen */
-  .sosround { position: absolute; z-index: 1; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 86px; height: 86px; padding: 0; border: 0; border-radius: 50%; background: linear-gradient(170deg, #bce8e4, #9ed6d1 50%, #84c2bc); color: #0f4744; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.1; text-align: center; cursor: pointer; box-shadow: inset 0 2px 3px rgb(255 255 255 / .75), inset 0 -4px 6px rgb(0 60 58 / .3), 0 5px 14px rgb(0 0 0 / .38), 0 1px 3px rgb(0 0 0 / .25); text-shadow: 0 1px 0 rgb(255 255 255 / .25); }
+  .sosround { position: absolute; z-index: 1; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 86px; height: 86px; padding: 0; border: 0; border-radius: 50%; background: linear-gradient(170deg, #2a7f7a, #17605c 50%, #0f4b48); color: #fff; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.1; text-align: center; cursor: pointer; box-shadow: inset 0 2px 3px rgb(255 255 255 / .5), inset 0 -4px 6px rgb(0 28 27 / .42), 0 5px 14px rgb(0 0 0 / .42), 0 1px 3px rgb(0 0 0 / .25); text-shadow: 0 -1px 0 rgb(0 35 33 / .4); }
   .sosround span { font-size: 28px; line-height: 1.1; }
-  .sosround:hover { filter: brightness(.94); }
-  .sosround:active { box-shadow: inset 0 2px 5px rgb(0 60 58 / .35), 0 2px 6px rgb(0 0 0 / .35); transform: translateY(1px); }
+  .sosround:hover { filter: brightness(.92); }
+  .sosround:active { box-shadow: inset 0 2px 5px rgb(0 28 27 / .5), 0 2px 6px rgb(0 0 0 / .35); transform: translateY(1px); }
   .sosdlg:has(.sosround) .sosbody { padding-bottom: calc(126px + env(safe-area-inset-bottom, 0px)); }
   .sosround:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
   .sosx { display: grid; place-items: center; width: 44px; height: 44px; margin-inline-end: -8px; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
