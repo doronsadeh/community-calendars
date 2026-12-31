@@ -3757,8 +3757,8 @@
 </script>
 <dialog class="add-mobile additem"></dialog><style>
   /* Beside the budget gauge, at the end of the counters' row; under the gauge on phones, where the row is full */
-  .supbtn { display: inline-flex; align-items: center; align-self: center; gap: 6px; min-height: 40px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--sea-fg); cursor: pointer;
-    padding: 5px 14px; border: 1.5px solid rgb(255 255 255 / .55); border-radius: 999px; background: rgb(255 255 255 / .14); }
+  .supbtn { display: inline-flex; align-items: center; align-self: center; gap: 6px; min-height: 40px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; color: #0b3f3d; text-shadow: none; cursor: pointer;
+    padding: 5px 16px; border: 0; border-radius: 999px; background: #bfe8c4; }
   .visits .supbtn span { margin: 0; font-size: inherit; opacity: 1; }
   .supbtn[hidden], .supdlg [hidden] { display: none; }
   /* With the button the row is wider, so it goes beside the search box, made narrower, only from 1240px; below that it's under it */
@@ -3771,7 +3771,7 @@
   @media (max-width: 639px) {
     .visits:has(.supbtn:not([hidden])) { flex-wrap: wrap; justify-content: flex-end; row-gap: 10px; }
   }
-  .supbtn:hover { background: rgb(255 255 255 / .24); }
+  .supbtn:hover { background: #d5f3d8; }
   .supbtn:focus-visible, .supdlg button:focus-visible, .supdlg input:focus-visible, .supopt:has(input:focus-visible) { outline: 3px solid var(--mango); outline-offset: 2px; }
   .supdlg { border: 0; padding: 20px 22px 22px; width: min(94vw, 440px); max-height: calc(100dvh - 24px); overflow-y: auto; border-radius: 16px; background: var(--panel); color: var(--fg); box-shadow: 0 12px 40px rgb(0 0 0 / .3); }
   .supdlg::backdrop { background: rgb(0 0 0 / .6); }
@@ -3786,7 +3786,6 @@
   .supopt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
   .supopt:has(input:checked) { border-color: var(--sea); background: var(--sea); color: var(--sea-fg); }
   .supopt b { font-size: 20px; line-height: 1.2; }
-  .supopt small { font-size: 14px; }
   .supfield { display: block; margin-top: 14px; }
   .supfield span { display: block; }
   .supfield input { width: 100%; box-sizing: border-box; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); }
@@ -3810,7 +3809,7 @@
 <dialog class="supdlg" aria-labelledby="suptitle"><div class="suphead"><h2 id="suptitle">תמיכה באתר</h2><button class="supx" type="button" aria-label="סגירה">✕</button></div>
 <div class="supsoon"><b>עדיין אי אפשר לשלם</b><p>אפשר יהיה לשלם כאן אחרי שחברת התשלומים תאשר את האתר. כרגע לא ניתן לבצע תשלום.</p></div>
 <h3>למה אנחנו מבקשים תמיכה</h3><ul><li>רוב העבודה כאן נעשית בבינה מלאכותית: היא מוצאת בהודעות של הקבוצות אירועים, בתים, אוכל והסעות, מתרגמת אותם ועונה על שאלות.</li><li>כל הודעה שהיא קוראת וכל תשובה שהיא נותנת עולות כסף. עד עכשיו מי שמפעיל את האתר שילם על זה.</li><li>לבינה המלאכותית יש תקציב חודשי. כשהוא נגמר, חלק מהאפשרויות, כמו תשובות לשאלות של מבקרים, נעצרות עד החודש הבא. התמיכה מגדילה את התקציב.</li><li>התמיכה היא לבחירתכם. לא צריך לשלם כדי להשתמש באתר.</li></ul><p class="supnote supspent" hidden></p>
-<h3>הסכומים המתוכננים</h3><p class="supnote">תשלום חד־פעמי בכרטיס אשראי או בביט, בשקלים.</p><div class="suprow" style="margin-top:8px"><div class="supopt suptile" data-usd="10"><b dir="ltr">$10</b><small dir="ltr" hidden></small></div><div class="supopt suptile" data-usd="20"><b dir="ltr">$20</b><small dir="ltr" hidden></small></div><div class="supopt suptile" data-usd="50"><b dir="ltr">$50</b><small dir="ltr" hidden></small></div></div>
+<h3>הסכומים המתוכננים</h3><p class="supnote">תשלום חד־פעמי בכרטיס אשראי, בשקלים.</p><div class="suprow" style="margin-top:8px"><div class="supopt suptile"><b dir="ltr">$5</b></div><div class="supopt suptile"><b dir="ltr">$10</b></div><div class="supopt suptile"><b dir="ltr">$20</b></div></div>
 <button class="supgo supclose" type="button">סגירה</button></dialog>
 <script>(function previewClient(T, showSpent) {
   const btn = document.querySelector('.supbtn'), dlg = document.querySelector('.supdlg')
@@ -3819,13 +3818,7 @@
   btn.addEventListener('click', () => { showSpent(dlg, T.spent); dlg.showModal(); dlg.scrollTop = 0 })
   for (const b of dlg.querySelectorAll('.supx, .supclose')) b.addEventListener('click', () => dlg.close())
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
-  if (T.url) fetch(T.url).then((r) => r.ok ? r.json() : null).then((o) => {
-    for (const a of o?.amounts ?? []) {
-      const el = dlg.querySelector('[data-usd="' + a.usd + '"] small')
-      if (el) { el.textContent = '₪' + a.ils; el.hidden = false }
-    }
-  }).catch(() => {})
-})({"url":"https://grom.tail08781e.ts.net/donate","spent":"ניצול תקציב ה־AI החודש: {used} מתוך {budget}."}, function showSpent(dlg, text) {
+})({"spent":"ניצול תקציב ה־AI החודש: {used} מתוך {budget}."}, function showSpent(dlg, text) {
   fetch('budget.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((b) => {
     if (!b?.monthly || !(b.budget > 0)) return
     const el = dlg.querySelector('.supspent'), usd = (n) => '\u2066$' + Math.round(n).toLocaleString('en') + '\u2069'
