@@ -3701,7 +3701,7 @@
       const alive = (s = 45) => { clearTimeout(timer); timer = setTimeout(() => stop.abort(), s * 1000) }
       try {
         alive(12)
-        const r = await fetch("https://grom.tail08781e.ts.net/sos/ask", { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify({ id, text, before, lang: "he" }) })
+        const r = await fetch("https://grom.tail08781e.ts.net/g/1/sos/ask", { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify({ id, text, before, lang: "he" }) })
         alive()
         if (!r.ok) error = (await r.json().catch(() => ({}))).error || 'down'
         else {
@@ -4507,7 +4507,7 @@ window.HousingMap = (() => {
   }
   // Items related by meaning (semantic.mjs on the guest server), asked for once typing pauses and shown under the
   // results that have the words. Nothing is shown when the server is offline. "Quoted" searches are only for the words
-  const RELATED_URL = "https://grom.tail08781e.ts.net/search/related"
+  const RELATED_URL = "https://grom.tail08781e.ts.net/g/1/search/related"
   const RELATED_SHOWN = 5
   const PAUSED = {"title":"האפשרות הזאת מושהית כרגע","what":{"ask":"כל תשובה לשאלה עולה כסף, ותקציב ה־AI נגמר.","food":"כל הצעה לאוכל עולה כסף, ותקציב ה־AI נגמר.","related":"חיפוש תוצאות קשורות עולה כסף, ותקציב ה־AI נגמר.","tools":"כל תשובה וכל טופס שמתמלא עולים כסף, ותקציב ה־AI נגמר."},"from":"האפשרות תחזור ב־{from}, או קודם אם התמיכה באתר תגדיל את התקציב.","later":"האפשרות תחזור כשהתמיכה באתר תגדיל את התקציב.","rest":"כל מה שכבר באתר עדיין כאן, וגם העזרה במצבי חירום.","short":"מושהה כרגע: תקציב ה־AI נגמר.","why":"למה?"}
   const relatedTo = new Map() // what was typed → the cards' ids
@@ -4551,7 +4551,7 @@ window.HousingMap = (() => {
       + '<span class="ars" dir="auto">' + allEsc(findSub(ALL[x.tab], x.sub)) + '</span></a>' + allSave(x) + '</li>').join('') + '</ul></section>' : ''
   }
   // Asking the groups' history (qa-ask.mjs on the guest server): the answer opens in a window over the page
-  const ASK_URL = "https://grom.tail08781e.ts.net/questions/ask"
+  const ASK_URL = "https://grom.tail08781e.ts.net/g/1/questions/ask"
   const ASK = {"button":"חיפוש תשובה בקבוצות","busy":"קוראים את ההודעות בקבוצות… זה לוקח כ־10 שניות.","how":"Claude מחפש תשובה במה שנכתב בקבוצות ומציג אותה כאן.","note":"התשובה נאספה אוטומטית ממה שנכתב בקבוצות ועוד לא נבדקה. כדאי לוודא לפני שסומכים עליה.","known":"מתוך השאלות הנפוצות באתר.","open":"לשאלה דומה באתר","close":"סגירה","none":"לא מצאנו לזה תשובה במה שנכתב בקבוצות. אפשר לשאול בקבוצה.","not_question":"לא הבנו את השאלה. כדאי לנסח אותה במשפט, למשל: איפה קונים דגים טריים?","limit_day":"מכסת החיפושים להיום הסתיימה. החיפוש הזה עדיין בהרצה, ואין כרגע מימון להפעלת ה־AI שמאחוריו, ולכן הוא מוגבל ל־{n} שאלות ביום, לכל המבקרים יחד. המכסה מתחדשת בחצות (שעון הודו). בינתיים אפשר לחפש בשאלות הנפוצות שבאתר או לשאול בקבוצה.","limit_month":"מכסת החיפושים החודשית הסתיימה. כל חיפוש כזה עולה כסף, ולכן מספרם מוגבל, לכל המבקרים יחד. המכסה מתחדשת בתחילת החודש הבא. בינתיים אפשר לחפש בשאלות הנפוצות שבאתר או לשאול בקבוצה.","limit_hour":"אפשר לחפש תשובות בקבוצות עד {n} פעמים בשעה. כדאי לנסות שוב בעוד שעה.","limit_busy":"יש עכשיו כמה חיפושים במקביל. כדאי לנסות שוב בעוד דקה.","failed":"החיפוש בקבוצות לא זמין כרגע. אפשר לנסות שוב מאוחר יותר."}
   const askBox = () => '<div class="arask"><button type="button" class="btn" data-askgroups>' + allEsc(ASK.button) + '</button><p class="arhow">' + allEsc(ASK.how) + '</p></div>'
   const askDlg = document.querySelector('.askdlg')
@@ -5658,7 +5658,7 @@ var Matching = (() => {
 
 ;(() => {
   const T = {"tab":"כלים","title":"כלים","visaTitle":"🛂 ויזות ו־FRRO","visaAbout":"שאלות על ויזה להודו, רישום ב־FRRO, הארכת ויזה ומסמכים, וגם מילוי טפסים: מעלים טופס או בוחרים טופס מוכן, עונים על כמה שאלות ומקבלים אותו ממולא.","examples":["הגעתי עם ויזת תייר לשנה. עד מתי אפשר להישאר?","מה צריך כדי להירשם ב־FRRO בגואה?","תכינו לי דף תשובות לטופס ה־e-Visa"],"placeholder":"כתבו שאלה, או העלו קובץ…","send":"שליחה","upload":"📎 העלאת טופס","bankUpload":"📎 העלאת מסמך או טופס","uploadHint":"PDF או Word (‎.docx), עד 10MB","thinking":"חושב… זה יכול לקחת עד דקה","reading":"קורא את הקובץ…","download":"⬇️ הורדת הטופס הממולא","restart":"שיחה חדשה","restartAsk":"להתחיל שיחה חדשה? השיחה הזאת והקבצים יימחקו.","savePdf":"⬇️ הורדת השיחה כ־PDF","copy":"📋 העתקה","copied":"✓ הועתק","copyFail":"ההעתקה לא הצליחה. סמנו את הטקסט והעתיקו ידנית.","onePdf":"⬇️ PDF","onePdfHint":"הורדת התשובה הזאת כ־PDF","making":"מכין…","pdfHint":"בחלון ההדפסה בחרו \"שמירה כ־PDF\".","pdfNote":"מידע כללי, לא ייעוץ משפטי או פיננסי. יש לבדוק מול הדרכון ומול האתרים הרשמיים.","popup":"הדפדפן חסם את החלון. אפשרו חלונות קופצים לאתר ונסו שוב.","you":"את/ה","presets":"טפסים מוכנים: לוחצים, עונים על כמה שאלות ומקבלים את הטופס ממולא","sheetNote":"טופס אונליין: מקבלים דף תשובות להעתקה לאתר הרשמי","bankTitle":"🏦 כסף, בנקים ו־UPI","bankAbout":"האם אפשר לפתוח חשבון בנק בהודו עם הוויזה שלכם ועם אילו מסמכים, ומה עושים במקום: UPI לתיירים, כרטיסי מט\"ח נטענים ועוד. אפשר להעלות מסמך לבדיקה או טופס של הבנק למילוי.","bankExamples":["אפשר לפתוח חשבון בנק עם ויזת תייר?","איך משלמים ב־UPI בלי חשבון הודי?","יש לי ויזת עבודה ורישום ב־FRRO. מה צריך לבנק?"],"ownTitle":"🛂 ויזה ו־FRRO","ownBankTitle":"🏦 בנק ו־UPI","ownBankExamples":["אני בהודו לחמישה שבועות עם ויזת תייר. איך משלמים ב־UPI?","יש לי ויזת עסקים. איזה חשבון בנק אפשר לפתוח?","אני עוזב את הודו בחודש הבא. איך סוגרים את החשבון ומוציאים את הכסף?"],"ownAbout":"שאלות על ויזה ו־FRRO שנפתחות ב־Claude שלכם, בלי לקנות כאן קרדיט. בדיקת תאריכים ומכתבים ל־FRRO ממלאים כאן בעמוד.","pickTool":"בחרו כלי","switchAsk":"לעבור לכלי אחר? השיחה הזאת והקבצים יימחקו.","fill":"שליחת הפרטים","yes":"כן","no":"לא","pick":"בחירה…","sentDetails":"📝 שלחתי את הפרטים","paidIntro":"הכלים בתשלום לפי שימוש: קונים קרדיט, וכל שאלה או טופס יורדים ממנו לפי העלות בפועל (שאלה בערך ‎$0.10–0.60, מילוי טופס בערך ‎$0.30–1.50). הקרדיט מכסה את עלויות ההפעלה בלבד, ואין בו כוונת רווח.","paidPrivacy":"קניית קרדיט נותנת קוד קרדיט, ששמור בדפדפן הזה בלבד. בלי שם, בלי חשבון: שמרו את הקוד כדי להשתמש בקרדיט במכשיר אחר. קוד שאבד לא ניתן לשחזר. התשלום והקבלה דרך חברת הסליקה.","credit":"קרדיט","creditInfo":"איך עובד הקרדיט","buy":"💳 קניית קרדיט","haveCode":"יש לי קוד","codeAsk":"הקלידו את קוד הקרדיט (16 תווים):","codeBad":"הקוד לא נמצא. בדקו שהוקלד נכון.","codeShow":"קוד הקרדיט שלכם (שמרו אותו! הוא שמור רק בדפדפן הזה):","codeCopy":"העתקה","packAsk":"כמה קרדיט לקנות?","terms":"תנאי שימוש והחזרים","termsFree":"תנאי שימוש","free":"הכלים חינמיים.","privacy":"התשובות נכתבות על ידי Claude של Anthropic ועלולות להיות שגויות. מה שכותבים או מעלים נשלח ל־Anthropic כדי לענות, וייתכן שיישמר שם לזמן מוגבל. באתר הוא נמחק כשסוגרים את הדף או אחרי חצי שעה בלי שימוש.","termsAgree":"בקנייה אתם מסכימים ל","toPay":"מעבר לתשלום…","paidOk":"התשלום התקבל. הקרדיט נוסף.","paidWait":"מחכים לאישור התשלום…","needCredit":"כדי להשתמש בעוזר צריך קרדיט.","errors":{"rate":"יותר מדי שיחות חדשות מהכתובת הזאת. אפשר לנסות שוב בעוד שעה.","busy":"יש עכשיו הרבה שימוש. אפשר לנסות שוב בעוד כמה דקות.","gone":"השיחה פגה (אחרי חצי שעה בלי שימוש). התחילו שיחה חדשה.","turns":"השיחה ארוכה מדי. התחילו שיחה חדשה.","files":"אפשר להעלות עד 4 קבצים בשיחה.","quota":"העוזר הגיע למכסה החודשית שלו. הוא יחזור בתחילת החודש הבא.","claude":"הבינה המלאכותית לא זמינה כרגע. אפשר לנסות שוב בעוד דקה.","too-big":"הקובץ גדול מדי (עד 10MB).","file-type":"אפשר להעלות רק PDF או Word (‎.docx).","file-old-word":"זה קובץ Word ישן (‎.doc). שמרו אותו כ־‎.docx או כ־PDF ונסו שוב.","file-locked":"ה־PDF מוגן בסיסמה. הסירו את ההגנה ונסו שוב.","file-broken":"לא הצלחנו לקרוא את הקובץ.","file-pages":"הקובץ ארוך מדי (עד 20 עמודים).","budget":"תקציב ה־AI של האתר נגמר, ולכן הכלים מושהים כרגע.","offline":"אין חיבור לשרת כרגע. אפשר לנסות שוב מאוחר יותר.","pdf":"לא הצלחנו ליצור את ה־PDF. נסו שוב.","pdfs":"נוצרו הרבה קובצי PDF בשיחה הזאת. כדי ליצור עוד, התחילו שיחה חדשה.","convert":"ההמרה לפורמט הזה לא הצליחה. אפשר להוריד בפורמט השני.","no-code":"כדי להשתמש בעוזר צריך קרדיט.","credit":"נגמר הקרדיט. אפשר לקנות עוד ולהמשיך.","pay":"לא הצלחנו להתחיל את התשלום. נסו שוב בעוד רגע.","other":"משהו השתבש. אפשר לנסות שוב."}}
-  const BASE = "https://grom.tail08781e.ts.net/tools"
+  const BASE = "https://grom.tail08781e.ts.net/g/1/tools"
   let H = 'visa' // the helper in use
   const URL_ = () => BASE + '/' + H
   const LANG = "he"
@@ -6268,7 +6268,7 @@ var Matching = (() => {
         try {
           const files = photos()
           body.photos = await Promise.all(files.map(shrink))
-          const r = await fetch("https://grom.tail08781e.ts.net/submit", { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify(body) })
+          const r = await fetch("https://grom.tail08781e.ts.net/g/1/submit", { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify(body) })
           const out = await r.json().catch(() => ({}))
           if (!r.ok) throw new Error(out.error || '')
           addDlg.innerHTML = A_X + '<h2>' + aEsc(A.title[tab]) + '</h2><p>' + aEsc(tab === 'events' ? A.doneEvents : A.done) + '</p>'
@@ -6297,7 +6297,7 @@ var Matching = (() => {
       const send = el('.asend'), err = el('.aerr')
       send.disabled = true; send.textContent = A.sending; err.textContent = ''
       try {
-        const r = await fetch("https://grom.tail08781e.ts.net/submit", { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify({ tab, expire: Number(id) }) })
+        const r = await fetch("https://grom.tail08781e.ts.net/g/1/submit", { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify({ tab, expire: Number(id) }) })
         const out = await r.json().catch(() => ({}))
         if (!r.ok) throw new Error(out.error || '')
         dlg.innerHTML = A_X + '<h2></h2><p></p>'
@@ -6483,7 +6483,7 @@ var Matching = (() => {
         go.disabled = true
         fsSay('<span class="fspin" aria-hidden="true"></span>' + fEsc(FS.thinking))
         try {
-          const res = await fetch("https://grom.tail08781e.ts.net/food/suggest", { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify({ calendar: 1, q }) })
+          const res = await fetch("https://grom.tail08781e.ts.net/g/1/food/suggest", { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' }, body: JSON.stringify({ calendar: 1, q }) })
           const out = await res.json().catch(() => ({}))
           if (out.error === 'budget') { fsSay(window.supportPaused?.('food', out.from) ? '' : fEsc("מושהה כרגע: תקציב ה־AI נגמר.")); go.disabled = false; return }
           const picks = res.ok ? out.picks : null
