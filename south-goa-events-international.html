@@ -107,7 +107,7 @@
   .mwhy[hidden] { display: none; }
   header.photo .msum { background: rgb(0 0 0 / .3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   header.photo .msum:hover { background: rgb(0 0 0 / .42); }
-  /* The Claude budget gauge (budget.json, see BUDGET_JS), with the counters, right after app installs in both languages
+  /* The Claude budget gauge (see BUDGET_JS), with the counters, right after app installs in both languages
      (the counters' row is laid out left to right in both) */
   .visits .budget svg { display: block; width: clamp(66px, 11.5vw, 100px); height: auto; }
   header.photo .visits .budget svg { filter: drop-shadow(0 1px 6px rgb(0 0 0 / .55)); }
@@ -1554,16 +1554,16 @@ Additional recommendations:</p>
   const btn = document.querySelector('.supbtn'), dlg = document.querySelector('.supdlg')
   if (!btn || !dlg) return
   btn.closest('.visits').hidden = false // the counters' row, shown even without the counters
-  const open = (what, from) => { paused(dlg, what, from); showSpent(dlg, T.spent); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0 }
+  const open = (what, from) => { paused(dlg, what, from); showSpent(dlg, T); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0 }
   btn.addEventListener('click', () => open())
   window.supportPaused = (what, from) => { open(what, from); return true } // called by the page's features (site.mjs)
   for (const b of dlg.querySelectorAll('.supx, .supclose')) b.addEventListener('click', () => dlg.close())
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
-})({"spent":"AI budget used this month: {used} of {budget}."}, function showSpent(dlg, text) {
-  fetch('budget.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((b) => {
+})({"spent":"AI budget used this month: {used} of {budget}.","budgetFile":"budget.json"}, function showSpent(dlg, T) {
+  fetch(T.budgetFile, { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((b) => {
     if (!b?.monthly || !(b.budget > 0)) return
     const el = dlg.querySelector('.supspent'), usd = (n) => '\u2066$' + Math.round(n).toLocaleString('en') + '\u2069'
-    el.textContent = text.replace('{used}', usd(b.used)).replace('{budget}', usd(b.budget))
+    el.textContent = T.spent.replace('{used}', usd(b.used)).replace('{budget}', usd(b.budget))
     el.hidden = false
   }).catch(() => {})
 }, (function pausedNotice(P) {
@@ -1866,7 +1866,7 @@ window.HousingMap = (() => {
   loadCounts()
 
 
-  fetch('budget.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((b) => {
+  fetch("budget.json", { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((b) => {
     if (!b || typeof b.pct !== 'number') return
     const el = document.querySelector('.budget')
     el.innerHTML = (function gaugeSvg(pct, label) {
@@ -3279,7 +3279,7 @@ var Matching = (() => {
     const pEsc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
     const pMen = (n) => n === 1 ? P_MEN[0] : P_MEN[1].replace('2', n)
     // Directions in Google Maps: to the point when it's placed, else a search for its name and place
-    const pDir = (p) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.lat != null ? p.lat + ',' + p.lng : [p.orig?.name ?? p.name, p.orig?.location ?? p.location, 'Goa'].filter(Boolean).join(', '))
+    const pDir = (p) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.lat != null ? p.lat + ',' + p.lng : [p.orig?.name ?? p.name, p.orig?.location ?? p.location, "Goa"].filter(Boolean).join(', '))
     // inList: a card in the list. Its name, when it's on the map, centres the map on it and opens its popup; a card
     // that isn't on the map says so
     const pCard = (p, inList) => '<span class="hkind">' + pEsc(P_TYPES[p.type] || '') + '</span>'
@@ -3922,7 +3922,7 @@ var Matching = (() => {
       // Google Maps searched for the name and place typed so far, to copy the place's own link from there
       form.querySelector('.afind').onclick = (e) => {
         const q = [form.querySelector('input[name=name]')?.value, form.querySelector('input[name=location]')?.value].map((v) => (v || '').trim()).filter(Boolean)
-        e.currentTarget.href = q.length ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([...q, 'Goa'].join(', ')) : 'https://www.google.com/maps'
+        e.currentTarget.href = q.length ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([...q, "Goa"].filter(Boolean).join(', ')) : 'https://www.google.com/maps'
       }
     }
     // The photos chosen so far: each shot or pick adds to them, up to the form's limit (one for an event, else four)
@@ -4095,7 +4095,7 @@ var Matching = (() => {
     }
     // Google Maps, searching for the place: its name (the first one, for "Zest / זסט") with where it is, from this offer or
     // another of the card's. A card with no place known has no map link: it says so, and sends people to ask in the group
-    const F_MAPS = 'https://www.google.com/maps/search/'
+    const F_MAPS = 'https://www.google.com/maps/search/', F_REGION = "Goa"
     const fWhere = (c, o) => {
       const name = String(c.name).split(' / ')[0].trim()
       return [o, ...c.offers].map((x) => x.location).find((l) => l && l.trim().toLowerCase() !== name.toLowerCase())
@@ -4103,7 +4103,7 @@ var Matching = (() => {
     const fMap = (c, o, html) => {
       const where = fWhere(c, o)
       if (!where) return html
-      const href = F_MAPS + '?api=1&query=' + encodeURIComponent(String(c.name).split(' / ')[0].trim() + ', ' + where + (/goa|גואה/i.test(where) ? '' : ', Goa'))
+      const href = F_MAPS + '?api=1&query=' + encodeURIComponent(String(c.name).split(' / ')[0].trim() + ', ' + where + (F_REGION && !(where.toLowerCase().includes(F_REGION.toLowerCase()) || F_REGION === 'Goa' && where.includes('גואה')) ? ', ' + F_REGION : ''))
       return '<a class="fmap" href="' + fEsc(href) + '" target="_blank" rel="noopener" data-goatcounter-click="maps/' + fEsc(F_PAGE) + '" data-goatcounter-title="Food map">' + html + '</a>'
     }
     const offer = (o, L, c) => {
