@@ -581,8 +581,11 @@
   .fscore { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
   .fscore b { color: #0e7a55; font-size: 15px; }
   .fhead .hwa { margin-top: 8px; }
-  .flike { margin-inline-start: 0; }
-  .food .fcard .flike[aria-pressed="true"] { color: #b5483b; border-color: #b5483b; font-weight: 600; }
+  .like { margin-inline-start: 0; }
+  .share.like.like[aria-pressed="true"] { color: #b5483b; border-color: #b5483b; font-weight: 600; }
+  /* Food cards are cream paper in the dark theme too; the others go dark */
+  :root[data-theme="dark"] .hcard .share.like[aria-pressed="true"] { color: #ff9d8e; border-color: #ff9d8e; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hcard .share.like[aria-pressed="true"] { color: #ff9d8e; border-color: #ff9d8e; } }
   /* Names, titles and places open Google Maps: the text keeps its look, with a dotted underline */
   .fmap { color: inherit; text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
   .fmap:hover { text-decoration-style: solid; }
